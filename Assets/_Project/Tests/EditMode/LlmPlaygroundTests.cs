@@ -1,6 +1,7 @@
 using System.Linq;
 using Chatan.Dev;
 using Chatan.LLM;
+using Chatan.Negotiation;
 using NUnit.Framework;
 using UnityEditor;
 
@@ -29,6 +30,13 @@ namespace Chatan.Tests
 
             Assert.AreEqual(LlmPurpose.GenerateReply, r.Purpose);
             StringAssert.Contains(marker, r.Messages.Last().Content);
+        }
+
+        [TestCase(false, "vía reglas")]
+        [TestCase(true, "vía LLM")]
+        public void Describe_SaysWhoAnswered(bool usedLlm, string expected)
+        {
+            StringAssert.Contains(expected, LlmPlayground.Describe(new ParsedIntent { Type = IntentType.SmallTalk }, usedLlm));
         }
 
         [Test]
