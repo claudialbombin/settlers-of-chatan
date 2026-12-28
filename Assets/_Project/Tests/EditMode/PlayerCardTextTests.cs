@@ -45,6 +45,19 @@ namespace Chatan.Tests
         }
 
         [Test]
+        public void Knights_OnlyCountsTheOnesPlayed()
+        {
+            var bot = new PlayerState
+            {
+                DevCards = new List<DevCardType> { DevCardType.Knight, DevCardType.Knight },
+                KnightsPlayed = 0
+            };
+
+            Assert.AreEqual("0 caballeros", PlayerCardText.Knights(bot));
+            Assert.AreEqual("2 desarrollo", PlayerCardText.DevCards(bot));
+        }
+
+        [Test]
         public void DevCardsAndKnights_CountWithSingularAndPlural()
         {
             var bot = new PlayerState { DevCards = new List<DevCardType> { DevCardType.Knight }, KnightsPlayed = 1 };

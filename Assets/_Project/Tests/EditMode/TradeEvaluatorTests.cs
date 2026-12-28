@@ -157,6 +157,17 @@ namespace Chatan.Tests
         }
 
         [Test]
+        public void SecretPoints_DoNotGiveTheLeaderAway()
+        {
+            // 6 on the board and 3 in development cards: the others only see 6.
+            PlayerState human = _state.Players[Human];
+            human.VisiblePoints = TradeEvaluator.LeaderPoints - 1;
+            human.HiddenPoints = 3;
+
+            Assert.IsFalse(TradeEvaluator.IsLeader(human, _state));
+        }
+
+        [Test]
         public void Gift_IsAcceptedAsAGoodDeal()
         {
             // The human GIVES 3 wool (what the bot gets) and ASKS for 1 grain (what the bot pays).
