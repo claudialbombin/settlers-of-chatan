@@ -45,6 +45,8 @@ namespace Chatan.Tests
         [TestCase(TradeDecisionType.Reject, "Acepto. Considéralo un favor.")]
         [TestCase(TradeDecisionType.Accept, "No acepto eso.")]
         [TestCase(TradeDecisionType.Accept, "Ni hablar.")]
+        [TestCase(TradeDecisionType.Accept, "La verdad, no me interesa.")]
+        [TestCase(TradeDecisionType.Accept, "Acepto los 2 trigos y me llevo ese mineral.")]
         [TestCase(TradeDecisionType.Accept, "Eso no vale.")]
         [TestCase(TradeDecisionType.Accept, "Eso no me vale.")]
         [TestCase(TradeDecisionType.Accept, "Paso, gracias.")]
@@ -54,6 +56,12 @@ namespace Chatan.Tests
 
         [TestCase(TradeDecisionType.Accept, "Vale, me lo quedo.")]
         [TestCase(TradeDecisionType.Accept, "Poco a poco, paso a paso. Acepto.")]
+        [TestCase(TradeDecisionType.Accept, "Acepto el trato: 2 trigos por 1 mineral. La madera no me interesa.")]
+        [TestCase(TradeDecisionType.Accept, "Acepto; dos trigos por un mineral es justo y me deja con mi as en la manga.")]
+        [TestCase(TradeDecisionType.Accept, "¡2 trigos por 1 mineral es lo mejor que he visto en mi vida! ¡Acepto!")]
+        [TestCase(TradeDecisionType.Reject, "¡Ningún centavo acepto!")]
+        [TestCase(TradeDecisionType.Reject, "Me quedo con mi mineral.")]
+        [TestCase(TradeDecisionType.Reject, "Necesito mineral, no trigo.")]
         [TestCase(TradeDecisionType.Reject, "Eso no vale ni para empezar.")]
         [TestCase(TradeDecisionType.Reject, "Mi mineral vale mucho más.")]
         [TestCase(TradeDecisionType.Reject, "No acepto limosnas.")]
@@ -69,6 +77,10 @@ namespace Chatan.Tests
         }
 
         [TestCase("Te doy 4 trigos por 1 mineral.")]
+        [TestCase("Te ofrezco 4 trigos a cambio de tu mineral, no me dejes menos.")]
+        [TestCase("Son ridículas, pero... toma 4 trigos y me das 1 mineral.")]
+        [TestCase("Ofrezco cuatro a cambio de un mineral.")]
+        [TestCase("Quiero un mineral a cambio de 4 trigos.")]
         [TestCase("¡Qué amable! ¿Qué tal si tú me das un mineral a cambio de mis cuatro trigos?")]
         public void CounterOfferSaidBackwards_IsDiscarded(string reply)
         {
@@ -78,6 +90,8 @@ namespace Chatan.Tests
 
         [TestCase("Dame 4 trigos y te doy 1 mineral.")]
         [TestCase("Tú pones 4 trigos, yo pongo 1 mineral.")]
+        [TestCase("Te ofrezco 1 mineral a cambio de tus 4 trigos.")]
+        [TestCase("No te doy el trigo, lo quiero: dame 4 trigos.")]
         [TestCase("4 trigos por 1 mineral. Es lo que hay.")]
         [TestCase("4 trigos a cambio de 1 mineral.")]
         public void CounterOfferSaidTheRightWay_Passes(string reply)

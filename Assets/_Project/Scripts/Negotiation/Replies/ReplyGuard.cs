@@ -13,7 +13,7 @@ namespace Chatan.Negotiation
     /// </summary>
     /// <remarks>
     /// It looks for clear mistakes, not for every possible one: a deal said the wrong way round
-    /// is only noticed in sentences the rules understand. The offer in the popup is always the real one.
+    /// is only noticed with the usual verbs (see <see cref="DealDirection"/>). The offer in the popup is always the real one.
     /// </remarks>
     public static class ReplyGuard
     {
@@ -26,15 +26,18 @@ namespace Chatan.Negotiation
 
         private static readonly string[] RejectPhrases =
         {
-            "rechazo", "rechazado", "ni hablar", "ni de broma", "ni loco", "ni loca", "ni lo suenes", "no me interesa",
+            "rechazo", "rechazado", "ni hablar", "ni de broma", "ni loco", "ni loca", "ni lo suenes",
             "no hay trato", "no puedo aceptar", "no vale", "no me vale", "paso de"
         };
+
+        // Accepting, it can be about something else: "acepto, la madera no me interesa".
+        private const string NotInterested = "no me interesa";
 
         // Too common inside other sentences ("eso no vale nada", "paso a paso"): only on their own.
         private static readonly HashSet<string> AcceptAlone = new HashSet<string> { "vale", "hecho" };
         private static readonly HashSet<string> RejectAlone = new HashSet<string> { "paso", "yo paso" };
 
-        private static readonly HashSet<string> Negations = new HashSet<string> { "no", "ni", "nunca", "jamas", "tampoco", "sin" };
+        private static readonly HashSet<string> Negations = new HashSet<string> { "no", "ni", "nunca", "jamas", "tampoco", "sin", "ningun", "ninguna" };
 
         private static readonly string[] OutOfCharacter =
             { "como ia", "una ia", "modelo de lenguaje", "inteligencia artificial", "json", "decision accept", "decision reject", "decision counter" };
@@ -123,6 +126,8 @@ namespace Chatan.Negotiation
                     }
                 }
             }
+
+            rejects |= !accepts && HasPhrase(ResourceLexicon.Normalize(reply), NotInterested);
         }
 
         private static string WrongAmount(string text, ReplyContext context)
@@ -165,22 +170,12 @@ namespace Chatan.Negotiation
                 return null;
             }
 
-            foreach (Match match in Sentence.Matches(reply))
-            {
-                // The bot speaks: it gives what the human receives. Backwards, it gives what it should get.
-                if (RuleBasedIntentParser.TryReadSpokenSides(match.Value, out ResourceBundle botGives, out ResourceBundle botGets)
-                    && SharesResources(botGives, deal.Give) && !SharesResources(botGives, deal.Receive)
-                    && SharesResources(botGets, deal.Receive) && !SharesResources(botGets, deal.Give))
-                {
-                    return "dice el trato al revés";
-                }
-            }
-
-            return null;
+            ReplySituation situation = TemplateReplyGenerator.SituationOf(context);
+            bool accepting = situation == ReplySituation.Accept || situation == ReplySituation.Confirmed;
+            return Sentence.Matches(reply).Cast<Match>().Any(m => DealDirection.IsBackwards(m.Value, deal, accepting))
+                ? "dice el trato al revés"
+                : null;
         }
-
-        private static bool SharesResources(ResourceBundle a, ResourceBundle b) =>
-            ResourceBundle.AllTypes.Any(type => a[type] > 0 && b[type] > 0);
 
         private static bool IsInTheDeal(ResourceBundle amount, ReplyContext context)
         {
