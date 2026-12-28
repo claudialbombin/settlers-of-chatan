@@ -45,6 +45,8 @@ namespace Chatan.Tests
         [TestCase(TradeDecisionType.Reject, "Acepto. Considéralo un favor.")]
         [TestCase(TradeDecisionType.Accept, "No acepto eso.")]
         [TestCase(TradeDecisionType.Accept, "Ni hablar.")]
+        [TestCase(TradeDecisionType.Accept, "Eso no vale.")]
+        [TestCase(TradeDecisionType.Accept, "Eso no me vale.")]
         [TestCase(TradeDecisionType.Accept, "Paso, gracias.")]
         [TestCase(TradeDecisionType.Counter, "¡Trato hecho!")]
         public void Contradictions_AreDiscarded(TradeDecisionType decision, string reply) =>

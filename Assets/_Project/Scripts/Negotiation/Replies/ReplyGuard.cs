@@ -27,7 +27,7 @@ namespace Chatan.Negotiation
         private static readonly string[] RejectPhrases =
         {
             "rechazo", "rechazado", "ni hablar", "ni de broma", "ni loco", "ni loca", "ni lo suenes", "no me interesa",
-            "no hay trato", "no puedo aceptar", "paso de"
+            "no hay trato", "no puedo aceptar", "no vale", "no me vale", "paso de"
         };
 
         // Too common inside other sentences ("eso no vale nada", "paso a paso"): only on their own.
