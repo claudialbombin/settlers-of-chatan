@@ -10,13 +10,13 @@ namespace Chatan.UI
         private const float LightBackground = 0.6f;
 
         /// <summary>
-        /// Removes emojis and other symbols the game font does not have: they would be drawn as
-        /// empty squares. The language model sometimes adds them.
+        /// Removes emojis and writes "…" as three dots: the game font does not have them and would
+        /// draw empty squares. The language model sometimes adds them.
         /// </summary>
         public static string Printable(string text)
         {
             var result = new StringBuilder();
-            foreach (char c in text ?? string.Empty)
+            foreach (char c in (text ?? string.Empty).Replace("…", "..."))
             {
                 UnicodeCategory category = char.GetUnicodeCategory(c);
                 bool isEmoji = category == UnicodeCategory.Surrogate

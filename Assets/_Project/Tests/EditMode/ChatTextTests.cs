@@ -8,7 +8,7 @@ namespace Chatan.Tests
     public class ChatTextTests
     {
         [TestCase("¡Qué oferta! 🌾⛏️", "¡Qué oferta!")]
-        [TestCase("¿2 trigos por 1 mineral? No, señor…", "¿2 trigos por 1 mineral? No, señor…")]
+        [TestCase("¿2 trigos por 1 mineral? No, señor…", "¿2 trigos por 1 mineral? No, señor...")]
         [TestCase(null, "")]
         public void Printable_OnlyRemovesEmojis(string text, string expected) =>
             Assert.AreEqual(expected, ChatText.Printable(text));
