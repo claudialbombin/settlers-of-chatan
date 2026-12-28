@@ -27,8 +27,8 @@ probar las diez personalidades. La ficha de cada una está en `personalidades.md
 Las personalidades con `bluffing` mayor que 0,5 (solo El Embaucador) pueden inventar
 cantidades, salvo en una contraoferta.
 
-**Lo que no detecta:** frases raras o mal escritas, y tratos al revés dichos de forma poco
-directa ("ofrezco tres a cambio de uno"). El trato del popup siempre es el correcto.
+**Lo que no detecta:** frases raras o mal escritas, y tratos al revés dichos sin un verbo claro
+("te doy", "dame"…). El trato del popup siempre es el correcto.
 
 ## Frases de reserva
 
@@ -74,7 +74,7 @@ Al repetir las 10 contraofertas, 9 salieron bien y la otra (La Ingeniera) la des
 
 ## Prueba larga: 200 respuestas
 
-Mismo trato, con el prompt y el guard definitivos: 10 personalidades × 4 situaciones × 5
+Mismo trato, con el prompt definitivo y el guard de ese momento: 10 personalidades × 4 situaciones × 5
 respuestas. El modelo contestó siempre, con una media de 12 s por frase (entre 9 y 32 s).
 
 | Personalidad | Descartadas de 20 |
@@ -109,6 +109,14 @@ El porcentaje solo dice cuántas descarta el guard, no cuántas están bien. Ley
 
 Hecha: enseñar frases a alguien y ver si adivina la personalidad.
 
-## Pendiente
+## Guard corregido
 
-- Afinar la lectura de quién da qué en el `ReplyGuard` con los casos de arriba.
+Con lo anterior se cambió cómo el guard lee quién da qué (`DealDirection`) y se volvieron a pasar
+**las mismas 200 respuestas**, sin generar otras:
+
+- Ya no descarta las 4 correctas que descartaba, y ahora sí ve las 3 contraofertas al revés.
+- Descarta 26 de 200 (13 %): 12 más, que dicen el trato al revés, y 4 menos.
+- La Mercader es la que más tiene, 6 de 20 (30 %, justo en el límite). Después, La Conquistadora y
+  La Diplomática, con 4 (20 %).
+
+Las reglas se ajustaron mirando estas frases, así que con frases nuevas puede acertar algo menos.
