@@ -120,3 +120,15 @@ Con lo anterior se cambió cómo el guard lee quién da qué (`DealDirection`) y
   La Diplomática, con 4 (20 %).
 
 Las reglas se ajustaron mirando estas frases, así que con frases nuevas puede acertar algo menos.
+
+### Precios inventados sin nombrar el recurso
+
+Al rechazar, el modelo a veces pide una cifra que no sale de ningún sitio: "necesito al menos
+tres", "ofrece al menos 4". Ahora el guard también las descarta, pero no toca otras cifras ("sin
+pensarlo dos veces", "si sale un 7").
+
+- Con las mismas 200 respuestas descarta 31 (16 %): 5 más, todas de este tipo.
+- La Mercader sube a 8 de 20 (40 %) y **pasa del límite del 30 %**: casi siempre que rechaza pone un
+  precio. En el juego se pide otra frase o sale una de reserva.
+- Pedirle en el prompt que no diga cuántas cartas quiere no lo arregló: descartadas 8 de 13 frases
+  nuevas de La Mercader, El Acaparador y La Diplomática, frente a 11 de 15 antes. No se ha cambiado.
