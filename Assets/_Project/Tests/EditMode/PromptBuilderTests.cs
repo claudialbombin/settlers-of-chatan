@@ -88,7 +88,8 @@ namespace Chatan.Tests
             string facts = PromptBuilder.DescribeFacts(c);
 
             StringAssert.Contains("Te ofrece 2 trigos a cambio de 1 mineral", facts);
-            StringAssert.Contains("que te dé 3 trigos y tú le das 1 mineral", facts);
+            StringAssert.Contains("EL JUGADOR te da 3 trigos y TÚ le das 1 mineral", facts);
+            StringAssert.Contains("Dame 3 trigos y te doy 1 mineral", facts);
             StringAssert.Contains(PromptBuilder.ReasonToSpanish(TradeReason.AlmostThere), facts);
             StringAssert.Contains("te cae bien", facts);
         }
