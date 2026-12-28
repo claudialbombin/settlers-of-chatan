@@ -265,7 +265,13 @@ namespace Chatan.Dev
                     break;
                 case BuyDevCardAction _:
                     Pay(me, ResourceBundle.DevCardCost, false);
-                    me.DevCards.Add((DevCardType)_rng.Next(0, 5));
+                    var card = (DevCardType)_rng.Next(0, 5);
+                    me.DevCards.Add(card);
+                    if (card == DevCardType.VictoryPoint)
+                    {
+                        me.HiddenPoints++;   // only its owner sees it
+                    }
+
                     break;
                 case MoveRobberAction robber:
                     _rules.MoveRobber(robber.TileId);
