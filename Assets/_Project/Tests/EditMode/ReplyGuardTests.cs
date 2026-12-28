@@ -1,0 +1,107 @@
+using Chatan.AI;
+using Chatan.Core;
+using Chatan.Negotiation;
+using NUnit.Framework;
+using UnityEngine;
+
+namespace Chatan.Tests
+{
+    /// <summary>Tests for what <see cref="ReplyGuard"/> lets through. The offer is always 2 grain for 1 ore.</summary>
+    public class ReplyGuardTests
+    {
+        private PersonalityProfile _personality;
+
+        [SetUp]
+        public void SetUp()
+        {
+            _personality = ScriptableObject.CreateInstance<PersonalityProfile>();
+            _personality.bluffing = 0f;
+        }
+
+        [TearDown]
+        public void TearDown() => Object.DestroyImmediate(_personality);
+
+        private ReplyContext Context(TradeDecisionType? decision, IntentType intent = IntentType.Propose)
+        {
+            var context = new ReplyContext { Personality = _personality, HumanIntent = intent };
+            if (decision.HasValue)
+            {
+                context.Decision = new TradeDecision { Type = decision.Value, Reason = TradeReason.TooLittle };
+                context.OfferOnTable = new TradeOffer { Give = new ResourceBundle(grain: 2), Receive = new ResourceBundle(ore: 1) };
+            }
+
+            if (decision == TradeDecisionType.Counter)
+            {
+                context.CounterOffer = new TradeOffer { Give = new ResourceBundle(grain: 4), Receive = new ResourceBundle(ore: 1) };
+            }
+
+            return context;
+        }
+
+        private bool Passes(string reply, ReplyContext context) => ReplyGuard.IsAcceptable(reply, context, out _);
+
+        [TestCase(TradeDecisionType.Reject, "¡Trato hecho!")]
+        [TestCase(TradeDecisionType.Reject, "Vale, me lo quedo.")]
+        [TestCase(TradeDecisionType.Reject, "Acepto. Considéralo un favor.")]
+        [TestCase(TradeDecisionType.Accept, "No acepto eso.")]
+        [TestCase(TradeDecisionType.Accept, "Ni hablar.")]
+        [TestCase(TradeDecisionType.Accept, "Paso, gracias.")]
+        [TestCase(TradeDecisionType.Counter, "¡Trato hecho!")]
+        public void Contradictions_AreDiscarded(TradeDecisionType decision, string reply) =>
+            Assert.IsFalse(Passes(reply, Context(decision)));
+
+        [TestCase(TradeDecisionType.Accept, "Vale, me lo quedo.")]
+        [TestCase(TradeDecisionType.Accept, "Poco a poco, paso a paso. Acepto.")]
+        [TestCase(TradeDecisionType.Reject, "Eso no vale ni para empezar.")]
+        [TestCase(TradeDecisionType.Reject, "Mi mineral vale mucho más.")]
+        [TestCase(TradeDecisionType.Reject, "No acepto limosnas.")]
+        [TestCase(TradeDecisionType.Reject, "¿Trato hecho? Ni en sueños.")]
+        [TestCase(TradeDecisionType.Counter, "Acepto si me das 4 trigos.")]
+        [TestCase(TradeDecisionType.Counter, "¿Y si me das cuatro trigos por un mineral?")]
+        [TestCase(TradeDecisionType.Counter, "Dame 2 trigos más.")]
+        public void AnswersThatMatchTheDecision_Pass(TradeDecisionType decision, string reply)
+        {
+            bool ok = ReplyGuard.IsAcceptable(reply, Context(decision), out string why);
+
+            Assert.IsTrue(ok, why);
+        }
+
+        [Test]
+        public void WithoutAnOffer_TheBotCannotCloseADeal()
+        {
+            Assert.IsFalse(Passes("¡Trato hecho!", Context(null, IntentType.SmallTalk)));
+            Assert.IsFalse(Passes("Te doy 3 ovejas.", Context(null, IntentType.AskNeeds)));
+            Assert.IsTrue(Passes("Hola. Me vendría bien algo de trigo.", Context(null, IntentType.AskNeeds)));
+        }
+
+        [TestCase(null)]
+        [TestCase("  ")]
+        [TestCase("Como IA no puedo comerciar.")]
+        [TestCase("{\"reply\":\"no\"}")]
+        [TestCase("decision: reject. No me interesa.")]
+        public void EmptyOrOutOfCharacter_IsDiscarded(string reply) =>
+            Assert.IsFalse(Passes(reply, Context(TradeDecisionType.Reject)));
+
+        [Test]
+        public void TooLong_IsDiscarded() =>
+            Assert.IsFalse(Passes(new string('a', ReplyGuard.MaxChars + 1), Context(TradeDecisionType.Reject)));
+
+        [Test]
+        public void InventedAmounts_AreOnlyForBluffers()
+        {
+            const string reply = "¿5 minerales? Ni loco.";
+            Assert.IsFalse(Passes(reply, Context(TradeDecisionType.Reject)));
+
+            _personality.bluffing = 0.9f;
+            Assert.IsTrue(Passes(reply, Context(TradeDecisionType.Reject)));
+        }
+
+        [Test]
+        public void CounterOfferAmounts_MustBeRightEvenForBluffers()
+        {
+            _personality.bluffing = 0.9f;
+
+            Assert.IsFalse(Passes("Dame 5 trigos y te doy 1 mineral.", Context(TradeDecisionType.Counter)));
+        }
+    }
+}
