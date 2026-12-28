@@ -4,10 +4,13 @@ using System.Threading;
 using System.Threading.Tasks;
 using Chatan.AI;
 using Chatan.Core;
+using Chatan.Negotiation;
 using Chatan.Players;
 using Chatan.Rules;
 using Chatan.UI;
+using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 namespace Chatan.Dev
@@ -30,6 +33,7 @@ namespace Chatan.Dev
     /// <para>
     /// With a catalog and an info panel it also keeps a <see cref="RelationshipBook"/>, so
     /// robbing a bot lowers its affinity bar. R and T fake a robbery or a trade with Bot Azul.
+    /// With a <see cref="NegotiationBootstrap"/> too, the bots can be negotiated with by chat.
     /// </para>
     /// </remarks>
     public class BuildSandboxDriver : MonoBehaviour
@@ -64,6 +68,9 @@ namespace Chatan.Dev
         [SerializeField] private PersonalityCatalog catalog;
         [SerializeField] private PlayerInfoPanel infoPanel;
 
+        [Tooltip("With it, clicking a bot card opens the chat with that bot.")]
+        [SerializeField] private NegotiationBootstrap negotiation;
+
         private readonly System.Random _rng = new System.Random();
         private readonly CancellationTokenSource _cts = new CancellationTokenSource();
         private FakeRulesQuery _rules;
@@ -96,6 +103,11 @@ namespace Chatan.Dev
                 _relationships = new RelationshipBook(registry);
                 _relationships.Subscribe();
                 infoPanel.BindRelationships(_relationships);
+                if (negotiation != null)
+                {
+                    negotiation.Begin(FakeGameStateFactory.HumanId, registry, _relationships, new FakeTradeExecutor());
+                }
+
                 Debug.Log("[Sandbox] Keys: R = you rob Bot Azul, T = you trade with Bot Azul.", this);
             }
 
@@ -125,7 +137,7 @@ namespace Chatan.Dev
         private void Update()
         {
             Keyboard keyboard = Keyboard.current;
-            if (_relationships == null || keyboard == null)
+            if (_relationships == null || keyboard == null || IsTyping())
             {
                 return;
             }
@@ -140,6 +152,13 @@ namespace Chatan.Dev
                 _relationships.OnTradeCompleted(FakeGameStateFactory.HumanId, 1);
                 LogAffinity(1);
             }
+        }
+
+        // Writing "trigo" in the chat must not press R or T.
+        private static bool IsTyping()
+        {
+            GameObject selected = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
+            return selected != null && selected.TryGetComponent(out TMP_InputField field) && field.isFocused;
         }
 
         private void LogAffinity(int botId)
