@@ -131,6 +131,23 @@ namespace Chatan.Tests
             Assert.IsTrue(Passes(reply, Context(TradeDecisionType.Reject)));
         }
 
+        [TestCase("Es un robo, ¡quiero al menos cinco!")]
+        [TestCase("Es una broma; ¡necesito al menos tres!")]
+        [TestCase("Pobre de ti, ¡ofrece al menos 4 o te vete!")]
+        [TestCase("¡Paga los cuatro que me faltan!")]
+        public void InventedPriceWithoutAResource_IsDiscarded(string reply) =>
+            Assert.IsFalse(Passes(reply, Context(TradeDecisionType.Reject)));
+
+        [TestCase("Me da miedo que me dejen sin nada si sale un 7.")]
+        [TestCase("No lo haría ni aunque me lo pidieras tres veces.")]
+        [TestCase("¿Solo me das dos? Ni hablar.")]
+        [TestCase("Dame una razón para hacerlo.")]
+        public void OtherFigures_AreJustTalk(string reply)
+        {
+            bool ok = ReplyGuard.IsAcceptable(reply, Context(TradeDecisionType.Reject), out string why);
+            Assert.IsTrue(ok, why);
+        }
+
         [Test]
         public void CounterOfferAmounts_MustBeRightEvenForBluffers()
         {
