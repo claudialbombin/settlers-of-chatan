@@ -12,8 +12,8 @@ namespace Chatan.Negotiation
     /// contradicts the decision is thrown away; the decision never changes.
     /// </summary>
     /// <remarks>
-    /// It looks for clear mistakes, not for every possible one: for instance, it does not notice
-    /// when the right amounts are said the wrong way round. The offer in the popup is always the real one.
+    /// It looks for clear mistakes, not for every possible one: a deal said the wrong way round
+    /// is only noticed in sentences the rules understand. The offer in the popup is always the real one.
     /// </remarks>
     public static class ReplyGuard
     {
@@ -41,6 +41,8 @@ namespace Chatan.Negotiation
 
         // A clause and the punctuation that ends it.
         private static readonly Regex Clause = new Regex(@"([^.,;:!?¡¿…\n]+)([.,;:!?…\n]?)");
+
+        private static readonly Regex Sentence = new Regex(@"[^.;:!?¡¿…\n]+");
 
         /// <summary>True when the answer can be shown.</summary>
         /// <param name="reply">What the model wrote.</param>
@@ -71,7 +73,7 @@ namespace Chatan.Negotiation
                 return $"se sale del personaje ({leaked ?? "{"})";
             }
 
-            return WrongDecision(reply, text, context) ?? WrongAmount(text, context);
+            return WrongDecision(reply, text, context) ?? WrongAmount(text, context) ?? WrongDirection(reply, context);
         }
 
         private static string WrongDecision(string reply, string text, ReplyContext context)
@@ -154,6 +156,31 @@ namespace Chatan.Negotiation
 
             return null;
         }
+
+        private static string WrongDirection(string reply, ReplyContext context)
+        {
+            TradeOffer deal = context.CounterOffer ?? context.OfferOnTable;
+            if (deal == null)
+            {
+                return null;
+            }
+
+            foreach (Match match in Sentence.Matches(reply))
+            {
+                // The bot speaks: it gives what the human receives. Backwards, it gives what it should get.
+                if (RuleBasedIntentParser.TryReadSpokenSides(match.Value, out ResourceBundle botGives, out ResourceBundle botGets)
+                    && SharesResources(botGives, deal.Give) && !SharesResources(botGives, deal.Receive)
+                    && SharesResources(botGets, deal.Receive) && !SharesResources(botGets, deal.Give))
+                {
+                    return "dice el trato al revés";
+                }
+            }
+
+            return null;
+        }
+
+        private static bool SharesResources(ResourceBundle a, ResourceBundle b) =>
+            ResourceBundle.AllTypes.Any(type => a[type] > 0 && b[type] > 0);
 
         private static bool IsInTheDeal(ResourceBundle amount, ReplyContext context)
         {

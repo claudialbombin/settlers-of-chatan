@@ -68,6 +68,25 @@ namespace Chatan.Tests
             Assert.IsTrue(ok, why);
         }
 
+        [TestCase("Te doy 4 trigos por 1 mineral.")]
+        [TestCase("¡Qué amable! ¿Qué tal si tú me das un mineral a cambio de mis cuatro trigos?")]
+        public void CounterOfferSaidBackwards_IsDiscarded(string reply)
+        {
+            Assert.IsFalse(ReplyGuard.IsAcceptable(reply, Context(TradeDecisionType.Counter), out string why));
+            Assert.AreEqual("dice el trato al revés", why);
+        }
+
+        [TestCase("Dame 4 trigos y te doy 1 mineral.")]
+        [TestCase("Tú pones 4 trigos, yo pongo 1 mineral.")]
+        [TestCase("4 trigos por 1 mineral. Es lo que hay.")]
+        [TestCase("4 trigos a cambio de 1 mineral.")]
+        public void CounterOfferSaidTheRightWay_Passes(string reply)
+        {
+            bool ok = ReplyGuard.IsAcceptable(reply, Context(TradeDecisionType.Counter), out string why);
+
+            Assert.IsTrue(ok, why);
+        }
+
         [Test]
         public void WithoutAnOffer_TheBotCannotCloseADeal()
         {

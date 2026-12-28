@@ -88,7 +88,7 @@ namespace Chatan.Negotiation
                 return ParseWithoutResources(words, raw.Contains("?"), hasPendingBotOffer);
             }
 
-            if (!TryReadOffer(words, out ResourceBundle give, out ResourceBundle receive))
+            if (!TryReadOffer(words, out ResourceBundle give, out ResourceBundle receive, out _))
             {
                 return NotSure();
             }
@@ -137,8 +137,16 @@ namespace Chatan.Negotiation
             return words.Length <= MaxSmallTalkWords && !looksLikeTrade ? Sure(IntentType.SmallTalk) : NotSure();
         }
 
-        private static bool TryReadOffer(string[] words, out ResourceBundle give, out ResourceBundle receive)
+        /// <summary>
+        /// Reads what the speaker of a sentence gives and gets, only when the sentence says it
+        /// ("te doy", "dame", "mis"...). A bare "3 trigos por 1 mineral" does not count.
+        /// </summary>
+        internal static bool TryReadSpokenSides(string sentence, out ResourceBundle give, out ResourceBundle receive) =>
+            TryReadOffer(Split(ResourceLexicon.Normalize(sentence)), out give, out receive, out bool saidWho) && saidWho;
+
+        private static bool TryReadOffer(string[] words, out ResourceBundle give, out ResourceBundle receive, out bool saidWho)
         {
+            saidWho = false;
             give = ResourceBundle.Empty;
             receive = ResourceBundle.Empty;
             if (words.Any(DoubtfulInOffers.Contains))
@@ -190,6 +198,7 @@ namespace Chatan.Negotiation
                 if (giveLength > 0 || askLength > 0)
                 {
                     side = giveLength > askLength ? Side.Give : Side.Ask;
+                    saidWho = true;
                     if (!unplaced.IsEmpty)
                     {
                         if (!startsWithSwap)
