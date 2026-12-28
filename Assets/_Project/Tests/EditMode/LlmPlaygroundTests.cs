@@ -24,6 +24,7 @@ namespace Chatan.Tests
         [TestCase(1, "decision: reject")]
         [TestCase(2, "decision: counter")]
         [TestCase(3, "decision: none")]
+        [TestCase(4, "corta la negociación")]
         public void Reply_UsesTheChosenDecision(int index, string marker)
         {
             LlmRequest r = LlmPlayground.BuildRequest("2 trigo por 1 mineral", true, index, null);
@@ -37,6 +38,14 @@ namespace Chatan.Tests
         public void Describe_SaysWhoAnswered(bool usedLlm, string expected)
         {
             StringAssert.Contains(expected, LlmPlayground.Describe(new ParsedIntent { Type = IntentType.SmallTalk }, usedLlm));
+        }
+
+        [TestCase("No.", "guard: ok")]
+        [TestCase("¡Trato hecho!", "guard: descartada")]
+        public void DescribeReply_ShowsTheGuard(string raw, string expected)
+        {
+            const int reject = 1;
+            StringAssert.Contains(expected, LlmPlayground.DescribeReply(raw, LlmPlayground.BuildContext("hola", reject, null)));
         }
 
         [Test]
