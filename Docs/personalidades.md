@@ -223,7 +223,9 @@ margen       = ganancia + bonusAmistad − castigoLíder + ruido − exigido
 - `margen ≥ 0` → acepta.
 - `margen ≥ −coste · (0.3 + 0.4·cooperation)` y quedan rondas → contraoferta.
 - Si no, rechaza. Antes de la fórmula rechaza sin más si la oferta no tiene sentido, si
-  alguno no tiene las cartas o si la afinidad con quien propone es ≤ −0.8.
+  el bot no tiene las cartas, si se nota que quien propone no las tiene o si la afinidad con quien
+  propone es ≤ −0.8. El bot sabe qué recursos tiene quien propone y cuántas cartas suma, pero no
+  cuántas de cada: puede aceptar algo que luego no se pueda pagar.
 
 Los coeficientes de la propuesta inicial (0.8·greed, 0.25·cooperation, 0.4·aggression)
 hacían que casi nadie aceptara un trato justo, ni siquiera la Mercader. Con los de arriba

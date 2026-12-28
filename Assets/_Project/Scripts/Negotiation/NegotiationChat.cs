@@ -35,6 +35,9 @@ namespace Chatan.Negotiation
         /// <summary>System message when a deal is no longer possible.</summary>
         public const string CannotExecute = "El trato no se puede hacer: alguien ya no tiene esos recursos.";
 
+        /// <summary>System message when the human agrees to a deal without having the cards.</summary>
+        public const string CannotPay = "No tienes suficientes recursos para este trato.";
+
         /// <summary>System message when the human presses "Rechazar".</summary>
         public const string OfferRejected = "Has rechazado la oferta.";
 
@@ -216,7 +219,7 @@ namespace Chatan.Negotiation
         {
             if (!_executor.CanExecute(deal, _state))
             {
-                Add(botId, Speaker.System, CannotExecute);
+                Add(botId, Speaker.System, HumanCanPay(deal) ? CannotExecute : CannotPay);
                 return;
             }
 

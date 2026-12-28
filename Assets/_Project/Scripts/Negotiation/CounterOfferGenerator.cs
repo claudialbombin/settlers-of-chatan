@@ -17,7 +17,7 @@ namespace Chatan.Negotiation
     /// not abusive. The edits are:
     /// </para>
     /// <list type="number">
-    /// <item>the human gives one more card of a resource they own;</item>
+    /// <item>the human gives one more card of a resource they hold (the bot does not know how many they have);</item>
     /// <item>the bot gives one card less (when it gives more than one);</item>
     /// <item>one card the human asks for is swapped for a different resource;</item>
     /// <item>only if none of those work: the human gives one more of two different resources.</item>
@@ -172,8 +172,8 @@ namespace Chatan.Negotiation
         private bool IsAcceptable(TradeOffer candidate, PlayerState human, int botId, GameState state,
                                   PersonalityProfile personality, RelationshipMemory memory)
         {
-            // The human must be able to pay it; the evaluator checks the bot's side.
-            if (!human.Resources.Contains(candidate.Give))
+            // Never ask for something the human clearly lacks; the evaluator checks the bot's side.
+            if (!TradeEvaluator.SeemsAbleToPay(human, candidate.Give))
             {
                 return false;
             }

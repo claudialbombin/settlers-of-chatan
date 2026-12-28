@@ -143,8 +143,31 @@ namespace Chatan.Tests
             Assert.IsFalse(_chat.HumanCanPay(_chat.OfferFrom(Bot)));
             _chat.AcceptOffer(Bot);
 
-            Assert.AreEqual(NegotiationChat.CannotExecute, LastText());
+            Assert.AreEqual(NegotiationChat.CannotPay, LastText());
             Assert.AreEqual(3, _state.Players[Bot].Resources.Ore);
+        }
+
+        [Test]
+        public void OfferingMoreThanYouHave_TheBotOnlyFindsOutAtTheEnd()
+        {
+            Send("te doy 3 trigo por 1 mineral");   // the human holds 2
+
+            Assert.IsNotNull(_chat.OfferFrom(Bot));
+            Assert.IsFalse(_chat.HumanCanPay(_chat.OfferFrom(Bot)));
+
+            Send("acepto");
+            Assert.AreEqual(NegotiationChat.CannotPay, LastText());
+            Assert.AreEqual(2, _state.Players[Human].Resources.Grain);
+        }
+
+        [Test]
+        public void TheBotLosingItsCards_AlsoStopsTheDeal()
+        {
+            Send(GoodOffer);
+            _state.Players[Bot].Resources = ResourceBundle.Empty;
+            _chat.AcceptOffer(Bot);
+
+            Assert.AreEqual(NegotiationChat.CannotExecute, LastText());
         }
 
         [Test]
