@@ -45,7 +45,13 @@ namespace Chatan.Tests
         [Test]
         public void ParseIntent_WordContainingNo_IsNotReadAsRejection()
         {
-            StringAssert.Contains("\"intent\":\"propose\"", Ask(LlmPurpose.ParseIntent, "te doy uno por dos").Text);
+            StringAssert.Contains("\"intent\":\"propose\"", Ask(LlmPurpose.ParseIntent, "te doy uno de trigo por dos de lana").Text);
+        }
+
+        [Test]
+        public void ParseIntent_NotUnderstood_DoesNotMakeUpAnOffer()
+        {
+            StringAssert.Contains("\"intent\":\"unknown\"", Ask(LlmPurpose.ParseIntent, "te doy trigo o lana por algo").Text);
         }
 
         [Test]
