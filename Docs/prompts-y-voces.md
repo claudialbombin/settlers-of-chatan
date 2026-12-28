@@ -37,7 +37,7 @@ genéricas para esas y el resto de situaciones. Se editan en el Inspector. Marca
 `{give}`, `{receive}`, `{counterGive}`, `{counterReceive}` y `{name}`. Un test comprueba que
 todas pasan el `ReplyGuard`.
 
-## Prueba con el modelo
+## Primera prueba con el modelo
 
 `qwen3.5:4b` en Ollama, solo con procesador, el 28/12/2026. El jugador ofrece 2 trigos por 1
 mineral y la contraoferta pide 3 trigos. Una respuesta por personalidad y situación, así que
@@ -72,8 +72,43 @@ dos cambios:
 
 Al repetir las 10 contraofertas, 9 salieron bien y la otra (La Ingeniera) la descartó el guard.
 
+## Prueba larga: 200 respuestas
+
+Mismo trato, con el prompt y el guard definitivos: 10 personalidades × 4 situaciones × 5
+respuestas. El modelo contestó siempre, con una media de 12 s por frase (entre 9 y 32 s).
+
+| Personalidad | Descartadas de 20 |
+|---|---|
+| La Diplomática | 4 (20 %) |
+| La Mercader | 4 (20 %) |
+| El Acaparador | 2 (10 %) |
+| El Caminante | 2 (10 %) |
+| La Ingeniera | 2 (10 %) |
+| El Rencoroso | 2 (10 %) |
+| La Conquistadora | 1 (5 %) |
+| El Estratega | 1 (5 %) |
+| El Prudente | 0 |
+| El Embaucador | 0 |
+| **Total** | **18 de 200 (9 %)** |
+
+Ninguna pasa del 30 %, así que no se ha retocado ningún `.txt`. Por situación: 8 al rechazar, 4
+al aceptar, 3 en contraofertas y 3 en cierres. Lo más repetido es pedir otra cantidad al
+rechazar ("necesito al menos 3 trigos").
+
+El porcentaje solo dice cuántas descarta el guard, no cuántas están bien. Leyéndolas a mano:
+
+- **Descarta alguna correcta.** Por ejemplo, "Acepto el trato: 2 trigo por 1 mineral. […] la
+  madera no me interesa" se lee como un rechazo, y "2 Trigos por 1 Mineral es la mejor inversión
+  que he visto en mi vida" como un trato al revés. No es grave: se pide otra o sale una de reserva.
+- **Se le escapan tratos al revés.** Al menos 3 de las 50 contraofertas, como "Te ofrezco 3 trigos
+  a cambio de tu mineral, no me dejes menos", y alguna aceptación.
+- **El Embaucador no tiene descartes, pero es el que peor se entiende**, y en un cierre llegó a
+  decir que aceptaba.
+
+## Prueba a ciegas
+
+Hecha: enseñar frases a alguien y ver si adivina la personalidad.
+
 ## Pendiente
 
-- Generar 5 respuestas por situación para medir cuántas descarta el guard en cada
-  personalidad. Si alguna pasa del 30 %, hay que retocar su `.txt`.
-- Prueba a ciegas: enseñar 3 frases a alguien y ver si adivina la personalidad.
+- Afinar la lectura de quién da qué en el `ReplyGuard` con los casos de arriba.
