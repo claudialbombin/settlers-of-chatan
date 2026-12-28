@@ -328,7 +328,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3132dba90c7c84d34bad442e8bec5ed3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Chatan.Runtime::Chatan.Dev.LlmPlayground
-  settings: {fileID: 0}
+  settings: {fileID: 11400000, guid: aed167de8f6d54143b79cddfb2972035, type: 2}
   personality: {fileID: 11400000, guid: 83e0aa75d743452d85c1ccc214e87d0b, type: 2}
   input: {fileID: 1458626678}
   mode: {fileID: 574229750}
