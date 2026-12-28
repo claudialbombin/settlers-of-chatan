@@ -38,7 +38,7 @@ Devuelve SOLO un objeto JSON, sin texto antes ni después, con esta forma exacta
 
 - ""give"" es lo que el JUGADOR ofrece. ""receive"" es lo que el JUGADOR pide al bot.
 - Recursos: madera/leña=wood, ladrillo/arcilla=brick, lana/oveja=wool, trigo/cereal/grano=grain, mineral/piedra/roca=ore.
-- Si no dice cantidad, es 1. ""un par"" = 2.
+- Si no dice cantidad, es 1. ""un par"" = 2, ""algo de"" = 1.
 - ""acepto"", ""vale"", ""trato hecho"" = accept. ""no"", ""paso"", ""ni de broma"" = reject.
 - Si cambia una oferta anterior del bot, es counter.
 - ""¿qué necesitas?"" = ask_needs. Saludos o charla = smalltalk.
@@ -49,7 +49,9 @@ Jugador: te doy 2 trigo por 1 mineral
 Jugador: vale, trato hecho
 {""intent"":""accept"",""give"":{""wood"":0,""brick"":0,""wool"":0,""grain"":0,""ore"":0},""receive"":{""wood"":0,""brick"":0,""wool"":0,""grain"":0,""ore"":0}}
 Jugador: necesito madera, te doy una oveja
-{""intent"":""propose"",""give"":{""wood"":0,""brick"":0,""wool"":1,""grain"":0,""ore"":0},""receive"":{""wood"":1,""brick"":0,""wool"":0,""grain"":0,""ore"":0}}";
+{""intent"":""propose"",""give"":{""wood"":0,""brick"":0,""wool"":1,""grain"":0,""ore"":0},""receive"":{""wood"":1,""brick"":0,""wool"":0,""grain"":0,""ore"":0}}
+Jugador: ¿me pasarías algo de ladrillo si te doy lana?
+{""intent"":""propose"",""give"":{""wood"":0,""brick"":0,""wool"":1,""grain"":0,""ore"":0},""receive"":{""wood"":0,""brick"":1,""wool"":0,""grain"":0,""ore"":0}}";
 
         /// <summary>Prefix of the human's message in the parse prompt.</summary>
         public const string PlayerPrefix = "Jugador: ";
