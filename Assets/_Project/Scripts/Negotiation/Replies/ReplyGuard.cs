@@ -42,6 +42,11 @@ namespace Chatan.Negotiation
         private static readonly string[] OutOfCharacter =
             { "como ia", "una ia", "modelo de lenguaje", "inteligencia artificial", "json", "decision accept", "decision reject", "decision counter" };
 
+        // A figure right after one of these is a price even without a resource: "quiero al menos tres".
+        // Other figures are just talk: "sin pensarlo dos veces", "si sale un 7".
+        private static readonly Regex Demand = new Regex(
+            @"\b(?:menos|minimo|dame|darme|das|quiero|necesito|busco|pido|exijo|ofrece|ofreceme|paga|pagame)(?: los| las| otros| otras)? (\w+)");
+
         // A clause and the punctuation that ends it.
         private static readonly Regex Clause = new Regex(@"([^.,;:!?¡¿…\n]+)([.,;:!?…\n]?)");
 
@@ -157,6 +162,16 @@ namespace Chatan.Negotiation
                 }
 
                 i += used;
+            }
+
+            foreach (Match demand in Demand.Matches(text))
+            {
+                string word = demand.Groups[1].Value;
+                bool isNumber = int.TryParse(word, out int figure) || ResourceLexicon.Numbers.TryGetValue(word, out figure);
+                if (isNumber && !IsArticle(word) && !ResourceBundle.AllTypes.Any(t => IsInTheDeal(ResourceBundle.Of(t, figure), context)))
+                {
+                    return $"pide {word}, que no está en la oferta";
+                }
             }
 
             return null;
