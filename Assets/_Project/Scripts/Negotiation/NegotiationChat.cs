@@ -35,7 +35,7 @@ namespace Chatan.Negotiation
         /// <summary>System message when a deal is no longer possible.</summary>
         public const string CannotExecute = "El trato no se puede hacer: alguien ya no tiene esos recursos.";
 
-        /// <summary>System message when the human agrees to a deal without having the cards.</summary>
+        /// <summary>System message when the human agrees to a counter-offer without having the cards.</summary>
         public const string CannotPay = "No tienes suficientes recursos para este trato.";
 
         /// <summary>System message when the human presses "Rechazar".</summary>
@@ -219,7 +219,20 @@ namespace Chatan.Negotiation
         {
             if (!_executor.CanExecute(deal, _state))
             {
-                Add(botId, Speaker.System, HumanCanPay(deal) ? CannotExecute : CannotPay);
+                if (HumanCanPay(deal))
+                {
+                    Add(botId, Speaker.System, CannotExecute);
+                }
+                else if (IsCounterOffer(botId))
+                {
+                    Add(botId, Speaker.System, CannotPay);   // the bot asked for it: nobody bluffed
+                }
+                else
+                {
+                    _relationships?.OnBluffFound(botId, _humanId);
+                    Add(botId, Speaker.System, BluffText(botId));
+                }
+
                 return;
             }
 
@@ -262,6 +275,9 @@ namespace Chatan.Negotiation
         }
 
         private string ClosedText(int botId) => $"{NameOf(botId)} no quiere seguir negociando este turno.";
+
+        /// <summary>System message when the human offered cards they do not have.</summary>
+        public string BluffText(int botId) => $"No tienes esas cartas: {NameOf(botId)} ha pillado tu farol y se ha enfadado.";
 
         private string NameOf(int botId) => Player(botId)?.Name ?? "El bot";
     }

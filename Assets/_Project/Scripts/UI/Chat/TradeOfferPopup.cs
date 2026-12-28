@@ -44,7 +44,8 @@ namespace Chatan.UI
             title.text = isCounter ? $"Contraoferta de {botName}" : $"{botName} acepta este trato";
             youGive.Show(offer.Give);
             youGet.Show(offer.Receive);
-            acceptButton.interactable = canPay;
+            // The human may go through with their own bluff; the notice warns them.
+            acceptButton.interactable = canPay || !isCounter;
             cannotPayNotice.SetActive(!canPay);
         }
 

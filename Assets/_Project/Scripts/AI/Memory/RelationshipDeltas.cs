@@ -18,6 +18,7 @@ namespace Chatan.AI
             RelationshipEventType.BlockedMyRoad => -0.20f,
             RelationshipEventType.HelpedAgainstLeader => +0.20f,
             RelationshipEventType.InsultedInChat => -0.10f,
+            RelationshipEventType.BluffedInTrade => -0.15f,
             _ => throw new ArgumentOutOfRangeException(nameof(type), type, "Unknown relationship event.")
         };
 
@@ -30,6 +31,7 @@ namespace Chatan.AI
             RelationshipEventType.BlockedMyRoad => "te bloqueó el camino",
             RelationshipEventType.HelpedAgainstLeader => "te ayudó contra el que va ganando",
             RelationshipEventType.InsultedInChat => "te insultó en el chat",
+            RelationshipEventType.BluffedInTrade => "te ofreció cartas que no tenía",
             _ => throw new ArgumentOutOfRangeException(nameof(type), type, "Unknown relationship event.")
         };
     }

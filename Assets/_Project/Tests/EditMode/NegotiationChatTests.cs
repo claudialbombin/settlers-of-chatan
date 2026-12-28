@@ -143,21 +143,63 @@ namespace Chatan.Tests
             Assert.IsFalse(_chat.HumanCanPay(_chat.OfferFrom(Bot)));
             _chat.AcceptOffer(Bot);
 
-            Assert.AreEqual(NegotiationChat.CannotPay, LastText());
+            Assert.AreEqual(_chat.BluffText(Bot), LastText());
             Assert.AreEqual(3, _state.Players[Bot].Resources.Ore);
         }
 
         [Test]
-        public void OfferingMoreThanYouHave_TheBotOnlyFindsOutAtTheEnd()
+        public void OfferingMoreThanYouHave_AngersTheBotAtTheEnd([Values] bool withButton)
         {
             Send("te doy 3 trigo por 1 mineral");   // the human holds 2
 
             Assert.IsNotNull(_chat.OfferFrom(Bot));
             Assert.IsFalse(_chat.HumanCanPay(_chat.OfferFrom(Bot)));
 
-            Send("acepto");
-            Assert.AreEqual(NegotiationChat.CannotPay, LastText());
+            Assert.AreEqual(0f, _book.For(Bot).Get(Human), "it does not know yet");
+
+            if (withButton)
+            {
+                _chat.AcceptOffer(Bot);
+            }
+            else
+            {
+                Send("acepto");
+            }
+
+            Assert.AreEqual(_chat.BluffText(Bot), LastText());
             Assert.AreEqual(2, _state.Players[Human].Resources.Grain);
+            Assert.AreEqual(
+                RelationshipMemory.ScaledDelta(RelationshipEventType.BluffedInTrade, _personality.grudge),
+                _book.For(Bot).Get(Human), 0.0001f);
+            Assert.AreEqual(0f, _book.For(2).Get(Human), "only the bot that was fooled minds");
+        }
+
+        [Test]
+        public void CounterOfferYouCannotPay_IsNotABluff()
+        {
+            SendUntilCounter();
+            _state.Players[Human].Resources = ResourceBundle.Empty;
+            _chat.AcceptOffer(Bot);
+
+            Assert.AreEqual(NegotiationChat.CannotPay, LastText());
+            Assert.AreEqual(0f, _book.For(Bot).Get(Human));
+        }
+
+        [Test]
+        public void RejectingTheCounterOffer_DoesNotBotherTheBot()
+        {
+            SendUntilCounter();
+            _chat.RejectOffer(Bot);
+
+            Assert.IsNull(_chat.OfferFrom(Bot));
+            Assert.AreEqual(0f, _book.For(Bot).Get(Human));
+        }
+
+        private void SendUntilCounter()
+        {
+            Send("te doy 1 lana por 2 mineral");
+            Assert.IsTrue(_chat.IsCounterOffer(Bot));
+            Assert.IsNotNull(_chat.OfferFrom(Bot));
         }
 
         [Test]
