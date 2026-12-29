@@ -73,6 +73,8 @@ crashlytics-build.properties
 Training/venv/
 Training/.venv/
 Training/data/
+Training/**/data/
+Training/**/.venv/
 Training/**/checkpoints/
 Training/**/runs/
 __pycache__/
