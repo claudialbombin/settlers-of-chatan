@@ -177,6 +177,7 @@ namespace Chatan.Tests
         }
 
         [TestCase("me has convencido", IntentType.Accept, 0.84f, TestName = "Classifier_NotSure_AsksTheModel")]
+        [TestCase("necesito trigo", IntentType.Unknown, 0.99f, TestName = "Classifier_SaysUnknown_AsksTheModel")]
         [TestCase(OddMessage, IntentType.Propose, 0.99f, TestName = "Classifier_OfferTheRulesCannotRead_AsksTheModel")]
         [TestCase("te doy 2 trigo por 1 mineral", IntentType.SmallTalk, 0.99f, TestName = "Classifier_DisagreesWithTheRules_AsksTheModel")]
         [TestCase("acepto, pero dame 2 trigos", IntentType.Accept, 0.99f, TestName = "Classifier_YesWithConditions_AsksTheModel")]

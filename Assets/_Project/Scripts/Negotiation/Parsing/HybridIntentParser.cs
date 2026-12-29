@@ -80,8 +80,9 @@ namespace Chatan.Negotiation
             }
 
             (IntentType type, float confidence) = _classifier.Classify(humanText);
-            if (confidence < MinConfidence)
+            if (confidence < MinConfidence || type == IntentType.Unknown)
             {
+                // "Unknown" also covers requests and doubts ("necesito trigo"), which the LLM may understand.
                 return null;
             }
 
