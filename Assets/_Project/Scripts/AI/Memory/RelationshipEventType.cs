@@ -20,6 +20,9 @@ namespace Chatan.AI
         HelpedAgainstLeader,
 
         /// <summary>They insulted me in the chat (optional, if the parser detects it).</summary>
-        InsultedInChat
+        InsultedInChat,
+
+        /// <summary>They offered me cards they did not have, and I found out when closing the deal.</summary>
+        BluffedInTrade
     }
 }

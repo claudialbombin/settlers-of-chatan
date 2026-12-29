@@ -114,7 +114,7 @@ namespace Chatan.Negotiation
                 return Reject(TradeReason.DontHaveIt);
             }
 
-            if (!proposer.Resources.Contains(offer.Give))
+            if (!SeemsAbleToPay(proposer, offer.Give))
             {
                 return Reject(TradeReason.YouDontHaveIt);
             }
@@ -176,6 +176,17 @@ namespace Chatan.Negotiation
 
             return total;
         }
+
+        /// <summary>
+        /// Whether a player could pay <paramref name="cost"/> as far as the others can tell: they know
+        /// which resources the player holds and how many cards in total, but not how many of each.
+        /// </summary>
+        /// <remarks>
+        /// So a bot can accept a deal the player cannot pay. The chat finds out when closing it.
+        /// </remarks>
+        public static bool SeemsAbleToPay(PlayerState player, ResourceBundle cost) =>
+            cost.Total <= player.Resources.Total
+            && ResourceBundle.AllTypes.All(type => cost[type] <= 0 || player.Resources[type] > 0);
 
         /// <summary>True when <paramref name="player"/> has the most visible points and at least <see cref="LeaderPoints"/>.</summary>
         public static bool IsLeader(PlayerState player, GameState state) =>

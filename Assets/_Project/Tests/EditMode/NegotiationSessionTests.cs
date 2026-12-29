@@ -145,7 +145,7 @@ namespace Chatan.Tests
         }
 
         [Test]
-        public void RejectingACounterOffer_LowersTheAffinity()
+        public void RejectingACounterOffer_DoesNotBotherTheBot()
         {
             QueueAlmostOffer();
             Say("1 madera por 1 ladrillo");
@@ -154,7 +154,7 @@ namespace Chatan.Tests
             Queue(IntentType.Reject);
             Say("ni de broma");
 
-            Assert.Less(_memory.Get(Human), 0f);
+            Assert.AreEqual(0f, _memory.Get(Human));
             Assert.IsNull(_session.PendingBotOffer);
         }
 

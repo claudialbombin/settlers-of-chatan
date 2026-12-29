@@ -22,7 +22,7 @@ namespace Chatan.Negotiation
         /// <summary>Rejects: the bot does not have what is asked for.</summary>
         DontHaveIt,
 
-        /// <summary>Rejects: the proposer does not have what they offer.</summary>
+        /// <summary>Rejects: the proposer clearly does not have what they offer (see <see cref="TradeEvaluator.SeemsAbleToPay"/>).</summary>
         YouDontHaveIt,
 
         /// <summary>Rejects: the proposer is winning and the bot will not help them.</summary>

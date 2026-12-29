@@ -9,7 +9,7 @@ namespace Chatan.AI
     /// <remarks>
     /// A robbery is written in the victim's memory; the decay runs once per round, when
     /// the turn comes back to the human (seat 0). Trades are not game events yet, so the
-    /// negotiation calls <see cref="OnTradeCompleted"/> and <see cref="OnOfferRejected"/>.
+    /// negotiation calls <see cref="OnTradeCompleted"/>, <see cref="OnOfferRejected"/> and <see cref="OnBluffFound"/>.
     /// Call <see cref="Subscribe"/> when the match starts and <see cref="Unsubscribe"/> when it ends.
     /// </remarks>
     public class RelationshipBook
@@ -60,6 +60,10 @@ namespace Chatan.AI
         /// <summary><paramref name="rejecterId"/> turned down an offer from <paramref name="botId"/>.</summary>
         public void OnOfferRejected(int botId, int rejecterId) =>
             For(botId)?.Record(rejecterId, RelationshipEventType.TradeRejectedByThem);
+
+        /// <summary><paramref name="blufferId"/> could not pay what they had offered to <paramref name="botId"/>.</summary>
+        public void OnBluffFound(int botId, int blufferId) =>
+            For(botId)?.Record(blufferId, RelationshipEventType.BluffedInTrade);
 
         private void OnRobbed(int thiefId, int victimId) =>
             For(victimId)?.Record(thiefId, RelationshipEventType.RobbedMe);

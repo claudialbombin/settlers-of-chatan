@@ -95,7 +95,7 @@ namespace Chatan.Tests
         public void ProposerWithoutTheResource_RejectsYouDontHaveIt()
         {
             var ok = Offer(1, ResourceBundle.Of(ResourceType.Wool, 3), ResourceBundle.Of(ResourceType.Ore, 1));
-            var tooMuch = Offer(1, ResourceBundle.Of(ResourceType.Wool, 5), ResourceBundle.Of(ResourceType.Ore, 1));
+            var tooMuch = Offer(1, ResourceBundle.Of(ResourceType.Ore, 1), ResourceBundle.Of(ResourceType.Brick, 1));
 
             Assert.AreNotEqual(TradeReason.YouDontHaveIt, _evaluator.Evaluate(ok, 1, _state, Personality(), null, true).Reason);
             TradeDecision d = _evaluator.Evaluate(tooMuch, 1, _state, Personality(), null, true);
@@ -154,6 +154,30 @@ namespace Chatan.Tests
 
             Assert.AreEqual(TradeDecisionType.Reject, d.Type);
             Assert.AreEqual(TradeReason.HelpsTheLeader, d.Reason);
+        }
+
+        [Test]
+        public void TheBotDoesNotKnowHowManyCardsOfEachTheHumanHas()
+        {
+            // The human holds 3 wool out of 8 cards.
+            TradeDecision five = _evaluator.Evaluate(
+                Offer(1, ResourceBundle.Of(ResourceType.Wool, 5), ResourceBundle.Of(ResourceType.Ore, 1)), 1, _state, Personality(), null, true);
+            TradeDecision nine = _evaluator.Evaluate(
+                Offer(1, ResourceBundle.Of(ResourceType.Wool, 9), ResourceBundle.Of(ResourceType.Ore, 1)), 1, _state, Personality(), null, true);
+
+            Assert.AreEqual(TradeDecisionType.Accept, five.Type);
+            Assert.AreEqual(TradeReason.YouDontHaveIt, nine.Reason, "the size of the hand is public");
+        }
+
+        [Test]
+        public void SecretPoints_DoNotGiveTheLeaderAway()
+        {
+            // 6 on the board and 3 in development cards: the others only see 6.
+            PlayerState human = _state.Players[Human];
+            human.VisiblePoints = TradeEvaluator.LeaderPoints - 1;
+            human.HiddenPoints = 3;
+
+            Assert.IsFalse(TradeEvaluator.IsLeader(human, _state));
         }
 
         [Test]

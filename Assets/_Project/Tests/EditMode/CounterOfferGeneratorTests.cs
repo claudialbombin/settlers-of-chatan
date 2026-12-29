@@ -78,7 +78,7 @@ namespace Chatan.Tests
 
             Assert.IsNotNull(counter);
             Assert.Greater(counter.Give.Total, original.Give.Total, counter.ToString());
-            Assert.IsTrue(_state.Players[Human].Resources.Contains(counter.Give), "the human must be able to pay it");
+            Assert.IsTrue(TradeEvaluator.SeemsAbleToPay(_state.Players[Human], counter.Give), "never something the human clearly lacks");
         }
 
         [Test]

@@ -203,7 +203,7 @@ namespace Chatan.Negotiation
         public TradeOffer AcceptPendingFromButton() =>
             Status == SessionStatus.Open && PendingBotOffer != null ? ConfirmPending() : null;
 
-        /// <summary>The human pressed "Rechazar" on the popup. The bot takes it personally.</summary>
+        /// <summary>The human pressed "Rechazar" on the popup. The bot only minds if it is not its counter-offer.</summary>
         public void RejectPendingFromButton() => DropPending();
 
         private TradeOffer ConfirmPending()
@@ -221,8 +221,13 @@ namespace Chatan.Negotiation
                 return;
             }
 
+            // Turning down a counter-offer is part of haggling; backing out of an agreed deal is not.
+            if (PendingBotOffer.Status != TradeStatus.Countered)
+            {
+                _memory?.Record(HumanId, RelationshipEventType.TradeRejectedByThem);
+            }
+
             PendingBotOffer.Status = TradeStatus.Rejected;
-            _memory?.Record(HumanId, RelationshipEventType.TradeRejectedByThem);
             PendingBotOffer = null;
         }
 
