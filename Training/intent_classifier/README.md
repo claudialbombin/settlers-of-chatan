@@ -35,8 +35,13 @@ Run the Unity tests after exporting. `OnnxIntentClassifierTests` checks that Uni
 - `eval/dev.csv` and `eval/test.csv`: 77 sentences each, written one by one and never used for training.
   The templates were improved once after looking at the mistakes in `dev`; `test` was only used at the end.
   They are **not** messages from real players.
-- `eval/real.csv`: messages from real players. **Still missing**, the goal is 100 or more. Save them with
-  `python add_real.py` and run `python train.py` again: it evaluates with them, but never trains with them.
+- `eval/real.csv`: 965 different messages written by people as if they were trading in Catan (1,000 collected).
+  Only for evaluating, never for training. `category` is the one they came with and `label` is our intent:
+  - Requests ("necesito trigo") and doubts ("déjame pensarlo") have no label, because none of our intents fits.
+  - Questions were split by hand, before seeing any result: `ask_needs` if they ask what the other wants or
+    needs, `unknown` if they ask what the other has. Some are debatable.
+  - Four messages that name both sides of a trade are `propose`, whatever their category.
+- To add more, run `python add_real.py` and then `python train.py`.
 
 ## Results
 
@@ -45,6 +50,24 @@ Run the Unity tests after exporting. `OnnxIntentClassifierTests` checks that Uni
 | Generated, not seen (validation) | 98.9 % | | |
 | `eval/dev.csv` | 94 % | 62 % | 100 % |
 | `eval/test.csv` | 83 % | 55 % | 100 % (42 sentences) |
+| `eval/real.csv` (764 with label) | **61 %** | 45 % | 87 % (300 of 346) |
+
+In `real`, the one that counts:
+
+| Intent | Precision | Recall |
+|---|---|---|
+| propose | 0.68 | 0.93 |
+| accept | 0.77 | 0.88 |
+| reject | 0.75 | 0.65 |
+| counter | 0.44 | 0.52 |
+| ask_needs | 0.59 | 0.67 |
+| smalltalk | 0.48 | 0.19 |
+| unknown | 0.10 | 0.09 |
+
+- When it is sure, almost half of its mistakes (22 of 46) are counter-offers taken for offers or the other way
+  round. Without counting those, it is right in 93 %.
+- It is weak with jokes: the templates only have greetings and short chatter.
+- It is also sure about 19 of the 201 messages without label, which should go to the LLM.
 
 In `test`:
 
@@ -58,8 +81,8 @@ In `test`:
 | smalltalk | 0.78 | 0.64 |
 | unknown | 0.88 | 0.64 |
 
-The gap between 98.9 % and 83 % is the price of training with generated sentences: people write in ways
-the templates do not cover. Its mistakes come with low confidence, and those messages go to the LLM.
+The drop from 98.9 % to 61 % is the price of training with generated sentences: people write in ways the
+templates do not cover. That is why the classifier is off by default.
 
 ## In the game, with Ollama
 
