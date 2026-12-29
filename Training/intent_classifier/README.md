@@ -9,7 +9,8 @@ Unity without internet or Ollama. Amounts and resources still come from `RuleBas
 1. `features.py` turns the text into 512 numbers: it hashes every group of three letters. `TextHasher.cs`
    does the same in Unity, so **change both or neither**.
 2. A network of 512 → 64 → 7 gives a probability to each intent.
-3. In the game, `HybridIntentParser` only trusts it from 0.85 up. Otherwise the message goes to the LLM.
+3. In the game, `HybridIntentParser` only trusts it from 0.85 up. Otherwise, or if it says `unknown`, the message
+   goes to the LLM.
 
 ## Run it
 
@@ -21,9 +22,9 @@ python3.12 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-python generate_dataset.py       # data/dataset.csv, about 5,900 sentences
+python generate_dataset.py       # data/dataset.csv, about 10,800 sentences
 python train.py                  # trains and evaluates with eval/dev.csv
-python train.py --final          # also with eval/test.csv
+python train.py --final          # also with the test files
 python export_onnx.py            # the model and the control values of the Unity tests
 ```
 
@@ -35,58 +36,56 @@ Run the Unity tests after exporting. `OnnxIntentClassifierTests` checks that Uni
 - `eval/dev.csv` and `eval/test.csv`: 77 sentences each, written one by one and never used for training.
   The templates were improved once after looking at the mistakes in `dev`; `test` was only used at the end.
   They are **not** messages from real players.
-- `eval/real.csv`: 965 different messages written by people as if they were trading in Catan (1,000 collected).
+- `eval/real_dev.csv` and `eval/real_test.csv`: 494 and 471 different messages written by people as if they were trading in Catan (1,000 collected).
   Only for evaluating, never for training. `category` is the one they came with and `label` is our intent:
   - Requests ("necesito trigo") and doubts ("déjame pensarlo") have no label, because none of our intents fits.
   - Questions were split by hand, before seeing any result: `ask_needs` if they ask what the other wants or
     needs, `unknown` if they ask what the other has. Some are debatable.
   - Four messages that name both sides of a trade are `propose`, whatever their category.
-- To add more, run `python add_real.py` and then `python train.py`.
+  - `real_dev` was used to see the mistakes and write more templates, once. `real_test` was only used to measure.
+    Twelve of its messages, short ones like "trato hecho", are also in the generated sentences.
+- To add more, run `python add_real.py` and then `python train.py --final`.
 
 ## Results
 
-| Sentences | Accuracy | Sure (≥ 0.85) | Right when sure |
+"Answered" are the messages the game would not send to the LLM: sure, and not `unknown`.
+
+| Sentences | Accuracy | Answered | Right when answered |
 |---|---|---|---|
-| Generated, not seen (validation) | 98.9 % | | |
-| `eval/dev.csv` | 94 % | 62 % | 100 % |
-| `eval/test.csv` | 83 % | 55 % | 100 % (42 sentences) |
-| `eval/real.csv` (764 with label) | **61 %** | 45 % | 87 % (300 of 346) |
+| Generated, not seen (validation) | 96.9 % | | |
+| `eval/dev.csv` (77) | 92 % | 51 % | 100 % |
+| `eval/test.csv` (77) | 82 % | 58 % | 98 % |
+| `eval/real_dev.csv` (397 with label) | 78 % | 57 % | 92 % |
+| `eval/real_test.csv` (367 with label) | **76 %** | 56 % | 94 % (192 of 204) |
 
-In `real`, the one that counts:
+`real_test` is the one that counts. The first version only had short, polite templates. The second one added jokes,
+questions, requests, doubts, and more ways of refusing and haggling:
 
-| Intent | Precision | Recall |
+| `real_test` | First version | Second version |
 |---|---|---|
-| propose | 0.68 | 0.93 |
-| accept | 0.77 | 0.88 |
-| reject | 0.75 | 0.65 |
-| counter | 0.44 | 0.52 |
-| ask_needs | 0.59 | 0.67 |
-| smalltalk | 0.48 | 0.19 |
-| unknown | 0.10 | 0.09 |
+| Accuracy | 60 % | **76 %** |
+| Answered | 43 % | 56 % |
+| Right when answered | 89 % | 94 % |
+| Recall: propose | 0.96 | 0.96 |
+| Recall: accept | 0.83 | 0.88 |
+| Recall: reject | 0.62 | 0.80 |
+| Recall: counter | 0.53 | 0.57 |
+| Recall: ask_needs | 0.64 | 0.96 |
+| Recall: smalltalk | 0.16 | 0.43 |
+| Recall: unknown | 0.11 | 0.81 |
 
-- When it is sure, almost half of its mistakes (22 of 46) are counter-offers taken for offers or the other way
-  round. Without counting those, it is right in 93 %.
-- It is weak with jokes: the templates only have greetings and short chatter.
-- It is also sure about 19 of the 201 messages without label, which should go to the LLM.
+- Taking a counter-offer for an offer does no harm: the game decides which one it is by looking at whether there
+  is a deal waiting. Without counting those, it is right in 98 % of what it answers.
+- Jokes are still its weak point.
+- Of the 104 messages without label in `real_test`, it wrongly answers 9 (also 9 in the first version).
+- The two halves were written in the same style, so other players could get worse results.
 
-In `test`:
-
-| Intent | Precision | Recall |
-|---|---|---|
-| propose | 0.90 | 0.82 |
-| accept | 0.67 | 0.91 |
-| reject | 0.91 | 0.91 |
-| counter | 0.85 | 1.00 |
-| ask_needs | 0.91 | 0.91 |
-| smalltalk | 0.78 | 0.64 |
-| unknown | 0.88 | 0.64 |
-
-The drop from 98.9 % to 61 % is the price of training with generated sentences: people write in ways the
-templates do not cover. That is why the classifier is off by default.
+The drop from 96.9 % to 76 % is the price of training with generated sentences: people write in ways the
+templates do not cover.
 
 ## In the game, with Ollama
 
-Four messages in `Sandbox_LLM` ("Parse híbrido") with `useOnnxClassifier` on and `qwen3.5:4b` on a laptop
+Measured with the first version. Four messages in `Sandbox_LLM` ("Parse híbrido") with `useOnnxClassifier` on and `qwen3.5:4b` on a laptop
 without GPU:
 
 | Message | Result | Answered by | Time |
