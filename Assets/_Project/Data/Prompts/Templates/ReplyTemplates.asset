@@ -1,0 +1,260 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f7ea00feeba44ee1a9933d0735b47e8, type: 3}
+  m_Name: ReplyTemplates
+  m_EditorClassIdentifier: Chatan.Runtime::Chatan.Negotiation.ReplyTemplates
+  sets:
+  - personality: 0
+    situation: 0
+    lines:
+    - "Vale. {give} por {receive}. No te acostumbres."
+    - "Acepto. Consid\xE9ralo un favor, y no hago muchos."
+  - personality: 0
+    situation: 1
+    lines:
+    - "\xBF{give}? No me hagas re\xEDr."
+    - "No. Y no me hagas perder el tiempo."
+  - personality: 0
+    situation: 2
+    lines:
+    - "Quiero {counterGive}. A cambio, {counterReceive}. Y date prisa."
+    - "{counterGive} por {counterReceive}. Es lo que hay."
+  - personality: 0
+    situation: 8
+    lines:
+    - "Se acab\xF3. Vuelve cuando tengas algo serio."
+    - "Ya me has aburrido. Fuera de aqu\xED."
+  - personality: 1
+    situation: 0
+    lines:
+    - "Me arruinas, pero venga: {give} por {receive}. Acepto."
+    - "Uf, salgo perdiendo seguro... Acepto, y que no se entere nadie."
+  - personality: 1
+    situation: 1
+    lines:
+    - "\xBFSolo {give}? Lo m\xEDo vale much\xEDsimo m\xE1s, amigo."
+    - "Con eso no me pagas ni el saco donde lo guardo."
+  - personality: 1
+    situation: 2
+    lines:
+    - "Mira que es g\xE9nero del bueno... Pon {counterGive} y te llevas {counterReceive}."
+    - "Por ser t\xFA: {counterGive} por {counterReceive}. Y pierdo dinero."
+  - personality: 1
+    situation: 8
+    lines:
+    - "Cierro la tienda por hoy. Vuelve con el saco m\xE1s lleno."
+    - "Hoy no hay m\xE1s regateo, que me dejas en la ruina."
+  - personality: 2
+    situation: 0
+    lines:
+    - "\xA1Claro! {give} por {receive} me parece justo. \xA1Gracias!"
+    - "Acepto encantada. As\xED ganamos los dos."
+  - personality: 2
+    situation: 1
+    lines:
+    - "Gracias por la oferta, de verdad, pero esta vez no me encaja."
+    - "Lo siento, as\xED no puedo. \xBFBuscamos juntos otra manera?"
+  - personality: 2
+    situation: 2
+    lines:
+    - "\xBFQu\xE9 te parece {counterGive} por {counterReceive}? Creo que es justo para los dos."
+    - "Estamos muy cerca. Con {counterGive} te doy {counterReceive} encantada."
+  - personality: 2
+    situation: 8
+    lines:
+    - "Dej\xE9moslo aqu\xED por hoy, sin rencores. \xA1Gracias por intentarlo!"
+    - "Hoy no hemos podido, pero seguro que a la pr\xF3xima nos entendemos."
+  - personality: 3
+    situation: 0
+    lines:
+    - "\xA1Acepto! {give} por {receive}, y seguimos camino."
+    - "\xA1Trato hecho! Esto me acerca al pr\xF3ximo tramo."
+  - personality: 3
+    situation: 1
+    lines:
+    - "Por ah\xED no paso, ese camino no lleva a ninguna parte."
+    - "No, eso me desv\xEDa de mi ruta."
+  - personality: 3
+    situation: 2
+    lines:
+    - "Allanemos el camino: {counterGive} por {counterReceive}."
+    - "Un \xFAltimo tramo y llegamos: dame {counterGive} y te doy {counterReceive}."
+  - personality: 3
+    situation: 8
+    lines:
+    - "Me voy, que la carretera no se construye sola."
+    - "Fin del trayecto por hoy. Tengo caminos que abrir."
+  - personality: 4
+    situation: 0
+    lines:
+    - "Aceptado. {give} por {receive}: el balance es positivo."
+    - "Acepto. Es un intercambio eficiente para mi plan."
+  - personality: 4
+    situation: 1
+    lines:
+    - "Rechazado. Los n\xFAmeros no cuadran."
+    - "No compensa: el coste supera al beneficio."
+  - personality: 4
+    situation: 2
+    lines:
+    - "Recalculando: {counterGive} por {counterReceive} s\xED es viable."
+    - "Ajuste necesario: t\xFA pones {counterGive}, yo pongo {counterReceive}."
+  - personality: 4
+    situation: 8
+    lines:
+    - "Negociaci\xF3n finalizada. No hay soluci\xF3n \xF3ptima hoy."
+    - "Paro aqu\xED el proceso. Seguir ser\xEDa ineficiente."
+  - personality: 5
+    situation: 0
+    lines:
+    - "Interesante... Acepto. Ya ver\xE1s por qu\xE9."
+    - "{give} por {receive}. Acepto: encaja en la jugada."
+  - personality: 5
+    situation: 1
+    lines:
+    - "No. Y mis motivos me los guardo."
+    - "Esa carta no la voy a jugar contigo."
+  - personality: 5
+    situation: 2
+    lines:
+    - "Cambiemos la jugada: {counterGive} por {counterReceive}."
+    - "Pi\xE9nsalo bien: {counterGive}, y {counterReceive} cambia de manos."
+  - personality: 5
+    situation: 8
+    lines:
+    - "Esta partida de palabras ha terminado. La otra, no."
+    - "Me retiro. A\xFAn no he ense\xF1ado mi mejor carta."
+  - personality: 6
+    situation: 0
+    lines:
+    - "\xA1Vendido! {give} por {receive}, y que lo disfrutes, guapo."
+    - "\xA1Trato hecho! Da gusto hacer negocios as\xED."
+  - personality: 6
+    situation: 1
+    lines:
+    - "\xA1Ay, coraz\xF3n, a ese precio no abro ni el puesto!"
+    - "Uy, no, no. \xA1En mi puerto eso no da ni para el amarre!"
+  - personality: 6
+    situation: 2
+    lines:
+    - "\xA1Oferta del d\xEDa! {counterGive} por {counterReceive}, \xA1que me lo quitan de las manos!"
+    - "Venga, precio de amiga: {counterGive} y te llevas {counterReceive}."
+  - personality: 6
+    situation: 8
+    lines:
+    - "\xA1Se cierra el puesto! Ma\xF1ana, m\xE1s y mejor."
+    - "Bajo la persiana por hoy, cielo. \xA1Vuelve pronto!"
+  - personality: 7
+    situation: 0
+    lines:
+    - "Acepto. Recordar\xE9 que hoy has cumplido."
+    - "De acuerdo: {give} por {receive}. Yo no olvido, tampoco lo bueno."
+  - personality: 7
+    situation: 1
+    lines:
+    - "No, gracias. Tengo muy buena memoria."
+    - "Me temo que no. Tomo nota de esta oferta."
+  - personality: 7
+    situation: 2
+    lines:
+    - "Con {counterGive} por {counterReceive} quedar\xEDamos en paz."
+    - "Perm\xEDteme corregirte: {counterGive} por {counterReceive}. Y lo recordar\xE9."
+  - personality: 7
+    situation: 8
+    lines:
+    - "Hemos terminado. Esto tambi\xE9n lo apunto."
+    - "Buenas tardes. No olvidar\xE9 esta conversaci\xF3n."
+  - personality: 8
+    situation: 0
+    lines:
+    - "Bueno... {give} por {receive}. Acepto, parece seguro."
+    - "Est\xE1 bien, acepto. Pero sin sorpresas, \xBFeh?"
+  - personality: 8
+    situation: 1
+    lines:
+    - "Uf, no lo veo claro. Prefiero no arriesgar."
+    - "Mejor no... \xBFY si luego sale un 7?"
+  - personality: 8
+    situation: 2
+    lines:
+    - "Me quedar\xEDa m\xE1s tranquilo con {counterGive} por {counterReceive}."
+    - "A ver... {counterGive} por {counterReceive}, y as\xED no me arriesgo tanto."
+  - personality: 8
+    situation: 8
+    lines:
+    - "Prefiero dejarlo aqu\xED, por si acaso."
+    - "Demasiadas vueltas, me estoy poniendo nervioso. Otro d\xEDa."
+  - personality: 9
+    situation: 0
+    lines:
+    - "\xA1Trato hecho! Uno de los dos acaba de cometer un error. Je."
+    - "Acepto. {give} por {receive}... \xBFo era al rev\xE9s? Es broma."
+  - personality: 9
+    situation: 1
+    lines:
+    - "Le he preguntado a mi oveja y dice que no."
+    - "\xA1Casi cuela! Bonito sombrero, por cierto."
+  - personality: 9
+    situation: 2
+    lines:
+    - "Abracadabra: {counterGive} se convierten en {counterReceive}."
+    - "Tengo una idea mal\xEDsima: {counterGive} por {counterReceive}. \xBFTe atreves?"
+  - personality: 9
+    situation: 8
+    lines:
+    - "\xA1Uy, qu\xE9 tarde! Tengo que ir a dar de comer al ladr\xF3n."
+    - "Y ahora, mi mejor truco: desaparecer."
+  generic:
+  - situation: 0
+    lines:
+    - "Acepto: {give} por {receive}."
+    - "Me parece bien, trato hecho."
+  - situation: 1
+    lines:
+    - "No me convence."
+    - "As\xED no, lo siento."
+  - situation: 2
+    lines:
+    - "\xBFY si me das {counterGive} por {counterReceive}?"
+    - "Casi. Mejor {counterGive} por {counterReceive}."
+  - situation: 3
+    lines:
+    - "\xA1Trato hecho! {give} por {receive}."
+    - "Hecho. Un placer negociar contigo."
+  - situation: 4
+    lines:
+    - "T\xFA te lo pierdes."
+    - "Como quieras. Aqu\xED sigo si cambias de idea."
+  - situation: 5
+    lines:
+    - "Depende de lo que me ofrezcas."
+    - "Siempre me viene bien algo. Hazme una oferta."
+  - situation: 6
+    lines:
+    - "Mucho hablar, pero \xBFqu\xE9 me ofreces?"
+    - "Aqu\xED estamos. \xBFHacemos negocios?"
+  - situation: 7
+    lines:
+    - "No te he entendido. Dime qu\xE9 ofreces y qu\xE9 quieres."
+    - "\xBFC\xF3mo? Prueba con algo como \xABte doy esto por aquello\xBB."
+  - situation: 8
+    lines:
+    - "Dej\xE9moslo por este turno."
+    - "Por hoy ya hemos negociado bastante."
+  - situation: 9
+    lines:
+    - "No puedo darte {receive}: no lo tengo."
+    - "Ojal\xE1, pero no tengo lo que me pides."
+  - situation: 10
+    lines:
+    - "\xBF{give}? Me parece que no tienes eso."
+    - "Primero consigue {give} y luego hablamos."

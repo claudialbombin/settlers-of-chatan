@@ -19,7 +19,8 @@ namespace Chatan.Dev
     /// Lives in <c>Sandbox_LLM</c> (built by Chatan → LLM → Build LLM Playground). Reply
     /// uses a sample context (the human offers 2 grain for 1 ore) with the decision chosen in
     /// the second dropdown and the personality dragged into <see cref="personality"/>. Parse
-    /// híbrido runs the game's parser and says whether the rules or the LLM answered. The
+    /// híbrido runs the game's parser and says whether the rules or the LLM answered. Reply also
+    /// says whether <see cref="ReplyGuard"/> would let the sentence through. The
     /// model is created again on every send, so <c>useMock</c> can be switched in Play mode.
     /// </remarks>
     public class LlmPlayground : MonoBehaviour
@@ -28,7 +29,7 @@ namespace Chatan.Dev
         public static readonly IReadOnlyList<string> ModeOptions = new[] { "Parse", "Reply", "Parse híbrido" };
 
         /// <summary>Options of the decision dropdown, in order.</summary>
-        public static readonly IReadOnlyList<string> DecisionOptions = new[] { "accept", "reject", "counter", "sin oferta" };
+        public static readonly IReadOnlyList<string> DecisionOptions = new[] { "accept", "reject", "counter", "sin oferta", "cierre" };
 
         [SerializeField] private LlmSettings settings;
         [SerializeField] private PersonalityProfile personality;
@@ -63,11 +64,17 @@ namespace Chatan.Dev
         /// <param name="profile">The bot's personality, or null.</param>
         public static LlmRequest BuildRequest(string text, bool reply, int decisionIndex, PersonalityProfile profile)
         {
-            if (!reply)
-            {
-                return PromptBuilder.BuildParseRequest(text, null);
-            }
+            return reply
+                ? PromptBuilder.BuildReplyRequest(BuildContext(text, decisionIndex, profile))
+                : PromptBuilder.BuildParseRequest(text, null);
+        }
 
+        /// <summary>The sample situation used by Reply: the human offers 2 grain for 1 ore.</summary>
+        /// <param name="text">The human's message.</param>
+        /// <param name="decisionIndex">Index in <see cref="DecisionOptions"/>.</param>
+        /// <param name="profile">The bot's personality, or null.</param>
+        public static ReplyContext BuildContext(string text, int decisionIndex, PersonalityProfile profile)
+        {
             var offer = new TradeOffer
             {
                 FromPlayerId = FakeGameStateFactory.HumanId,
@@ -105,13 +112,17 @@ namespace Chatan.Dev
                         Status = TradeStatus.Countered
                     };
                     break;
+                case 4:
+                    context.Decision = new TradeDecision { Type = TradeDecisionType.Reject, Reason = TradeReason.TooLittle };
+                    context.SessionClosing = true;
+                    break;
                 default:
                     context.HumanIntent = IntentType.SmallTalk;
                     context.OfferOnTable = null;
                     break;
             }
 
-            return PromptBuilder.BuildReplyRequest(context);
+            return context;
         }
 
         /// <summary>What the hybrid parser understood, in one readable text.</summary>
@@ -120,6 +131,15 @@ namespace Chatan.Dev
             string source = usedLlm ? "LLM" : "reglas";
             string offer = intent.Offer != null ? $"\nda [{intent.Offer.Give}] por [{intent.Offer.Receive}]" : string.Empty;
             return $"{intent.Type} (vía {source}){offer}";
+        }
+
+        /// <summary>The sentence as the game would show it, and what the guard thinks of it.</summary>
+        public static string DescribeReply(string raw, ReplyContext context)
+        {
+            string text = LlmReplyGenerator.Clean(raw, context.Personality != null ? context.Personality.displayName : null);
+            return ReplyGuard.IsAcceptable(text, context, out string why)
+                ? $"{text}\n[guard: ok]"
+                : $"{text}\n[guard: descartada, {why}]";
         }
 
         // async void is fine for a UI event handler: everything is caught inside.
@@ -138,7 +158,8 @@ namespace Chatan.Dev
 
             bool hybrid = mode != null && mode.value == 2;
             bool reply = mode != null && mode.value == 1;
-            LlmRequest request = BuildRequest(text, reply, decision != null ? decision.value : 0, personality);
+            int decisionIndex = decision != null ? decision.value : 0;
+            LlmRequest request = BuildRequest(text, reply, decisionIndex, personality);
             ILanguageModel model = LanguageModelFactory.Create(settings);
 
             send.interactable = false;
@@ -167,10 +188,13 @@ namespace Chatan.Dev
                     return;   // the scene was closed while waiting
                 }
 
+                string answer = reply && response.Success
+                    ? DescribeReply(response.Text, BuildContext(text, decisionIndex, personality))
+                    : response.Text;
                 Show(response.Success
-                    ? $"<b>{model.DisplayName}</b> ({response.LatencySeconds:0.0} s)\n{response.Text}"
+                    ? $"<b>{model.DisplayName}</b> ({response.LatencySeconds:0.0} s)\n{answer}"
                     : $"<color=#ff8080><b>Error</b> ({response.LatencySeconds:0.0} s)\n{response.Error}</color>");
-                Debug.Log($"[LLM Playground] {(reply ? "Reply" : "Parse")} \"{text}\" → {response}");
+                Debug.Log($"[LLM Playground] {(reply ? "Reply" : "Parse")} \"{text}\" → {(response.Success ? answer : response.Error)}");
             }
             catch (OperationCanceledException)
             {

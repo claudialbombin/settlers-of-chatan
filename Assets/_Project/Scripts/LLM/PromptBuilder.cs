@@ -166,7 +166,11 @@ Jugador: ¿me pasarías algo de ladrillo si te doy lana?
 
                 if (context.CounterOffer != null)
                 {
-                    sb.AppendLine($"Tu contraoferta: que te dé {Spanish(context.CounterOffer.Give)} y tú le das {Spanish(context.CounterOffer.Receive)}.");
+                    // Small models swap the two sides easily, so it is said twice, the second time as the bot would.
+                    string wanted = Spanish(context.CounterOffer.Give);
+                    string given = Spanish(context.CounterOffer.Receive);
+                    sb.AppendLine($"Tu contraoferta: EL JUGADOR te da {wanted} y TÚ le das {given}.");
+                    sb.AppendLine($"Dilo en este sentido, con tu estilo: \"Dame {wanted} y te doy {given}\".");
                 }
             }
             else

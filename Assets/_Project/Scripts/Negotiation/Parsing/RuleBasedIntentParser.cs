@@ -232,7 +232,7 @@ namespace Chatan.Negotiation
         }
 
         /// <summary>Reads "trigo", "2 trigo", "dos de trigo" or "un par de ovejas" starting at <paramref name="i"/>.</summary>
-        private static bool TryReadAmount(string[] words, int i, out ResourceBundle amount, out int used)
+        internal static bool TryReadAmount(string[] words, int i, out ResourceBundle amount, out int used)
         {
             int next = i;
             int quantity = 1;
