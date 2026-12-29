@@ -13,6 +13,7 @@ from features import DIM, LABELS, featurize
 
 HERE = Path(__file__).parent
 CONFIDENT = 0.85  # same threshold as HybridIntentParser
+UNKNOWN = LABELS.index("unknown")
 
 
 def build_model() -> nn.Sequential:
@@ -27,15 +28,20 @@ def load(path: Path) -> tuple[np.ndarray, np.ndarray, list[str]]:
     return x, y, [r["text"] for r in rows]
 
 
+def answers(probs: np.ndarray) -> np.ndarray:
+    """When the game uses the network's answer. If it is not sure or says "unknown", the LLM reads the message."""
+    return (probs.max(1) >= CONFIDENT) & (probs.argmax(1) != UNKNOWN)
+
+
 def evaluate(model: nn.Module, path: Path, name: str, show_errors: bool) -> None:
     x, y, texts = load(path)
     with torch.no_grad():
         probs = torch.softmax(model(torch.from_numpy(x)), dim=1).numpy()
-    guess, sure = probs.argmax(1), probs.max(1) >= CONFIDENT
+    guess, sure = probs.argmax(1), answers(probs)
     print(f"\n== {name}: {len(y)} sentences ==")
     print(classification_report(y, guess, labels=range(len(LABELS)), target_names=LABELS, zero_division=0))
     right = (guess == y)[sure].mean() if sure.any() else 0
-    print(f"sure (>= {CONFIDENT}) in {sure.mean():.0%} of them, and then right in {right:.0%}")
+    print(f"it answers {sure.mean():.0%} of them ({sure.sum()}) without the LLM, and then it is right in {right:.0%}")
     if show_errors:
         for i in np.flatnonzero(guess != y):
             print(f"  {probs[i].max():.2f} {LABELS[y[i]]:>9} -> {LABELS[guess[i]]:<9} {texts[i]}")
@@ -49,12 +55,12 @@ def evaluate_without_intent(model: nn.Module, path: Path) -> None:
         return
     with torch.no_grad():
         probs = torch.softmax(model(torch.tensor([featurize(t) for t in texts])), dim=1).numpy()
-    print(f"\n{len(texts)} messages fit no intent; the network is sure about {(probs.max(1) >= CONFIDENT).sum()} of them")
+    print(f"\n{len(texts)} messages fit no intent; the network wrongly answers {answers(probs).sum()} of them")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--final", action="store_true", help="also evaluate eval/test.csv (do not tune with it)")
+    parser.add_argument("--final", action="store_true", help="also evaluate the test files (do not tune with them)")
     final = parser.parse_args().final
 
     torch.manual_seed(0)
@@ -83,12 +89,10 @@ def main() -> None:
     evaluate(model, HERE / "eval" / "dev.csv", "written one by one, dev", show_errors=True)
     if final:
         evaluate(model, HERE / "eval" / "test.csv", "written one by one, test", show_errors=True)
-    real = HERE / "eval" / "real.csv"
-    if real.exists():
-        evaluate(model, real, "written by real players", show_errors=True)
+    for part in ("dev", "test") if final else ("dev",):
+        real = HERE / "eval" / f"real_{part}.csv"
+        evaluate(model, real, f"written by people, {part}", show_errors=True)
         evaluate_without_intent(model, real)
-    else:
-        print("\n(no eval/real.csv yet: save real messages with add_real.py)")
     torch.save(model.state_dict(), HERE / "data" / "model.pt")
 
 

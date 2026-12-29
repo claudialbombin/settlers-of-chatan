@@ -1,4 +1,4 @@
-"""Saves messages written by real players in eval/real.csv, to evaluate the network with them.
+"""Saves new messages written by people in eval/real_test.csv, to evaluate the network with them.
 
 Type a message exactly as the player wrote it, then the number of its intent (0 if none fits). An empty message
 ends.
@@ -9,8 +9,7 @@ from pathlib import Path
 
 from features import LABELS
 
-REAL = Path(__file__).parent / "eval" / "real.csv"
-GOAL = 100
+REAL = Path(__file__).parent / "eval" / "real_test.csv"
 
 
 def read_texts() -> set[str]:
@@ -30,7 +29,7 @@ def ask_label() -> str:
 
 def main() -> None:
     texts = read_texts()
-    while text := input(f"[{len(texts)}/{GOAL}] message: ").strip():
+    while text := input(f"[{len(texts)}] message: ").strip():
         if text in texts:
             print("  already saved")
             continue
