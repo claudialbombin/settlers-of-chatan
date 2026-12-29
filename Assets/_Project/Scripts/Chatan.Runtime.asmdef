@@ -2,6 +2,7 @@
     "name": "Chatan.Runtime",
     "rootNamespace": "Chatan",
     "references": [
+        "Unity.InferenceEngine",
         "Unity.InputSystem",
         "Unity.TextMeshPro",
         "UnityEngine.UI"
