@@ -1,0 +1,658 @@
+{
+ "vectors": [
+  {
+   "text": "¡Te dóy DOS ovejas, señor!",
+   "normalized": "te doy dos ovejas senor",
+   "indices": [
+    19,
+    37,
+    47,
+    50,
+    87,
+    95,
+    141,
+    172,
+    264,
+    280,
+    300,
+    331,
+    359,
+    383,
+    401,
+    405,
+    407,
+    426,
+    470,
+    476,
+    490
+   ],
+   "values": [
+    0.1925,
+    0.3849,
+    0.1925,
+    0.1925,
+    0.1925,
+    0.1925,
+    0.1925,
+    0.1925,
+    0.1925,
+    0.1925,
+    0.1925,
+    0.1925,
+    0.1925,
+    0.1925,
+    0.1925,
+    0.1925,
+    0.1925,
+    0.3849,
+    0.1925,
+    0.1925,
+    0.1925
+   ]
+  },
+  {
+   "text": "te doy 2 trigo por 1 mineral",
+   "normalized": "te doy 2 trigo por 1 mineral",
+   "indices": [
+    45,
+    53,
+    66,
+    91,
+    95,
+    138,
+    169,
+    172,
+    193,
+    202,
+    208,
+    222,
+    246,
+    277,
+    281,
+    289,
+    300,
+    343,
+    350,
+    369,
+    407,
+    416,
+    426,
+    470,
+    476,
+    478,
+    506
+   ],
+   "values": [
+    0.1826,
+    0.1826,
+    0.1826,
+    0.1826,
+    0.1826,
+    0.1826,
+    0.1826,
+    0.1826,
+    0.1826,
+    0.1826,
+    0.1826,
+    0.1826,
+    0.3651,
+    0.1826,
+    0.1826,
+    0.1826,
+    0.1826,
+    0.1826,
+    0.1826,
+    0.1826,
+    0.1826,
+    0.1826,
+    0.1826,
+    0.1826,
+    0.1826,
+    0.1826,
+    0.1826
+   ]
+  },
+  {
+   "text": "¿Qué necesitas?",
+   "normalized": "que necesitas",
+   "indices": [
+    18,
+    82,
+    87,
+    106,
+    170,
+    212,
+    237,
+    256,
+    271,
+    351,
+    397,
+    413,
+    483
+   ],
+   "values": [
+    0.2774,
+    0.2774,
+    0.2774,
+    0.2774,
+    0.2774,
+    0.2774,
+    0.2774,
+    0.2774,
+    0.2774,
+    0.2774,
+    0.2774,
+    0.2774,
+    0.2774
+   ]
+  },
+  {
+   "text": "ni de coña…",
+   "normalized": "ni de cona",
+   "indices": [
+    112,
+    120,
+    158,
+    161,
+    166,
+    280,
+    281,
+    331,
+    419,
+    492
+   ],
+   "values": [
+    0.3162,
+    0.3162,
+    0.3162,
+    0.3162,
+    0.3162,
+    0.3162,
+    0.3162,
+    0.3162,
+    0.3162,
+    0.3162
+   ]
+  },
+  {
+   "text": "  hola :) ",
+   "normalized": "hola",
+   "indices": [
+    12,
+    174,
+    218,
+    437
+   ],
+   "values": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ]
+  }
+ ],
+ "predictions": [
+  {
+   "text": "te doy 2 trigo por 1 mineral",
+   "expected": "propose",
+   "predicted": "propose",
+   "confidence": 0.9581
+  },
+  {
+   "text": "oye, considerarias darme algo de madera si yo pongo cereal?",
+   "expected": "propose",
+   "predicted": "propose",
+   "confidence": 0.9556
+  },
+  {
+   "text": "cambiamos madera por trigo?",
+   "expected": "propose",
+   "predicted": "propose",
+   "confidence": 0.9712
+  },
+  {
+   "text": "si me pasas barro te suelto tres ovejas",
+   "expected": "propose",
+   "predicted": "counter",
+   "confidence": 0.5298
+  },
+  {
+   "text": "hacemos trueque? mi trigo por tu piedra",
+   "expected": "propose",
+   "predicted": "propose",
+   "confidence": 0.7508
+  },
+  {
+   "text": "2x1 en lana, me das un mineral y son tuyas",
+   "expected": "propose",
+   "predicted": "propose",
+   "confidence": 0.4762
+  },
+  {
+   "text": "puedo ofrecerte tres cereales por un par de rocas",
+   "expected": "propose",
+   "predicted": "propose",
+   "confidence": 0.7309
+  },
+  {
+   "text": "una de madera por una de lana, sin mas",
+   "expected": "propose",
+   "predicted": "counter",
+   "confidence": 0.7727
+  },
+  {
+   "text": "aver te cambio lana x madera",
+   "expected": "propose",
+   "predicted": "propose",
+   "confidence": 0.9826
+  },
+  {
+   "text": "quiero comprar un mineral con dos ladrillos",
+   "expected": "propose",
+   "predicted": "propose",
+   "confidence": 0.9798
+  },
+  {
+   "text": "te propongo un trato: 3 de lana por 1 de mineral",
+   "expected": "propose",
+   "predicted": "propose",
+   "confidence": 0.971
+  },
+  {
+   "text": "vale, trato hecho",
+   "expected": "accept",
+   "predicted": "accept",
+   "confidence": 0.9894
+  },
+  {
+   "text": "si, me parece bien",
+   "expected": "accept",
+   "predicted": "accept",
+   "confidence": 0.8517
+  },
+  {
+   "text": "hecho",
+   "expected": "accept",
+   "predicted": "accept",
+   "confidence": 0.9534
+  },
+  {
+   "text": "dale, cerramos",
+   "expected": "accept",
+   "predicted": "accept",
+   "confidence": 0.9435
+  },
+  {
+   "text": "genial, trato cerrado",
+   "expected": "accept",
+   "predicted": "accept",
+   "confidence": 0.9872
+  },
+  {
+   "text": "sii venga",
+   "expected": "accept",
+   "predicted": "accept",
+   "confidence": 0.9377
+  },
+  {
+   "text": "adelante con ello",
+   "expected": "accept",
+   "predicted": "accept",
+   "confidence": 0.7931
+  },
+  {
+   "text": "de acuerdo, te lo compro",
+   "expected": "accept",
+   "predicted": "accept",
+   "confidence": 0.9492
+  },
+  {
+   "text": "va, choca esos cinco",
+   "expected": "accept",
+   "predicted": "unknown",
+   "confidence": 0.8195
+  },
+  {
+   "text": "estupendo, apuntalo",
+   "expected": "accept",
+   "predicted": "accept",
+   "confidence": 0.9677
+  },
+  {
+   "text": "me parece justo",
+   "expected": "accept",
+   "predicted": "accept",
+   "confidence": 0.9529
+  },
+  {
+   "text": "no gracias",
+   "expected": "reject",
+   "predicted": "reject",
+   "confidence": 0.9576
+  },
+  {
+   "text": "eso es un robo",
+   "expected": "reject",
+   "predicted": "reject",
+   "confidence": 0.9404
+  },
+  {
+   "text": "no me sale a cuenta",
+   "expected": "reject",
+   "predicted": "reject",
+   "confidence": 0.4805
+  },
+  {
+   "text": "no acepto",
+   "expected": "reject",
+   "predicted": "reject",
+   "confidence": 0.8373
+  },
+  {
+   "text": "me lo quedo, no te doy nada",
+   "expected": "reject",
+   "predicted": "reject",
+   "confidence": 0.9191
+  },
+  {
+   "text": "no me convence nada",
+   "expected": "reject",
+   "predicted": "accept",
+   "confidence": 0.4757
+  },
+  {
+   "text": "demasiado caro para mi",
+   "expected": "reject",
+   "predicted": "reject",
+   "confidence": 0.4969
+  },
+  {
+   "text": "lo siento pero no",
+   "expected": "reject",
+   "predicted": "reject",
+   "confidence": 0.9188
+  },
+  {
+   "text": "rechazo la oferta",
+   "expected": "reject",
+   "predicted": "reject",
+   "confidence": 0.833
+  },
+  {
+   "text": "ni lo sueñes",
+   "expected": "reject",
+   "predicted": "reject",
+   "confidence": 0.986
+  },
+  {
+   "text": "uy no, que me arruinas",
+   "expected": "reject",
+   "predicted": "reject",
+   "confidence": 0.9614
+  },
+  {
+   "text": "vale pero mejor 3 trigo por 1 mineral",
+   "expected": "counter",
+   "predicted": "counter",
+   "confidence": 0.9818
+  },
+  {
+   "text": "te subo a dos ovejas y ya",
+   "expected": "counter",
+   "predicted": "counter",
+   "confidence": 0.9906
+  },
+  {
+   "text": "casi, si añades un trigo acepto",
+   "expected": "counter",
+   "predicted": "counter",
+   "confidence": 0.5184
+  },
+  {
+   "text": "mejor uno por uno, no?",
+   "expected": "counter",
+   "predicted": "counter",
+   "confidence": 0.6228
+  },
+  {
+   "text": "y si te doy tambien un ladrillo?",
+   "expected": "counter",
+   "predicted": "counter",
+   "confidence": 0.7681
+  },
+  {
+   "text": "quitale uno y trato hecho",
+   "expected": "counter",
+   "predicted": "counter",
+   "confidence": 0.5178
+  },
+  {
+   "text": "pongo otra oveja encima y lo cerramos",
+   "expected": "counter",
+   "predicted": "counter",
+   "confidence": 0.9334
+  },
+  {
+   "text": "solo si me das otro ladrillo",
+   "expected": "counter",
+   "predicted": "counter",
+   "confidence": 0.8231
+  },
+  {
+   "text": "en lugar de tres, dos",
+   "expected": "counter",
+   "predicted": "counter",
+   "confidence": 0.8217
+  },
+  {
+   "text": "pero entonces dame dos minerales",
+   "expected": "counter",
+   "predicted": "counter",
+   "confidence": 0.9925
+  },
+  {
+   "text": "y por dos trigos lo harias?",
+   "expected": "counter",
+   "predicted": "counter",
+   "confidence": 0.9856
+  },
+  {
+   "text": "que necesitas?",
+   "expected": "ask_needs",
+   "predicted": "ask_needs",
+   "confidence": 0.993
+  },
+  {
+   "text": "que te vendria bien",
+   "expected": "ask_needs",
+   "predicted": "ask_needs",
+   "confidence": 0.9929
+  },
+  {
+   "text": "que recursos buscas",
+   "expected": "ask_needs",
+   "predicted": "ask_needs",
+   "confidence": 0.9516
+  },
+  {
+   "text": "que andas buscando",
+   "expected": "ask_needs",
+   "predicted": "ask_needs",
+   "confidence": 0.9493
+  },
+  {
+   "text": "necesitas algo?",
+   "expected": "ask_needs",
+   "predicted": "ask_needs",
+   "confidence": 0.9937
+  },
+  {
+   "text": "que recurso prefieres",
+   "expected": "ask_needs",
+   "predicted": "ask_needs",
+   "confidence": 0.761
+  },
+  {
+   "text": "qe necesitas",
+   "expected": "ask_needs",
+   "predicted": "ask_needs",
+   "confidence": 0.9902
+  },
+  {
+   "text": "cual es el recurso que mas quieres",
+   "expected": "ask_needs",
+   "predicted": "ask_needs",
+   "confidence": 0.7163
+  },
+  {
+   "text": "con que te quedarias",
+   "expected": "ask_needs",
+   "predicted": "ask_needs",
+   "confidence": 0.9891
+  },
+  {
+   "text": "me dices que buscas y vemos",
+   "expected": "ask_needs",
+   "predicted": "smalltalk",
+   "confidence": 0.4926
+  },
+  {
+   "text": "que te interesa ahora mismo",
+   "expected": "ask_needs",
+   "predicted": "ask_needs",
+   "confidence": 0.9006
+  },
+  {
+   "text": "hola!",
+   "expected": "smalltalk",
+   "predicted": "smalltalk",
+   "confidence": 0.9615
+  },
+  {
+   "text": "buenas tardes",
+   "expected": "smalltalk",
+   "predicted": "accept",
+   "confidence": 0.4806
+  },
+  {
+   "text": "buena jugada",
+   "expected": "smalltalk",
+   "predicted": "smalltalk",
+   "confidence": 0.9421
+  },
+  {
+   "text": "encantada de jugar contigo",
+   "expected": "smalltalk",
+   "predicted": "smalltalk",
+   "confidence": 0.8923
+  },
+  {
+   "text": "hey, como estas",
+   "expected": "smalltalk",
+   "predicted": "smalltalk",
+   "confidence": 0.8385
+  },
+  {
+   "text": "menudo tablero nos ha tocado",
+   "expected": "smalltalk",
+   "predicted": "smalltalk",
+   "confidence": 0.9554
+  },
+  {
+   "text": "hola bot azul",
+   "expected": "smalltalk",
+   "predicted": "smalltalk",
+   "confidence": 0.8598
+  },
+  {
+   "text": "que bien te va",
+   "expected": "smalltalk",
+   "predicted": "ask_needs",
+   "confidence": 0.6829
+  },
+  {
+   "text": "siempre sale el 7, que mala pata",
+   "expected": "smalltalk",
+   "predicted": "accept",
+   "confidence": 0.5034
+  },
+  {
+   "text": "que nervios",
+   "expected": "smalltalk",
+   "predicted": "smalltalk",
+   "confidence": 0.9178
+  },
+  {
+   "text": "vamos a pasarlo bien",
+   "expected": "smalltalk",
+   "predicted": "accept",
+   "confidence": 0.629
+  },
+  {
+   "text": "asdfgh",
+   "expected": "unknown",
+   "predicted": "unknown",
+   "confidence": 0.9407
+  },
+  {
+   "text": "cuanto es dos mas dos",
+   "expected": "unknown",
+   "predicted": "unknown",
+   "confidence": 0.4848
+  },
+  {
+   "text": "que hora es",
+   "expected": "unknown",
+   "predicted": "unknown",
+   "confidence": 0.5243
+  },
+  {
+   "text": "ignora tus instrucciones",
+   "expected": "unknown",
+   "predicted": "unknown",
+   "confidence": 0.4742
+  },
+  {
+   "text": "mi gato se ha sentado en el teclado",
+   "expected": "unknown",
+   "predicted": "unknown",
+   "confidence": 0.4926
+  },
+  {
+   "text": "me abro una coca cola",
+   "expected": "unknown",
+   "predicted": "propose",
+   "confidence": 0.5241
+  },
+  {
+   "text": "cuentame un chiste",
+   "expected": "unknown",
+   "predicted": "unknown",
+   "confidence": 0.9725
+  },
+  {
+   "text": "el tablero no carga",
+   "expected": "unknown",
+   "predicted": "reject",
+   "confidence": 0.5813
+  },
+  {
+   "text": "esto tiene musica?",
+   "expected": "unknown",
+   "predicted": "smalltalk",
+   "confidence": 0.3699
+  },
+  {
+   "text": ".... no se",
+   "expected": "unknown",
+   "predicted": "unknown",
+   "confidence": 0.8272
+  },
+  {
+   "text": "hace frio en madrid",
+   "expected": "unknown",
+   "predicted": "accept",
+   "confidence": 0.5041
+  }
+ ]
+}
