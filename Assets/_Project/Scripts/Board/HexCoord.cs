@@ -50,6 +50,17 @@ namespace Chatan.Board
             }
             return result;
         }
+        public VertexCoord[] Corners() => new[]
+        {
+            new VertexCoord(this, VertexCorner.North),                           // N
+            new VertexCoord(new HexCoord(Q+1,R-1), VertexCorner.South),             // NE
+            new VertexCoord(new HexCoord(Q, R+1), VertexCorner.North),             // SE
+            new VertexCoord(this, VertexCorner.South),                           // S
+            new VertexCoord(new HexCoord(Q-1,R+1), VertexCorner.North),             // SW
+            new VertexCoord(new HexCoord(Q,R-1), VertexCorner.South),             // NW
+        }; 
+
+
         // q grows to the east and r to the south-east; the third cube coordinate
         public int S => -Q-R;
 
@@ -63,13 +74,13 @@ namespace Chatan.Board
         {
             var result = new List<HexCoord>();
 
-            for (int dq = -radius; dq <= radius; dq++)                  // (1)
+            for (int dq = -radius; dq <= radius; dq++)
             {
-                for (int dr = -radius; dr <= radius; dr++)              // (1)
+                for (int dr = -radius; dr <= radius; dr++)
                 {
-                    var hex = new HexCoord(center.Q +dq,center.R+dr);             // (2)
+                    var hex = new HexCoord(center.Q +dq,center.R+dr);
 
-                    if (center.DistanceTo(hex)<= radius)                                      // (3)
+                    if (center.DistanceTo(hex)<= radius)
                     {
                         result.Add(hex);
                     }

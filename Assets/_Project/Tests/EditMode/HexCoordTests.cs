@@ -146,6 +146,67 @@ namespace Chatan.Tests
         }
 
         [Test]
+        public void Corners_OfTheOrigin_MatchTheCanonicalTable()
+        {
+            VertexCoord[] corners = Origin.Corners();
+
+            Assert.AreEqual(new VertexCoord(new HexCoord(0, 0), VertexCorner.North), corners[0]);
+            Assert.AreEqual(new VertexCoord(new HexCoord(1, -1), VertexCorner.South), corners[1]);
+            Assert.AreEqual(new VertexCoord(new HexCoord(0, 1), VertexCorner.North), corners[2]);
+            Assert.AreEqual(new VertexCoord(new HexCoord(0, 0), VertexCorner.South), corners[3]);
+            Assert.AreEqual(new VertexCoord(new HexCoord(-1, 1), VertexCorner.North), corners[4]);
+            Assert.AreEqual(new VertexCoord(new HexCoord(0, -1), VertexCorner.South), corners[5]);
+        }
+
+        [Test]
+        public void Corners_OfAnotherHex_AreRelativeToThatHex()
+        {
+            var hex = new HexCoord(2, -1);
+
+            VertexCoord[] corners = hex.Corners();
+
+            Assert.AreEqual(6, corners.Distinct().Count());
+            Assert.AreEqual(new VertexCoord(hex, VertexCorner.North), corners[0]);
+            Assert.AreEqual(new VertexCoord(new HexCoord(3, -2), VertexCorner.South), corners[1], "NE corner of (2,-1)");
+            Assert.AreEqual(new VertexCoord(new HexCoord(2, 0), VertexCorner.North), corners[2], "SE corner of (2,-1)");
+            Assert.AreEqual(new VertexCoord(new HexCoord(1, 0), VertexCorner.North), corners[4], "SW corner of (2,-1)");
+            Assert.AreEqual(new VertexCoord(new HexCoord(2, -2), VertexCorner.South), corners[5], "NW corner of (2,-1)");
+        }
+
+        // Corner indexes: 0 N, 1 NE, 2 SE, 3 S, 4 SW, 5 NW.
+        // Each row: "my corner X is the neighbour-in-direction's corner Y".
+        [TestCase(0, HexDirection.NorthWest, 2)]
+        [TestCase(0, HexDirection.NorthEast, 4)]
+        [TestCase(1, HexDirection.NorthEast, 3)]
+        [TestCase(1, HexDirection.East, 5)]
+        [TestCase(2, HexDirection.East, 4)]
+        [TestCase(2, HexDirection.SouthEast, 0)]
+        [TestCase(3, HexDirection.SouthEast, 5)]
+        [TestCase(3, HexDirection.SouthWest, 1)]
+        [TestCase(4, HexDirection.SouthWest, 0)]
+        [TestCase(4, HexDirection.West, 2)]
+        [TestCase(5, HexDirection.West, 1)]
+        [TestCase(5, HexDirection.NorthWest, 3)]
+        public void SharedCorners_AreTheSameVertexFromEveryHex(int myCorner, HexDirection towards, int theirCorner)
+        {
+            foreach (HexCoord hex in HexCoord.Range(Origin, 2))
+            {
+                VertexCoord mine = hex.Corners()[myCorner];
+                VertexCoord theirs = hex.Neighbour(towards).Corners()[theirCorner];
+
+                Assert.AreEqual(mine, theirs, $"corner {myCorner} of {hex} vs corner {theirCorner} of its {towards} neighbour");
+            }
+        }
+
+        [Test]
+        public void StandardBoard_Has54DistinctVertices()
+        {
+            var vertices = new HashSet<VertexCoord>(HexCoord.Range(Origin, 2).SelectMany(h => h.Corners()));
+
+            Assert.AreEqual(54, vertices.Count);
+        }
+
+        [Test]
         public void Range_AroundAnotherCenter_IsTheSameShapeShifted()
         {
             var center = new HexCoord(3, -1);
