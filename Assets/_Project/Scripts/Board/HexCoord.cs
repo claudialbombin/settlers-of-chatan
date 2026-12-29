@@ -59,5 +59,24 @@ namespace Chatan.Board
             // The distance is half the sum of the differences
             return (Math.Abs(Q-other.Q) + Math.Abs(R-other.R)+ Math.Abs(S-other.S))/2;
         }
+        public static List<HexCoord> Range(HexCoord center, int radius)
+        {
+            var result = new List<HexCoord>();
+
+            for (int dq = -radius; dq <= radius; dq++)                  // (1)
+            {
+                for (int dr = -radius; dr <= radius; dr++)              // (1)
+                {
+                    var hex = new HexCoord(center.Q +dq,center.R+dr);             // (2)
+
+                    if (center.DistanceTo(hex)<= radius)                                      // (3)
+                    {
+                        result.Add(hex);
+                    }
+                }
+            }
+
+            return result;
+        }
     }
 }

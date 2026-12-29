@@ -111,5 +111,53 @@ namespace Chatan.Tests
         {
             Assert.AreEqual("Hex(1, -1)", new HexCoord(1, -1).ToString());
         }
+
+        [TestCase(0, 1)]
+        [TestCase(1, 7)]
+        [TestCase(2, 19)]
+        [TestCase(3, 37)]
+        public void Range_HasOnePlusSixTimesTheRingsCount(int radius, int expected)
+        {
+            List<HexCoord> hexes = HexCoord.Range(Origin, radius);
+
+            Assert.AreEqual(expected, hexes.Count);
+            Assert.AreEqual(expected, hexes.Distinct().Count(), "Range returned a hex twice");
+        }
+
+        [Test]
+        public void Range_Radius2_KeepsOnlyHexesWithinTheRadius()
+        {
+            List<HexCoord> board = HexCoord.Range(Origin, 2);
+
+            Assert.IsTrue(board.All(h => Origin.DistanceTo(h) <= 2));
+            CollectionAssert.Contains(board, Origin);
+            CollectionAssert.Contains(board, new HexCoord(-1, 0));   // west neighbour
+            CollectionAssert.Contains(board, new HexCoord(0, -1));   // north-west neighbour
+            CollectionAssert.Contains(board, new HexCoord(2, -2));   // a corner of the board
+            CollectionAssert.DoesNotContain(board, new HexCoord(2, 2));   // inside the square, distance 4
+        }
+
+        [Test]
+        public void Range_Radius2_HasTwelveHexesOnTheOuterRing()
+        {
+            int outerRing = HexCoord.Range(Origin, 2).Count(h => Origin.DistanceTo(h) == 2);
+
+            Assert.AreEqual(12, outerRing);
+        }
+
+        [Test]
+        public void Range_AroundAnotherCenter_IsTheSameShapeShifted()
+        {
+            var center = new HexCoord(3, -1);
+
+            List<HexCoord> shifted = HexCoord.Range(center, 1);
+
+            Assert.AreEqual(7, shifted.Count);
+            CollectionAssert.Contains(shifted, center);
+            foreach (HexCoord neighbour in center.Neighbours())
+            {
+                CollectionAssert.Contains(shifted, neighbour);
+            }
+        }
     }
 }
