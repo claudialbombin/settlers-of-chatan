@@ -30,7 +30,7 @@ namespace Chatan.LLM
 
         [Tooltip("Segundos antes de rendirse. Si se pasa, el juego usa respuestas de reserva.")]
         [Min(1)]
-        public int timeoutSeconds = 20;
+        public int timeoutSeconds = 60;
 
         [Tooltip("Pide al modelo que no 'piense' antes de responder (qwen3.5, gpt-oss...). Mucho más rápido.")]
         public bool disableThinking = true;

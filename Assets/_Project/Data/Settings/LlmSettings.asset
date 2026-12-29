@@ -15,7 +15,7 @@ MonoBehaviour:
   useMock: 1
   baseUrl: http://localhost:11434
   model: qwen3.5:4b
-  timeoutSeconds: 20
+  timeoutSeconds: 60
   disableThinking: 1
   mockDelaySeconds: 0.6
   logPrompts: 0

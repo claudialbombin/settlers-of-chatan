@@ -4,6 +4,8 @@ using System.Diagnostics;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Chatan.Core;
+using Chatan.Negotiation;
 
 namespace Chatan.LLM
 {
@@ -14,8 +16,10 @@ namespace Chatan.LLM
     /// </summary>
     /// <remarks>
     /// <para>
-    /// <see cref="LlmPurpose.ParseIntent"/>: a tiny keyword-based parse that always returns
-    /// the same JSON shape the real intent parser expects. Resource names in the JSON are
+    /// <see cref="LlmPurpose.ParseIntent"/>: reads the message with
+    /// <see cref="RuleBasedIntentParser"/> and returns the JSON the real intent parser expects,
+    /// with the resources and amounts of the message. What the rules do not understand is
+    /// <c>unknown</c>; the mock never makes up an offer. Resource names in the JSON are
     /// lower-case English (<c>grain</c>, <c>ore</c>...) on purpose, to match the parser's
     /// data class.
     /// </para>
@@ -36,13 +40,6 @@ namespace Chatan.LLM
         /// <summary>Marker the prompt builder writes for a counter-offer.</summary>
         public const string CounterMarker = "decision: counter";
 
-        private const string AcceptJson = "{\"intent\":\"accept\",\"give\":{},\"receive\":{}}";
-        private const string RejectJson = "{\"intent\":\"reject\",\"give\":{},\"receive\":{}}";
-        private const string SmallTalkJson = "{\"intent\":\"smalltalk\",\"give\":{},\"receive\":{}}";
-
-        // The mock does not read amounts: any proposal becomes "1 grain for 1 ore".
-        private const string ProposeJson = "{\"intent\":\"propose\",\"give\":{\"grain\":1},\"receive\":{\"ore\":1}}";
-
         /// <summary>Lines used when the decision is to accept.</summary>
         public static readonly IReadOnlyList<string> AcceptLines = new[] { "¡Trato hecho!", "Me parece justo, acepto.", "Venga, va." };
 
@@ -54,15 +51,6 @@ namespace Chatan.LLM
 
         /// <summary>Lines used when there is no decision marker (small talk).</summary>
         public static readonly IReadOnlyList<string> SmallTalkLines = new[] { "Mmm, a ver qué me ofreces.", "Hablemos de negocios." };
-
-        private static readonly HashSet<string> RejectWords = new HashSet<string> { "no", "paso" };
-        private static readonly HashSet<string> AcceptWords = new HashSet<string> { "acepto", "vale" };
-
-        private const string AcceptPhrase = "trato hecho";
-        private const string ProposeWord = "por";
-
-        private static readonly char[] WordSeparators =
-            { ' ', '\t', '\n', ',', '.', ';', ':', '!', '¡', '?', '¿', '"', '(', ')' };
 
         private readonly TimeSpan _fakeDelay;
         private readonly Random _random;
@@ -101,13 +89,13 @@ namespace Chatan.LLM
 
                 cancellationToken.ThrowIfCancellationRequested();
 
-                string lastMessage = (request.Messages.Last().Content ?? string.Empty).ToLowerInvariant();
+                string lastMessage = request.Messages.Last().Content ?? string.Empty;
                 float latency = (float)stopwatch.Elapsed.TotalSeconds;
 
                 return request.Purpose switch
                 {
                     LlmPurpose.ParseIntent => LlmResponse.Ok(FakeParse(lastMessage), latency),
-                    LlmPurpose.GenerateReply => LlmResponse.Ok(FakeReply(lastMessage), latency),
+                    LlmPurpose.GenerateReply => LlmResponse.Ok(FakeReply(lastMessage.ToLowerInvariant()), latency),
                     _ => LlmResponse.Fail($"Unknown purpose: {request.Purpose}.", latency)
                 };
             }
@@ -122,32 +110,32 @@ namespace Chatan.LLM
             }
         }
 
-        /// <summary>
-        /// Keyword-based intent guess. Rejection is checked first so that "no acepto"
-        /// is read as a rejection, and whole words are compared so that "uno" does not
-        /// count as "no".
-        /// </summary>
-        private static string FakeParse(string text)
+        private static string FakeParse(string message)
         {
-            HashSet<string> words = SplitWords(text);
+            string text = message.StartsWith(PromptBuilder.PlayerPrefix, StringComparison.Ordinal)
+                ? message.Substring(PromptBuilder.PlayerPrefix.Length)
+                : message;
 
-            if (words.Overlaps(RejectWords))
+            // As if a deal were pending, so "acepto" and "no" are always recognised; the
+            // hybrid parser ignores them when there is nothing to answer.
+            ParsedIntent intent = RuleBasedIntentParser.Parse(text, 0, 1, hasPendingBotOffer: true).Intent;
+            string name = intent.Type switch
             {
-                return RejectJson;
-            }
-
-            if (words.Overlaps(AcceptWords) || text.Contains(AcceptPhrase))
-            {
-                return AcceptJson;
-            }
-
-            if (words.Contains(ProposeWord))
-            {
-                return ProposeJson;
-            }
-
-            return SmallTalkJson;
+                IntentType.Propose => "propose",
+                IntentType.Counter => "propose",
+                IntentType.Accept => "accept",
+                IntentType.Reject => "reject",
+                IntentType.AskNeeds => "ask_needs",
+                IntentType.SmallTalk => "smalltalk",
+                _ => "unknown"
+            };
+            ResourceBundle give = intent.Offer?.Give ?? ResourceBundle.Empty;
+            ResourceBundle receive = intent.Offer?.Receive ?? ResourceBundle.Empty;
+            return $"{{\"intent\":\"{name}\",\"give\":{ToJson(give)},\"receive\":{ToJson(receive)}}}";
         }
+
+        private static string ToJson(ResourceBundle b) =>
+            $"{{\"wood\":{b.Wood},\"brick\":{b.Brick},\"wool\":{b.Wool},\"grain\":{b.Grain},\"ore\":{b.Ore}}}";
 
         /// <summary>Picks a canned line matching the decision marker in the text.</summary>
         private string FakeReply(string text)
@@ -175,8 +163,5 @@ namespace Chatan.LLM
 
             return SmallTalkLines;
         }
-
-        private static HashSet<string> SplitWords(string text) =>
-            new HashSet<string>(text.Split(WordSeparators, StringSplitOptions.RemoveEmptyEntries));
     }
 }
