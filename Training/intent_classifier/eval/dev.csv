@@ -1,0 +1,78 @@
+text,label
+"necesito un mineral, te doy dos de trigo",propose
+"tengo ovejas de sobra, te interesan por un ladrillo?",propose
+"a ver, dos piedras y te llevas mi lana",propose
+"me vendria genial una arcilla, a cambio pongo dos maderas",propose
+te vendo una oveja por un tronco,propose
+quien me da ladrillo? pago con trigo,propose
+por un mineral te daria todo mi trigo,propose
+te apetece un ladrillo? yo quiero trigo,propose
+dame piedra y te doy lo que quieras de lana,propose
+que tal un trigo tuyo por dos ovejas mias,propose
+pasame un ladrillo y yo te paso trigo,propose
+"venga va, me convence",accept
+"perfecto, lo hacemos",accept
+acepto encantada,accept
+ok me vale,accept
+por mi bien,accept
+me has convencido,accept
+claro que si,accept
+"okey, asi se queda",accept
+"bueno, esta bien, acepto",accept
+eso me sirve,accept
+"pues venga, no se hable mas",accept
+ni de coña,reject
+"paso, muy caro",reject
+"que va, sales ganando tu",reject
+"anda ya, ni loca",reject
+mejor lo dejamos,reject
+nop,reject
+no quiero ese trato,reject
+"otro dia quizas, hoy no",reject
+no compensa,reject
+no me interesa ese cambio,reject
+eso no vale,reject
+y si en vez de lana te doy madera?,counter
+uno mas y hacemos trato,counter
+dejalo en dos y cerramos,counter
+te lo acepto si bajas a un mineral,counter
+prefiero darte trigo en lugar de madera,counter
+te ofrezco uno menos,counter
+"hmm, y si lo dejamos en dos maderas",counter
+"bajame un poco el precio, un trigo menos",counter
+subo la oferta: tres de lana,counter
+que sea madera en vez de ladrillo y acepto,counter
+"mejor cambiamos la lana por piedra, lo demas igual",counter
+de que vas corto?,ask_needs
+dime que te hace falta,ask_needs
+hay algo mio que te interese?,ask_needs
+que quieres a cambio,ask_needs
+que te falta para construir,ask_needs
+puedo ayudarte con algo?,ask_needs
+que me pedirias,ask_needs
+te hace falta algo de lo que tengo?,ask_needs
+que cartas quieres,ask_needs
+tu que querrias?,ask_needs
+hazme una lista de lo que te falta,ask_needs
+que tal va todo,smalltalk
+jajaja que risa,smalltalk
+vaya suerte tienes con los dados,smalltalk
+que partida mas larga,smalltalk
+gracias!,smalltalk
+eres muy majo,smalltalk
+"adios, hasta el proximo turno",smalltalk
+me caes bien,smalltalk
+hoy estoy inspirada,smalltalk
+jeje,smalltalk
+bonito nombre,smalltalk
+cuantos puntos tienes,unknown
+quien va ganando,unknown
+como se juega a esto,unknown
+capital de francia,unknown
+lkjh qwe,unknown
+como pongo el ladron,unknown
+qwerty,unknown
+donde se construyen las ciudades,unknown
+cuando acaba el turno,unknown
+abcd 123,unknown
+que significa ese numero,unknown
