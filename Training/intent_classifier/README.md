@@ -27,7 +27,7 @@ python train.py --final          # also with eval/test.csv
 python export_onnx.py            # the model and the control values of the Unity tests
 ```
 
-Run the Unity tests after exporting. `IntentClassifierTests` checks that Unity and Python agree.
+Run the Unity tests after exporting. `OnnxIntentClassifierTests` checks that Unity and Python agree.
 
 ## Data
 
