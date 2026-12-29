@@ -52,15 +52,23 @@ namespace Chatan.Board
         }
         public VertexCoord[] Corners() => new[]
         {
-            new VertexCoord(this, VertexCorner.North),                           // N
+            new VertexCoord(this, VertexCorner.North),                              // N
             new VertexCoord(new HexCoord(Q+1,R-1), VertexCorner.South),             // NE
-            new VertexCoord(new HexCoord(Q, R+1), VertexCorner.North),             // SE
-            new VertexCoord(this, VertexCorner.South),                           // S
+            new VertexCoord(new HexCoord(Q, R+1), VertexCorner.North),              // SE
+            new VertexCoord(this, VertexCorner.South),                              // S
             new VertexCoord(new HexCoord(Q-1,R+1), VertexCorner.North),             // SW
-            new VertexCoord(new HexCoord(Q,R-1), VertexCorner.South),             // NW
-        }; 
+            new VertexCoord(new HexCoord(Q,R-1), VertexCorner.South),               // NW
+        };
 
-
+        public EdgeCoord[] Sides() => new[]
+{
+            new EdgeCoord(this, EdgeSide.NorthEast),                                 // NE
+            new EdgeCoord(this, EdgeSide.East),                                      // E
+            new EdgeCoord(this, EdgeSide.SouthEast),                                 // SE
+            new EdgeCoord(new HexCoord(Q-1,R+1), EdgeSide.NorthEast),               // SO
+            new EdgeCoord(new HexCoord(Q-1, R), EdgeSide.East),                    // O
+            new EdgeCoord(new HexCoord(Q, R-1), EdgeSide.SouthEast),               // NO
+        };
         // q grows to the east and r to the south-east; the third cube coordinate
         public int S => -Q-R;
 

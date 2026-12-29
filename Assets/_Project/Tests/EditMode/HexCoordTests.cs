@@ -207,6 +207,61 @@ namespace Chatan.Tests
         }
 
         [Test]
+        public void Sides_OfAnotherHex_AreRelativeToThatHex()
+        {
+            var hex = new HexCoord(2, -1);
+
+            EdgeCoord[] sides = hex.Sides();
+
+            Assert.AreEqual(6, sides.Distinct().Count());
+            Assert.AreEqual(new EdgeCoord(hex, EdgeSide.NorthEast), sides[0]);
+            Assert.AreEqual(new EdgeCoord(hex, EdgeSide.East), sides[1]);
+            Assert.AreEqual(new EdgeCoord(hex, EdgeSide.SouthEast), sides[2]);
+            Assert.AreEqual(new EdgeCoord(new HexCoord(1, 0), EdgeSide.NorthEast), sides[3], "SW side of (2,-1)");
+            Assert.AreEqual(new EdgeCoord(new HexCoord(1, -1), EdgeSide.East), sides[4], "W side of (2,-1)");
+            Assert.AreEqual(new EdgeCoord(new HexCoord(2, -2), EdgeSide.SouthEast), sides[5], "NW side of (2,-1)");
+        }
+
+        // Side indexes: 0 NE, 1 E, 2 SE, 3 SW, 4 W, 5 NW.
+        // Each row: "my side X is the neighbour-in-that-direction's opposite side Y".
+        [TestCase(0, HexDirection.NorthEast, 3)]
+        [TestCase(1, HexDirection.East, 4)]
+        [TestCase(2, HexDirection.SouthEast, 5)]
+        [TestCase(3, HexDirection.SouthWest, 0)]
+        [TestCase(4, HexDirection.West, 1)]
+        [TestCase(5, HexDirection.NorthWest, 2)]
+        public void SharedSides_AreTheSameEdgeFromBothHexes(int mySide, HexDirection towards, int theirSide)
+        {
+            foreach (HexCoord hex in HexCoord.Range(Origin, 2))
+            {
+                EdgeCoord mine = hex.Sides()[mySide];
+                EdgeCoord theirs = hex.Neighbour(towards).Sides()[theirSide];
+
+                Assert.AreEqual(mine, theirs, $"side {mySide} of {hex} vs side {theirSide} of its {towards} neighbour");
+            }
+        }
+
+        [Test]
+        public void StandardBoard_Has72DistinctEdges()
+        {
+            var edges = new HashSet<EdgeCoord>(HexCoord.Range(Origin, 2).SelectMany(h => h.Sides()));
+
+            Assert.AreEqual(72, edges.Count);
+        }
+
+        [Test]
+        public void EqualEdges_CollapseInAHashSet()
+        {
+            var set = new HashSet<EdgeCoord>
+            {
+                new EdgeCoord(new HexCoord(0, -1), EdgeSide.SouthEast),
+                new EdgeCoord(new HexCoord(0, -1), EdgeSide.SouthEast),
+            };
+
+            Assert.AreEqual(1, set.Count);
+        }
+
+        [Test]
         public void Range_AroundAnotherCenter_IsTheSameShapeShifted()
         {
             var center = new HexCoord(3, -1);
