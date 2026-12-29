@@ -72,6 +72,11 @@ def main() -> None:
     evaluate(model, HERE / "eval" / "dev.csv", "written one by one, dev", show_errors=True)
     if final:
         evaluate(model, HERE / "eval" / "test.csv", "written one by one, test", show_errors=True)
+    real = HERE / "eval" / "real.csv"
+    if real.exists():
+        evaluate(model, real, "written by real players", show_errors=True)
+    else:
+        print("\n(no eval/real.csv yet: save real messages with add_real.py)")
     torch.save(model.state_dict(), HERE / "data" / "model.pt")
 
 
