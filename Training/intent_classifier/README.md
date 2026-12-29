@@ -35,7 +35,8 @@ Run the Unity tests after exporting. `OnnxIntentClassifierTests` checks that Uni
 - `eval/dev.csv` and `eval/test.csv`: 77 sentences each, written one by one and never used for training.
   The templates were improved once after looking at the mistakes in `dev`; `test` was only used at the end.
   They are **not** messages from real players.
-- Real messages: put them in a CSV with the same two columns (`text,label`) to evaluate with them.
+- `eval/real.csv`: messages from real players. **Still missing**, the goal is 100 or more. Save them with
+  `python add_real.py` and run `python train.py` again: it evaluates with them, but never trains with them.
 
 ## Results
 
@@ -59,3 +60,17 @@ In `test`:
 
 The gap between 98.9 % and 83 % is the price of training with generated sentences: people write in ways
 the templates do not cover. Its mistakes come with low confidence, and those messages go to the LLM.
+
+## In the game, with Ollama
+
+Four messages in `Sandbox_LLM` ("Parse híbrido") with `useOnnxClassifier` on and `qwen3.5:4b` on a laptop
+without GPU:
+
+| Message | Result | Answered by | Time |
+|---|---|---|---|
+| te doy 2 trigo por 1 mineral | propose, 2 grain for 1 ore | network | 0.0 s |
+| de que vas corto? | ask_needs | network | 0.0 s |
+| me abro una coca cola | smalltalk | LLM | 29.6 s |
+| acepto, pero dame 2 trigos | smalltalk | LLM | 24.9 s |
+
+The last one should be a counter-offer. The network was right not to take it as a yes, but the LLM missed it.
