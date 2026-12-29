@@ -19,3 +19,5 @@ MonoBehaviour:
   disableThinking: 1
   mockDelaySeconds: 0.6
   logPrompts: 0
+  useOnnxClassifier: 0
+  intentModel: {fileID: 5022602860645237092, guid: db6ebab9d8c4d4bbc86897bea0c93613, type: 3}

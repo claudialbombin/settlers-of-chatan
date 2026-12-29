@@ -19,7 +19,7 @@ namespace Chatan.Dev
     /// Lives in <c>Sandbox_LLM</c> (built by Chatan → LLM → Build LLM Playground). Reply
     /// uses a sample context (the human offers 2 grain for 1 ore) with the decision chosen in
     /// the second dropdown and the personality dragged into <see cref="personality"/>. Parse
-    /// híbrido runs the game's parser and says whether the rules or the LLM answered. Reply also
+    /// híbrido runs the game's parser and says who understood the message. Reply also
     /// says whether <see cref="ReplyGuard"/> would let the sentence through. The
     /// model is created again on every send, so <c>useMock</c> can be switched in Play mode.
     /// </remarks>
@@ -126,9 +126,9 @@ namespace Chatan.Dev
         }
 
         /// <summary>What the hybrid parser understood, in one readable text.</summary>
-        public static string Describe(ParsedIntent intent, bool usedLlm)
+        public static string Describe(ParsedIntent intent, ParseSource origin)
         {
-            string source = usedLlm ? "LLM" : "reglas";
+            string source = origin switch { ParseSource.Llm => "LLM", ParseSource.Classifier => "clasificador", _ => "reglas" };
             string offer = intent.Offer != null ? $"\nda [{intent.Offer.Give}] por [{intent.Offer.Receive}]" : string.Empty;
             return $"{intent.Type} (vía {source}){offer}";
         }
@@ -169,14 +169,17 @@ namespace Chatan.Dev
                 if (hybrid)
                 {
                     float start = Time.realtimeSinceStartup;
-                    (ParsedIntent intent, bool usedLlm) = await new HybridIntentParser(model, null)
+                    using OnnxIntentClassifier classifier = settings != null && settings.useOnnxClassifier && settings.intentModel != null
+                        ? new OnnxIntentClassifier(settings.intentModel)
+                        : null;
+                    (ParsedIntent intent, ParseSource source) = await new HybridIntentParser(model, null, classifier)
                         .ParseWithSourceAsync(text, FakeGameStateFactory.HumanId, 1, _cts.Token);
                     if (this == null)
                     {
                         return;
                     }
 
-                    string result = Describe(intent, usedLlm);
+                    string result = Describe(intent, source);
                     Show($"{result}\n({Time.realtimeSinceStartup - start:0.0} s)");
                     Debug.Log($"[LLM Playground] Parse híbrido \"{text}\" → {result}");
                     return;

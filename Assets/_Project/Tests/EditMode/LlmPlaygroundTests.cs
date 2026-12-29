@@ -33,11 +33,12 @@ namespace Chatan.Tests
             StringAssert.Contains(marker, r.Messages.Last().Content);
         }
 
-        [TestCase(false, "vía reglas")]
-        [TestCase(true, "vía LLM")]
-        public void Describe_SaysWhoAnswered(bool usedLlm, string expected)
+        [TestCase(ParseSource.Rules, "vía reglas")]
+        [TestCase(ParseSource.Classifier, "vía clasificador")]
+        [TestCase(ParseSource.Llm, "vía LLM")]
+        public void Describe_SaysWhoAnswered(ParseSource source, string expected)
         {
-            StringAssert.Contains(expected, LlmPlayground.Describe(new ParsedIntent { Type = IntentType.SmallTalk }, usedLlm));
+            StringAssert.Contains(expected, LlmPlayground.Describe(new ParsedIntent { Type = IntentType.SmallTalk }, source));
         }
 
         [TestCase("No.", "guard: ok")]

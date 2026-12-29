@@ -57,6 +57,11 @@ namespace Chatan.Negotiation
         // "vale, pero..." or "acepto si..." are not a yes.
         private static readonly HashSet<string> Conditions = new HashSet<string> { "pero", "si", "aunque", "cuando" };
 
+        private static readonly HashSet<string> DoubtfulInAnswers = new HashSet<string>
+        {
+            "no", "ni", "nada", "nunca", "tampoco", "mas", "menos", "otro", "otra", "mejor", "solo"
+        };
+
         private static readonly HashSet<string> DoubtfulInOffers = new HashSet<string>
         {
             "no", "ni", "sin", "nada", "nunca", "tampoco",                  // negations
@@ -102,6 +107,17 @@ namespace Chatan.Negotiation
                     Offer = new TradeOffer { FromPlayerId = humanId, ToPlayerId = botId, Give = give, Receive = receive }
                 }
             };
+        }
+
+        /// <summary>
+        /// Whether a yes or a no comes with nothing else: no resources, amounts, negations or conditions.
+        /// </summary>
+        internal static bool IsPlainAnswer(string raw)
+        {
+            string[] words = Split(ResourceLexicon.Normalize(raw));
+            return !raw.Contains("?")
+                   && !words.Any(w => ResourceLexicon.Words.ContainsKey(w) || IsNumber(w) || DoubtfulInAnswers.Contains(w))
+                   && !words.Skip(1).Any(Conditions.Contains);
         }
 
         private static RuleResult ParseWithoutResources(string[] words, bool isQuestion, bool hasPending)
