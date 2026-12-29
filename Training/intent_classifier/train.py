@@ -21,7 +21,7 @@ def build_model() -> nn.Sequential:
 
 def load(path: Path) -> tuple[np.ndarray, np.ndarray, list[str]]:
     with open(path, encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
+        rows = [r for r in csv.DictReader(f) if r["label"]]  # without label: none of our intents fits
     x = np.array([featurize(r["text"]) for r in rows], dtype=np.float32)
     y = np.array([LABELS.index(r["label"]) for r in rows], dtype=np.int64)
     return x, y, [r["text"] for r in rows]
@@ -39,6 +39,17 @@ def evaluate(model: nn.Module, path: Path, name: str, show_errors: bool) -> None
     if show_errors:
         for i in np.flatnonzero(guess != y):
             print(f"  {probs[i].max():.2f} {LABELS[y[i]]:>9} -> {LABELS[guess[i]]:<9} {texts[i]}")
+
+
+def evaluate_without_intent(model: nn.Module, path: Path) -> None:
+    """Messages that fit no intent should go to the LLM, so the network should not be sure about them."""
+    with open(path, encoding="utf-8") as f:
+        texts = [r["text"] for r in csv.DictReader(f) if not r["label"]]
+    if not texts:
+        return
+    with torch.no_grad():
+        probs = torch.softmax(model(torch.tensor([featurize(t) for t in texts])), dim=1).numpy()
+    print(f"\n{len(texts)} messages fit no intent; the network is sure about {(probs.max(1) >= CONFIDENT).sum()} of them")
 
 
 def main() -> None:
@@ -75,6 +86,7 @@ def main() -> None:
     real = HERE / "eval" / "real.csv"
     if real.exists():
         evaluate(model, real, "written by real players", show_errors=True)
+        evaluate_without_intent(model, real)
     else:
         print("\n(no eval/real.csv yet: save real messages with add_real.py)")
     torch.save(model.state_dict(), HERE / "data" / "model.pt")

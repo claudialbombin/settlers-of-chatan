@@ -1,6 +1,7 @@
 """Saves messages written by real players in eval/real.csv, to evaluate the network with them.
 
-Type a message exactly as the player wrote it, then the number of its intent. An empty message ends.
+Type a message exactly as the player wrote it, then the number of its intent (0 if none fits). An empty message
+ends.
 They are only for evaluating: never train with them. Do not write names or personal data, the file is public.
 """
 import csv
@@ -20,11 +21,11 @@ def read_texts() -> set[str]:
 
 
 def ask_label() -> str:
-    options = "  ".join(f"{i} {label}" for i, label in enumerate(LABELS, 1))
+    options = "  ".join(f"{i} {label}" for i, label in enumerate(["none", *LABELS]))
     while True:
         answer = input(f"  {options}\n  intent: ").strip()
-        if answer.isdigit() and 1 <= int(answer) <= len(LABELS):
-            return LABELS[int(answer) - 1]
+        if answer.isdigit() and int(answer) <= len(LABELS):
+            return ["", *LABELS][int(answer)]
 
 
 def main() -> None:
@@ -38,8 +39,8 @@ def main() -> None:
         with open(REAL, "a", newline="", encoding="utf-8") as f:
             writer = csv.writer(f, lineterminator="\n")
             if is_new:
-                writer.writerow(("text", "label"))
-            writer.writerow((text, label))
+                writer.writerow(("text", "label", "category"))
+            writer.writerow((text, label, ""))
         texts.add(text)
 
 
