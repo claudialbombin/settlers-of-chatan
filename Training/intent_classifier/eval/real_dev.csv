@@ -1,0 +1,495 @@
+text,label,category
+alguien quiere cambiar oveja por madera?,propose,oferta
+necesito trigo por dios,,petición
+doy 2 lanas por un ladrillo,propose,oferta
+"nah, no me renta",reject,rechazo
+q os hace falta?,ask_needs,pregunta
+"tengo madera de sobra, escucho ofertas",propose,oferta
+"va, hecho",accept,aceptación
+alguien tiene mineral?,,petición
+"imposible, ese trigo no lo suelto",reject,rechazo
+si me das un ladrillo te doy una lana y un trigo,propose,negociación
+estoy más pobre que el banco,smalltalk,broma
+cambio trigo por oveja,propose,oferta
+tienes algo de madera?,unknown,pregunta
+"venga, me sirve",accept,aceptación
+paso jajaj,reject,rechazo
+me falta literalmente un ladrillo para construir,,petición
+"dos ovejas por un mineral, alguien?",propose,oferta
+y si te doy una madera y un trigo?,counter,contraoferta
+espera que mire las cartas,,duda
+no me robes que te conozco,smalltalk,broma
+te cambio un trigo por una lana,propose,oferta
+es que necesito el trigo yo también,reject,rechazo
+qué quieres a cambio del mineral?,ask_needs,pregunta
+por favor alguien que tenga madera,,petición
+"venga va, trato",accept,aceptación
+"tengo 3 ovejas, las cambio por cualquier cosa útil",propose,oferta
+qué mercado de valores es este,smalltalk,broma
+ni de broma te doy dos recursos por uno,reject,rechazo
+necesito ladrillo urgente,,petición
+te doy una lana por ese trigo,propose,oferta
+añade madera y te lo cambio,counter,contraoferta
+"vale, así sí",accept,aceptación
+alguien quiere mineral?,ask_needs,pregunta
+ahora mismo no puedo,reject,rechazo
+cambio dos maderas por un trigo,propose,oferta
+estoy negociando como si me fuera la vida en ello,smalltalk,broma
+me sobra de todo menos lo que necesito,,petición
+tienes ovejas o estás igual que yo?,unknown,pregunta
+"perfecto, pásamelo",accept,aceptación
+"no gracias, me lo guardo",reject,rechazo
+te doy trigo y lana por madera,propose,oferta
+alguien me salva con un mineral?,,petición
+el banco me trata mejor que vosotros,smalltalk,broma
+"por dos lanas sí, por una no",counter,contraoferta
+no sé si me compensa la verdad,,duda
+"madera por ladrillo, cambio directo",propose,oferta
+"venga, cerrado",accept,aceptación
+demasiado caro jajaja,reject,rechazo
+qué necesitas exactamente?,ask_needs,pregunta
+"necesito una oveja, me da igual lo que pidáis",,petición
+alguien me cambia trigo por mineral?,propose,oferta
+estamos todos en la ruina,smalltalk,broma
+no tengo nada que ofrecerte ahora mismo,reject,rechazo
+te doy dos trigos pero nada más,counter,contraoferta
+"bueno, venga",accept,aceptación
+me falta madera para la carretera,,petición
+"tengo ladrillo, a ver qué ofrecéis",propose,oferta
+te interesa una lana?,ask_needs,pregunta
+no necesito lana ahora mismo,reject,rechazo
+qué mafiosos sois todos,smalltalk,broma
+"cambio oveja por trigo, urgente",propose,oferta
+"sí, me viene genial",accept,aceptación
+alguien tiene un ladrillo suelto?,,petición
+"te puedo dar una oveja y una madera, no tengo más",propose,negociación
+prefiero esperar a ver si consigo otro trato,reject,rechazo
+cuántos minerales tienes?,unknown,pregunta
+dos trigos por una madera,propose,oferta
+esto ya parece Wall Street,smalltalk,broma
+trato hecho,accept,aceptación
+"porfa, un trigo, que no puedo hacer nada",,petición
+"tengo mineral, cambio por madera",propose,oferta
+ese cambio me deja peor que antes,reject,rechazo
+te doy una lana y un ladrillo,counter,contraoferta
+déjame pensarlo un momento,,duda
+no sé si confiar en ti después de lo de antes,smalltalk,broma
+cambio una madera por dos ovejas,propose,oferta
+me está faltando de todo,,petición
+qué te viene bien?,ask_needs,pregunta
+"venga, acepto",accept,aceptación
+"no, que luego me arrepiento",reject,rechazo
+"tengo trigo de sobra, alguien lo quiere?",propose,oferta
+las ovejas están cotizando a la baja,smalltalk,broma
+alguien puede cambiarme un mineral?,,petición
+"si me añades una madera, sí",counter,contraoferta
+ni con esas,reject,rechazo
+te falta algo para construir?,ask_needs,pregunta
+te cambio ladrillo por lana,propose,oferta
+"perfecto, gracias",accept,aceptación
+me voy a quedar sin amigos por esta partida,smalltalk,broma
+necesito trigo y no tengo manera de conseguirlo,,petición
+dos maderas por un ladrillo?,propose,oferta
+me interesa más guardarlo,reject,rechazo
+alguien está dispuesto a cambiar mineral?,unknown,pregunta
+te doy dos recursos pero necesito que me des dos también,propose,negociación
+"va, venga",accept,aceptación
+no me hagáis ofertas que estoy intentando sobrevivir,smalltalk,broma
+"una oveja, solo pido una oveja",,petición
+"cambio trigo por madera, rápido",propose,oferta
+"paso, estoy ahorrando",reject,rechazo
+vaya panda de especuladores,smalltalk,broma
+"tengo dos ladrillos que no voy a usar, alguien los necesita?",propose,oferta
+me podéis cambiar una madera? llevo toda la partida sin sacar una,,petición
+"sí sí, te lo cambio",accept,aceptación
+ahora mismo no me interesa,reject,rechazo
+qué te puedo dar para conseguir ese mineral?,ask_needs,pregunta
+te doy un trigo y dos ovejas por un ladrillo,propose,oferta
+mejor dos trigos y cerramos,counter,contraoferta
+me estás intentando estafar en mi propia cara,smalltalk,broma
+no sé si gastar el mineral o guardármelo,,duda
+necesito una madera antes de que termine el turno,,petición
+alguien cambia oveja por ladrillo?,propose,oferta
+tengo ovejas pero no necesito ladrillos,reject,rechazo
+"venga, me parece justo",accept,aceptación
+tienes más de un trigo?,unknown,pregunta
+estoy rodeado de millonarios,smalltalk,broma
+te puedo dar dos lanas por una madera,propose,oferta
+me falta trigo para la ciudad,,petición
+no voy a regalarte el mineral jajaja,reject,rechazo
+te cambio una madera por una lana y un trigo,counter,contraoferta
+"bueno, trato",accept,aceptación
+"tengo una oveja disponible, ofertas?",propose,oferta
+alguien necesita madera?,ask_needs,pregunta
+me podéis echar una mano con el ladrillo?,,petición
+llevo 15 turnos esperando un trigo,smalltalk,broma
+"no me sirve, sorry",reject,rechazo
+te cambio trigo por mineral,propose,oferta
+depende de lo que me des,,duda
+si me das dos ovejas te lo doy,counter,contraoferta
+"vale, hecho",accept,aceptación
+qué negociación más intensa,smalltalk,broma
+"tengo todos los recursos menos el que necesito, increíble",,petición
+qué te falta para hacer ciudad?,ask_needs,pregunta
+cambio madera y ladrillo por mineral,propose,oferta
+necesito esos dos para mí,reject,rechazo
+"me parece bien, vamos",accept,aceptación
+te regalo una oveja si me das un trigo,propose,oferta
+"una oveja por un trigo, negocio del siglo",smalltalk,broma
+"necesito una lana, alguien?",,petición
+tienes ladrillo de sobra?,unknown,pregunta
+"te doy una madera y una lana, más no puedo",counter,contraoferta
+no me convence,reject,rechazo
+"dos minerales por tres trigos? bueno, si alguien tiene",propose,oferta
+estoy pensando si me compensa construir ahora,,duda
+"va, me has convencido",accept,aceptación
+no vuelvo a hacer negocios contigo,smalltalk,broma
+"porfa, necesito una madera",,petición
+"te cambio ladrillo por trigo, que me urge",propose,oferta
+qué recurso te sobra más?,unknown,pregunta
+no tengo nada de eso,reject,rechazo
+"estamos negociando con piedras y ovejas, qué vida",smalltalk,broma
+si alguien quiere lana tengo bastante,propose,oferta
+un ladrillo y puedo construir ya,,petición
+"sí, dale",accept,aceptación
+no me interesa ese intercambio,reject,rechazo
+"te doy dos ovejas por un trigo, es lo máximo",counter,contraoferta
+tienes madera o solo ladrillo?,unknown,pregunta
+las ovejas van a acabar dominando el mundo,smalltalk,broma
+"te doy un trigo por un mineral, si quieres",propose,oferta
+espera que igual lo necesito para otra cosa,,duda
+alguien puede cambiarme una lana?,,petición
+"no, lo siento",reject,rechazo
+"cambio madera por trigo, escucho propuestas",propose,oferta
+"me sirve, gracias",accept,aceptación
+qué quieres que te dé?,ask_needs,pregunta
+"tú no negocias, tú extorsionas",smalltalk,broma
+necesito mineral y no sé de dónde sacarlo,,petición
+añádeme una oveja y te lo acepto,counter,contraoferta
+"nah, me quedo como estoy",reject,rechazo
+dos lanas por una madera?,propose,oferta
+"venga, perfecto",accept,aceptación
+he venido a jugar y he acabado haciendo economía,smalltalk,broma
+te falta algún recurso concreto?,ask_needs,pregunta
+"tengo trigo, cambio por ladrillo",propose,oferta
+me hace falta un ladrillo ya mismo,,petición
+no voy a aceptar eso ni loco,reject,rechazo
+"mmm, puede que sí",,duda
+si me das mineral te doy dos trigos,counter,contraoferta
+cerrado,accept,aceptación
+las ovejas son mi único patrimonio,smalltalk,broma
+te doy una madera y un trigo por el mineral,propose,oferta
+"necesito una oveja, no puedo hacer el desarrollo",,petición
+alguien quiere hacer un intercambio rápido?,unknown,pregunta
+estoy guardando todo para la ciudad,reject,rechazo
+cambio dos trigos por una oveja,propose,oferta
+"sí, sin problema",accept,aceptación
+no me fío ni de mi propia sombra aquí,smalltalk,broma
+dame un ladrillo y te doy dos lanas,counter,contraoferta
+alguien tiene madera? me estoy desesperando,,petición
+cuánto quieres por ese ladrillo?,ask_needs,pregunta
+"no, demasiado",reject,rechazo
+tengo un mineral que me sobra,propose,oferta
+"pues venga, hacemos el cambio",accept,aceptación
+"no sé, tengo que mirar qué me queda",,duda
+me estáis dejando sin recursos y sin dignidad,smalltalk,broma
+"te cambio lana por trigo, trato sencillo",propose,oferta
+necesito dos trigos para poder hacer algo,,petición
+"no puedo, voy justísimo",reject,rechazo
+te doy un ladrillo y una lana,counter,contraoferta
+qué tal vas de madera?,unknown,pregunta
+el banco tiene más compasión que vosotros,smalltalk,broma
+alguien me cambia una oveja por madera? me da igual si salgo perdiendo,propose,oferta
+"sí, justo eso necesitaba",accept,aceptación
+no me compensa cambiar eso ahora,reject,rechazo
+"llevo toda la partida sin conseguir mineral, ayuda",,petición
+tienes algo que te sobre?,unknown,pregunta
+te doy un trigo pero necesito que añadas una lana,counter,contraoferta
+te cambio dos ovejas por un ladrillo,propose,oferta
+qué duro es ser pobre en esta partida,smalltalk,broma
+"no sé si aceptar, la verdad",,duda
+"venga, me arriesgo",accept,aceptación
+"ni hablar, ese recurso me hace falta",reject,rechazo
+"cambio ladrillo por mineral, alguien interesado?",propose,oferta
+"una madera, solo una, por favor",,petición
+necesitas algo para hacer carretera?,ask_needs,pregunta
+no sabía que las ovejas tenían tanto poder,smalltalk,broma
+"si me das dos trigos, te paso la madera",counter,contraoferta
+"vale, trato cerrado",accept,aceptación
+"tengo bastante lana, se negocia",propose,oferta
+"no necesito lana, gracias",reject,rechazo
+me podéis cambiar un trigo? estoy bloqueado,,petición
+qué tienes para ofrecer?,unknown,pregunta
+te voy a cobrar comisión por cada trato,smalltalk,broma
+te doy mineral a cambio de dos maderas,propose,oferta
+"podría aceptar, pero voy a esperar un poco",,duda
+"me viene de lujo, gracias",accept,aceptación
+"paso, prefiero guardarme las cartas",reject,rechazo
+"necesito ladrillo, no sé si se nota",,petición
+"trigo por lana, cambio rápido",propose,oferta
+te doy una madera en vez de lana,counter,contraoferta
+vaya drama por una oveja,smalltalk,broma
+quién tiene más de un mineral?,unknown,pregunta
+tengo una madera y la cambio por trigo,propose,oferta
+"venga, hecho",accept,aceptación
+no me sirve de nada ahora mismo,reject,rechazo
+alguien me puede prestar un ladrillo? jajaja,,petición
+devolveré el favor en la próxima vida,smalltalk,broma
+te doy dos lanas si me das ese trigo,counter,contraoferta
+"espera, que no sé si me llega para construir",,duda
+"cambio mineral por ovejas, escucho propuestas",propose,oferta
+"vale, perfecto",accept,aceptación
+es que el mineral lo necesito sí o sí,reject,rechazo
+tienes algo de trigo o vas mal?,unknown,pregunta
+me falta una lana para poder avanzar,,petición
+estoy negociando con la desesperación,smalltalk,broma
+te doy dos trigos por una madera,propose,oferta
+"una madera y un ladrillo, y acepto",counter,contraoferta
+"venga, me vale",accept,aceptación
+"no, no me interesa",reject,rechazo
+"tengo ladrillos, por si alguien necesita",propose,oferta
+qué bonito es el capitalismo,smalltalk,broma
+chicos alguien tiene trigo? no me sale nunca,,petición
+"te cambio una lana por un ladrillo, si te parece",propose,oferta
+eso es muy poco,reject,rechazo
+dos lanas y tienes trato,counter,contraoferta
+qué recurso te viene mejor?,ask_needs,pregunta
+estoy a punto de vender mi asentamiento,smalltalk,broma
+"cambio mineral por trigo, urgente",propose,oferta
+creo que prefiero esperar a ver qué saco,,duda
+me falta madera y tengo la partida parada,,petición
+no puedo darte eso,reject,rechazo
+te doy un ladrillo por dos ovejas,propose,oferta
+"sí, me viene bien",accept,aceptación
+tienes dos trigos o solo uno?,unknown,pregunta
+no me hagas esto que somos amigos,smalltalk,broma
+"si me das una lana más, sí",counter,contraoferta
+alguien me cambia mineral? lo necesito muchísimo,,petición
+"tengo ovejas, trigo y poca vergüenza",propose,oferta
+paso de ese trato,reject,rechazo
+"venga, cerramos",accept,aceptación
+qué te falta para completar el puerto?,ask_needs,pregunta
+"todos contra mí, ya lo veo",smalltalk,broma
+te doy una madera y dos ovejas por un mineral,propose,oferta
+no sé si es buena idea,,duda
+alguien me puede cambiar una madera porfa?,,petición
+"no tengo madera, lo siento",reject,rechazo
+te doy trigo y ladrillo por dos ovejas,counter,contraoferta
+"perfecto, me sirve",accept,aceptación
+cambio tres lanas por cualquier cosa que no sea lana,propose,oferta
+necesito diversificar mi cartera de ovejas,smalltalk,broma
+alguien quiere hacer un trato antes de que termine?,unknown,pregunta
+"me falta un mineral para la ciudad, venga",,petición
+"te cambio madera por trigo, sin líos",propose,oferta
+no me sale rentable,reject,rechazo
+añade una oveja y acepto,counter,contraoferta
+venga va,accept,aceptación
+déjame ver si puedo permitírmelo,,duda
+soy el único que no tiene recursos o qué,smalltalk,broma
+alguien necesita trigo? tengo bastante,propose,oferta
+"me hace falta una oveja, no me preguntéis por qué",,petición
+qué me darías por el ladrillo?,ask_needs,pregunta
+"no, que me quedo sin nada",reject,rechazo
+"trato, gracias!",accept,aceptación
+voy a poner una tienda de ovejas,smalltalk,broma
+"dos maderas por un mineral, última oferta",propose,oferta
+"una madera y dos trigos, mejor",counter,contraoferta
+por favor alguien que tenga trigo,,petición
+estoy guardándolo para después,reject,rechazo
+estás intentando construir ciudad?,unknown,pregunta
+aquí se viene a negociar o a sufrir?,smalltalk,broma
+"te doy una lana por un trigo, que me falta para construir",propose,oferta
+"necesito madera, si alguien tiene que avise",,petición
+no voy a cambiar mi mineral por una oveja jajaja,reject,rechazo
+qué te sobra ahora mismo?,unknown,pregunta
+te doy dos ovejas y una lana por ese ladrillo,counter,contraoferta
+me parece que estás abusando de mi necesidad,smalltalk,broma
+"igual me interesa, espera",,duda
+"cambio trigo por ladrillo, a alguien le cuadra?",propose,oferta
+"venga, te lo paso",accept,aceptación
+"me queda una carta para poder hacer ciudad, ayuda",,petición
+ahora mismo no tengo nada que darte,reject,rechazo
+tengo mineral pero necesito trigo,propose,oferta
+quieres que hagamos un intercambio?,unknown,pregunta
+la economía de este país está fatal,smalltalk,broma
+te cambio una oveja y una madera,counter,contraoferta
+no me convence mucho,reject,rechazo
+alguien me puede dar una oveja?,,petición
+te cambio dos trigos por un mineral,propose,oferta
+tengo que pensar qué me interesa más,,duda
+estoy rodeado de tiburones de las finanzas,smalltalk,broma
+cuánto te falta para construir?,ask_needs,pregunta
+"cambio ladrillo por trigo, necesito comida imaginaria",propose,oferta
+"sí, vamos",accept,aceptación
+no tengo ladrillo disponible,reject,rechazo
+"si me das madera también, te lo acepto",counter,contraoferta
+necesito un mineral y ya puedo respirar tranquilo,,petición
+"no sé qué es peor, el juego o negociar con vosotros",smalltalk,broma
+te doy una oveja y un trigo por la madera,propose,oferta
+te interesa cambiar algo?,ask_needs,pregunta
+"no, gracias",reject,rechazo
+"trato hecho, buena negociación",accept,aceptación
+"necesito dos ovejas, alguien tiene?",,petición
+cambio mineral por dos ladrillos,propose,oferta
+te doy uno y dos trigos,counter,contraoferta
+"mmm, me lo estoy pensando",,duda
+"qué nivel de regateo, madre mía",smalltalk,broma
+"tengo madera para cambiar, por si acaso",propose,oferta
+eso es demasiado para mí,reject,rechazo
+alguien tiene un trigo? solo uno,,petición
+quién está interesado en ladrillo?,ask_needs,pregunta
+"venga, dale",accept,aceptación
+a este paso hacemos un sindicato de ovejas,smalltalk,broma
+dame una lana y te doy el trigo,counter,contraoferta
+prefiero no cambiar ahora,reject,rechazo
+te doy dos maderas por una oveja,propose,oferta
+"me falta una carta de cada cosa, qué desastre",,petición
+qué necesitas para tu carretera?,ask_needs,pregunta
+"no me sale ni una tirada buena, increíble",smalltalk,broma
+tengo un ladrillo que puedo cambiar por trigo,propose,oferta
+"venga, me interesa",accept,aceptación
+"no, ese trato no lo veo",reject,rechazo
+"necesito mineral, no puedo seguir esperando",,petición
+tienes algo que no estés usando?,unknown,pregunta
+te doy una lana más y lo cerramos,counter,contraoferta
+me estás haciendo sudar por un trigo,smalltalk,broma
+"espera, que igual me interesa más otra cosa",,duda
+cambio tres ovejas por dos trigos,propose,oferta
+"no tengo nada de eso, sorry",reject,rechazo
+alguien puede ayudarme con una madera?,,petición
+qué te parece si cambiamos?,unknown,pregunta
+aquí nadie confía en nadie,smalltalk,broma
+te cambio trigo por ladrillo y todos contentos,propose,oferta
+necesito que añadas una oveja,counter,contraoferta
+"va, acepto",accept,aceptación
+prefiero quedarme con el trigo,reject,rechazo
+"una lana por favor, me hace falta",,petición
+"tengo mineral, pero solo lo cambio por algo que me sirva",propose,oferta
+qué necesitas para poder avanzar?,ask_needs,pregunta
+mi patrimonio son cuatro ovejas y una esperanza,smalltalk,broma
+no sé si gastarlo ahora o esperar,,duda
+"dos maderas por ese trigo, y no negocio más",counter,contraoferta
+trato cerrado,accept,aceptación
+"ni de broma, es demasiado",reject,rechazo
+alguien tiene ladrillo? me estoy quedando atrás,,petición
+cambio madera y oveja por mineral,propose,oferta
+alguien quiere trigo? tengo para dar,ask_needs,pregunta
+estoy dispuesto a hipotecar mi ciudad,smalltalk,broma
+"perfecto, gracias por el cambio",accept,aceptación
+no puedo hacer ese intercambio,reject,rechazo
+te doy un mineral por dos ovejas,propose,oferta
+"necesito trigo, llevo varios turnos sin nada",,petición
+te puedo dar un ladrillo y una lana,counter,contraoferta
+no me termina de convencer,,duda
+esto se nos está yendo de las manos,smalltalk,broma
+tienes madera suficiente para negociar?,unknown,pregunta
+te cambio una oveja por una madera,propose,oferta
+"sí, venga",accept,aceptación
+estoy ahorrando para construir,reject,rechazo
+por favor que alguien me dé un ladrillo,,petición
+"cambio trigo por mineral, me urge bastante",propose,oferta
+no me hagáis ofertas en las que pierda siempre,smalltalk,broma
+te doy dos lanas y un trigo,counter,contraoferta
+qué te sobra? igual tengo justo lo que necesitas,unknown,pregunta
+voy a esperar a ver qué sale en la tirada,,duda
+"no, me lo guardo",reject,rechazo
+la próxima partida me hago pastor,smalltalk,broma
+"te cambio un ladrillo por dos lanas, qué dices?",propose,oferta
+me hace falta trigo para poder hacer absolutamente nada,,petición
+"vale, genial",accept,aceptación
+"paso, tengo otros planes",reject,rechazo
+alguien tiene mineral disponible?,unknown,pregunta
+"te doy una madera y dos ovejas, no tengo más",counter,contraoferta
+qué generoso eres con los recursos de los demás,smalltalk,broma
+"tengo dos trigos que no necesito, cambio",propose,oferta
+"a ver, puede que me venga bien",,duda
+me falta una madera y ya puedo construir,,petición
+no me interesa ahora mismo,reject,rechazo
+"sí, te lo cambio",accept,aceptación
+qué necesitas a cambio del ladrillo?,ask_needs,pregunta
+te doy mineral por dos trigos,propose,oferta
+no sé si estamos jugando al Catan o negociando una fusión empresarial,smalltalk,broma
+te doy dos ovejas y una madera,counter,contraoferta
+"no, demasiado poco",reject,rechazo
+alguien me puede cambiar trigo? estoy atascadísimo,,petición
+"cambio lana por madera, sin complicaciones",propose,oferta
+te vendría bien un mineral?,ask_needs,pregunta
+qué mal repartidos están los recursos en esta mesa,smalltalk,broma
+tengo que ver si me queda suficiente para la carretera,,duda
+si me añades un trigo te doy el ladrillo,counter,contraoferta
+no puedo aceptar eso,reject,rechazo
+me falta una oveja para completar el intercambio,,petición
+"te doy dos trigos por una madera, venga",propose,oferta
+"perfecto, cerrado",accept,aceptación
+estoy a punto de declarar la bancarrota,smalltalk,broma
+qué tienes para ofrecerme?,unknown,pregunta
+alguien cambia ladrillo por lana?,propose,oferta
+"no, prefiero esperar",reject,rechazo
+"necesito madera, cualquier cantidad me viene bien",,petición
+te cambio dos ovejas por ese trigo,counter,contraoferta
+"no sé, me lo tengo que pensar",,duda
+"venga, vamos a hacerlo",accept,aceptación
+no me fío de nadie en esta partida jajaja,smalltalk,broma
+te falta algo para construir asentamiento?,ask_needs,pregunta
+"tengo trigo de sobra, lo cambio por mineral o ladrillo",propose,oferta
+no me sirve lo que me ofreces,reject,rechazo
+alguien tiene una lana? gracias,,petición
+una madera y un trigo y te lo doy,counter,contraoferta
+"hecho, gracias!",accept,aceptación
+me vais a dejar sin ovejas y sin amigos,smalltalk,broma
+"te cambio mineral por ladrillo, trato?",propose,oferta
+te interesa o busco a otro?,unknown,pregunta
+busca a otro jajaja,reject,rechazo
+"espera, que estoy calculando si me da para ciudad",,duda
+necesito un trigo antes de que se me olvide,,petición
+"mi estrategia es sobrevivir, de momento no va bien",smalltalk,broma
+"te doy dos ovejas y un trigo por el mineral, creo que salimos ganando los dos",propose,oferta
+"sí, me parece bastante justo",accept,aceptación
+no voy a quedarme sin recursos por hacerte un favor,reject,rechazo
+alguien me puede cambiar madera? prometo no pedir más,,petición
+qué te puedo ofrecer que te interese?,ask_needs,pregunta
+añade una lana y lo hacemos,counter,contraoferta
+no esperaba tener que negociar tanto por una oveja,smalltalk,broma
+"mmm no sé, depende de cómo vaya la partida",,duda
+cambio dos ladrillos por dos trigos,propose,oferta
+"va, pásamelo",accept,aceptación
+ahora mismo no tengo nada que cambiar,reject,rechazo
+"me falta un mineral, alguien puede hacerme el favor?",,petición
+tienes trigo o solo ovejas?,unknown,pregunta
+no me queda ni para pagar el alquiler de la isla,smalltalk,broma
+te doy madera y trigo por un ladrillo,propose,oferta
+te doy el ladrillo por dos maderas,counter,contraoferta
+"vale, me sirve",accept,aceptación
+prefiero no gastar ese recurso,reject,rechazo
+"necesito una lana para hacer una carta, quién tiene?",,petición
+"tengo un trigo disponible, alguien lo quiere?",propose,oferta
+cuánto estás dispuesto a ofrecer?,unknown,pregunta
+igual es mejor esperar al siguiente turno,,duda
+estoy negociando con mi último cerebro disponible,smalltalk,broma
+si me das un mineral te doy dos ovejas,counter,contraoferta
+"venga, trato hecho",accept,aceptación
+"no, no me compensa",reject,rechazo
+alguien tiene madera? llevo tres turnos pidiéndola,,petición
+"cambio ladrillo por trigo, que me hace falta",propose,oferta
+las ovejas son las únicas que no me han abandonado,smalltalk,broma
+quién necesita ladrillo? tengo uno,ask_needs,pregunta
+"perfecto, justo lo que buscaba",accept,aceptación
+"no gracias, voy servido",reject,rechazo
+"te doy dos trigos, pero no puedo añadir nada más",counter,contraoferta
+"déjame pensarlo, que igual me interesa",,duda
+"por favor, un mineral y puedo hacer ciudad",,petición
+te cambio una madera y una oveja por trigo,propose,oferta
+me parece que voy a tener que pedir un préstamo,smalltalk,broma
+te queda algo de lana?,unknown,pregunta
+"no tengo, me han salido fatal las tiradas",reject,rechazo
+"venga va, me has convencido",accept,aceptación
+alguien quiere cambiar recursos antes de que acabe el turno?,propose,oferta
+"me falta literalmente una carta, qué mala suerte",,petición
+te doy una oveja más y cerramos,counter,contraoferta
+qué poca solidaridad hay en esta isla,smalltalk,broma
+qué necesitas para llegar a los 10 puntos?,ask_needs,pregunta
+"no, me quedo con mis recursos",reject,rechazo
+"hecho, gracias por el trato",accept,aceptación
+te cambio lo que quieras menos el mineral jajaja,propose,oferta
+"bueno, ha sido un placer hacer negocios con vosotros, aunque me hayáis arruinado",smalltalk,broma
+"paso de negociar más, voy a tirar los dados y que sea lo que dios quiera",smalltalk,despedida

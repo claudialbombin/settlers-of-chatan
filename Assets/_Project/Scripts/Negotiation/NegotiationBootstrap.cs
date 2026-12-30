@@ -23,6 +23,7 @@ namespace Chatan.Negotiation
         [SerializeField] private PlayerInfoPanel infoPanel;
 
         private NegotiationChat _chat;
+        private OnnxIntentClassifier _classifier;
 
         /// <summary>Starts the negotiation of a match.</summary>
         /// <param name="humanId">The human player.</param>
@@ -43,8 +44,13 @@ namespace Chatan.Negotiation
             var replies = new SafeReplyGenerator(
                 new LlmReplyGenerator(model), new TemplateReplyGenerator(replyTemplates, seed), llmSettings.timeoutSeconds, log);
 
+            if (llmSettings.useOnnxClassifier && llmSettings.intentModel != null)
+            {
+                _classifier = new OnnxIntentClassifier(llmSettings.intentModel);
+            }
+
             NegotiationManager manager = null;
-            var parser = new HybridIntentParser(model, botId => manager.Peek(botId)?.PendingBotOffer);
+            var parser = new HybridIntentParser(model, botId => manager.Peek(botId)?.PendingBotOffer, _classifier);
             manager = new NegotiationManager(botId => new NegotiationSession(
                 humanId, botId, personalities.Get(botId), relationships.For(botId), parser, evaluator, counter, replies));
 
@@ -57,6 +63,8 @@ namespace Chatan.Negotiation
 
         private void End()
         {
+            _classifier?.Dispose();
+            _classifier = null;
             if (_chat == null)
             {
                 return;

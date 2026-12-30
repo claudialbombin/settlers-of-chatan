@@ -1,3 +1,4 @@
+using Unity.InferenceEngine;
 using UnityEngine;
 
 namespace Chatan.LLM
@@ -41,6 +42,13 @@ namespace Chatan.LLM
 
         [Tooltip("Imprime prompts y respuestas en la consola.")]
         public bool logPrompts;
+
+        [Header("Clasificador de intención")]
+        [Tooltip("Si está activado, los mensajes que la red entiende con seguridad no pasan por el LLM.")]
+        public bool useOnnxClassifier;
+
+        [Tooltip("La red entrenada (Models/intent_classifier.onnx).")]
+        public ModelAsset intentModel;
 
         /// <summary>Full address of Ollama's chat endpoint, without a doubled slash.</summary>
         public string ChatUrl => (baseUrl ?? DefaultBaseUrl).TrimEnd('/') + "/api/chat";

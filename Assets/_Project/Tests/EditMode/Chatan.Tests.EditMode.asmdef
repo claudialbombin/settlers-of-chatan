@@ -3,6 +3,7 @@
     "rootNamespace": "Chatan.Tests",
     "references": [
         "Chatan.Runtime",
+        "Unity.InferenceEngine",
         "Unity.TextMeshPro",
         "UnityEngine.UI",
         "UnityEngine.TestRunner",

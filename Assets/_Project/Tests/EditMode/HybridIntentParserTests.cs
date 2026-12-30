@@ -29,6 +29,14 @@ namespace Chatan.Tests
             }
         }
 
+        private sealed class FakeClassifier : IIntentClassifier
+        {
+            public IntentType Type;
+            public float Confidence = 0.95f;
+
+            public (IntentType Type, float Confidence) Classify(string text) => (Type, Confidence);
+        }
+
         private FakeModel _model;
         private TradeOffer _pending;
 
@@ -66,10 +74,10 @@ namespace Chatan.Tests
         [Test]
         public void WithTheMock_TheOfferIsTheOneWritten()
         {
-            (ParsedIntent intent, bool usedLlm) = new HybridIntentParser(new MockLanguageModel(), null)
+            (ParsedIntent intent, ParseSource source) = new HybridIntentParser(new MockLanguageModel(), null)
                 .ParseWithSourceAsync("te doy 2 madera por 1 lana", 0, 1, CancellationToken.None).GetAwaiter().GetResult();
 
-            Assert.IsTrue(usedLlm);
+            Assert.AreEqual(ParseSource.Llm, source);
             Assert.AreEqual(IntentType.Propose, intent.Type);
             Assert.AreEqual(ResourceBundle.Of(ResourceType.Wood, 2), intent.Offer.Give);
             Assert.AreEqual(ResourceBundle.Of(ResourceType.Wool, 1), intent.Offer.Receive);
@@ -137,6 +145,60 @@ namespace Chatan.Tests
             Assert.AreEqual(IntentType.Accept, Parse("bueno, venga, me has convencido con eso").Type);
             Assert.IsTrue(_model.LastRequest.Messages.Any(m => m.Content.Contains(PromptBuilder.DescribeOffer(_pending))));
         }
+
+        private (ParsedIntent Intent, ParseSource Source) ParseWithClassifier(string text, IntentType says, float confidence = 0.95f) =>
+            new HybridIntentParser(_model, _ => _pending, new FakeClassifier { Type = says, Confidence = confidence })
+                .ParseWithSourceAsync(text, 0, 1, CancellationToken.None).GetAwaiter().GetResult();
+
+        [TestCase("¿de qué vas corto?", IntentType.AskNeeds)]
+        [TestCase("qué bien juegas", IntentType.SmallTalk)]
+        [TestCase("ni en sueños", IntentType.Reject)]
+        [TestCase("me has convencido", IntentType.Accept)]
+        public void SureClassifier_AnswersWithoutTheModel(string text, IntentType type)
+        {
+            _pending = Deal();
+
+            (ParsedIntent intent, ParseSource source) = ParseWithClassifier(text, type);
+
+            Assert.AreEqual(type, intent.Type);
+            Assert.AreEqual(ParseSource.Classifier, source);
+            Assert.AreEqual(0, _model.Calls);
+        }
+
+        [Test]
+        public void SureClassifier_TakesTheAmountsFromTheRules()
+        {
+            (ParsedIntent intent, ParseSource source) = ParseWithClassifier("te doy 2 trigo por 1 mineral", IntentType.Counter);
+
+            Assert.AreEqual(ParseSource.Classifier, source);
+            Assert.AreEqual(IntentType.Propose, intent.Type, "nothing was waiting");
+            Assert.AreEqual(ResourceBundle.Of(ResourceType.Grain, 2), intent.Offer.Give);
+            Assert.AreEqual(ResourceBundle.Of(ResourceType.Ore, 1), intent.Offer.Receive);
+        }
+
+        [TestCase("me has convencido", IntentType.Accept, 0.84f, TestName = "Classifier_NotSure_AsksTheModel")]
+        [TestCase("necesito trigo", IntentType.Unknown, 0.99f, TestName = "Classifier_SaysUnknown_AsksTheModel")]
+        [TestCase(OddMessage, IntentType.Propose, 0.99f, TestName = "Classifier_OfferTheRulesCannotRead_AsksTheModel")]
+        [TestCase("te doy 2 trigo por 1 mineral", IntentType.SmallTalk, 0.99f, TestName = "Classifier_DisagreesWithTheRules_AsksTheModel")]
+        [TestCase("acepto, pero dame 2 trigos", IntentType.Accept, 0.99f, TestName = "Classifier_YesWithConditions_AsksTheModel")]
+        [TestCase("no me convence", IntentType.Accept, 0.99f, TestName = "Classifier_YesWithANegation_AsksTheModel")]
+        [TestCase("¿trato hecho?", IntentType.Accept, 0.99f, TestName = "Classifier_YesAsAQuestion_AsksTheModel")]
+        public void Classifier_Doubtful(string text, IntentType says, float confidence)
+        {
+            _pending = Deal();
+            ModelSays("smalltalk");
+
+            Assert.AreEqual(ParseSource.Llm, ParseWithClassifier(text, says, confidence).Source);
+            Assert.AreEqual(1, _model.Calls);
+        }
+
+        [Test]
+        public void Classifier_WithNothingPending_CannotCloseADeal() =>
+            Assert.AreEqual(IntentType.SmallTalk, ParseWithClassifier("me has convencido", IntentType.Accept).Intent.Type);
+
+        [Test]
+        public void Classifier_DoesNotSeeAbsurdOffers() =>
+            Assert.AreEqual(ParseSource.Rules, ParseWithClassifier("te doy 20 trigo por 1 mineral", IntentType.Propose).Source);
 
         [Test]
         public void PendingDeal_ShortAnswerAlsoGoesToTheModel()
