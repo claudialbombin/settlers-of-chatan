@@ -1,6 +1,6 @@
 using TMPro;
 using UnityEngine;
-
+using Chatan.Core;
 namespace Chatan.Board
 {
     // Draws a generated board: one piece per tile, vertex and edge.
@@ -12,6 +12,13 @@ namespace Chatan.Board
         [SerializeField] private GameObject vertexPrefab;
         [SerializeField] private GameObject edgePrefab;
         [SerializeField] private TextMeshPro labelPrefab;
+        [SerializeField] private GameObject robberPrefab;
+
+        // The pieces by id, so Refresh can find them again.
+        private GameObject[] _tilePieces;
+        private GameObject[] _vertexPieces;
+        private GameObject[] _edgePieces;
+        private GameObject _robber;
         public BoardGraph Board { get; private set; }
         private static readonly Color HighlightColor = new Color(1f, 0.85f, 0.1f);
         private int _layer;
@@ -19,6 +26,9 @@ namespace Chatan.Board
         {
             _layer = LayerMask.NameToLayer(BoardClickTarget.LayerName);
             Board = BoardGenerator.Generate(seed);
+            _tilePieces = new GameObject[Board.Tiles.Count];
+            _vertexPieces = new GameObject[Board.Vertices.Count];
+            _edgePieces = new GameObject[Board.Edges.Count];
             Mesh hex = HexMesh.Create(hexSize * 0.95f);   // a bit smaller, so there is a gap between tiles
 
             foreach (Tile tile in Board.Tiles)
@@ -35,6 +45,7 @@ namespace Chatan.Board
                     bool hot = tile.Number == 6 || tile.Number == 8;        // 6 and 8 are the most likely rolls: shown in red
                     AddLabel(tile.Number.ToString(), piece.transform.localPosition, hot ? Color.red : Color.black);
                 }
+                _tilePieces[tile.Id] = piece;
             }
 
             foreach (Vertex vertex in Board.Vertices)
@@ -43,6 +54,7 @@ namespace Chatan.Board
                 piece.name = $"Vertex_{vertex.Id}";
                 piece.transform.localPosition = HexLayout.CornerToWorld(vertex.Coord, hexSize);
                 MakeClickable(piece, BoardTargetKind.Vertex, vertex.Id, 1.4f, 0.01f);
+                _vertexPieces[vertex.Id] = piece;
             }
             foreach (Edge edge in Board.Edges)
             {
@@ -62,9 +74,15 @@ namespace Chatan.Board
 
                     AddLabel(PortText(edge.Port), road + outToSea * 0.5f, Color.white);
                 }
+                _edgePieces[edge.Id] = piece;
             }
-
+            _robber = Instantiate(robberPrefab, transform);
+            _robber.name = "Robber";
+            _robber.SetActive(false);   // hidden until there is a state to show
         }
+
+        private void OnEnable() => GameEvents.StateChanged += Refresh;
+        private void OnDisable() => GameEvents.StateChanged -= Refresh;
 
         private static Color ColorOf(TerrainType terrain)
         {
@@ -113,6 +131,40 @@ namespace Chatan.Board
         {
             string ratio = $"{PortInfo.Ratio(port)}:1";
             return port == PortType.Generic ? ratio : $"{ratio}\n{port.ToString()}";
+        }
+        public void Refresh(GameState state)
+        {
+            BoardState board = state.BoardState;
+            if (board == null)
+            {
+                return;   // a match with no board: nothing to draw
+            }
+
+            for (int v = 0; v < _vertexPieces.Length; v++)
+            {
+                BuildingType building = board.BuildingAt(v);
+                if (building == BuildingType.None)
+                {
+                    continue;
+                }
+
+                Color owner = state.Players[board.OwnerOfVertex(v)].Color;
+                _vertexPieces[v].GetComponent<Renderer>().material.color = owner;
+                _vertexPieces[v].transform.localScale = Vector3.one * (building == BuildingType.City ? 0.7f : 0.45f);
+            }
+
+            for (int e = 0; e < _edgePieces.Length; e++)
+            {   
+                // if the edge has a road, paint its piece with the owner's colour
+                int roadOwner = board.OwnerOfRoad(e);
+                if (roadOwner != BoardState.NoOwner)
+                {
+                    _edgePieces[e].GetComponent<Renderer>().material.color = state.Players[roadOwner].Color;
+                }  
+            }
+
+            _robber.SetActive(true);
+            _robber.transform.localPosition = _tilePieces[board.RobberTileId].transform.localPosition + new Vector3(0f, 0f, -0.3f);
         }
     }
 }

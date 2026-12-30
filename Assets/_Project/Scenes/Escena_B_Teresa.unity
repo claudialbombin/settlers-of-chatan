@@ -154,6 +154,7 @@ MonoBehaviour:
   vertexPrefab: {fileID: 3969060066447865105, guid: bdfad6325d2de5f4c89d35051263f686, type: 3}
   edgePrefab: {fileID: 4555119957482716095, guid: 6604c5de8dfd8b245a70b0b824d4ea93, type: 3}
   labelPrefab: {fileID: 8339522272536111743, guid: 9017da760b04cb04d8cc36606c569e5d, type: 3}
+  robberPrefab: {fileID: 1157715762438759157, guid: 81a5ad05587ecdb4a85c4ec251431297, type: 3}
 --- !u!4 &214167477
 Transform:
   m_ObjectHideFlags: 0
@@ -337,6 +338,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Chatan.Runtime::Chatan.Dev.BoardClickDebug
   input: {fileID: 1138782539}
+  view: {fileID: 214167476}
 --- !u!114 &1138782539
 MonoBehaviour:
   m_ObjectHideFlags: 0
