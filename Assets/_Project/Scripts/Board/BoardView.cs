@@ -1,5 +1,5 @@
+using TMPro;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 namespace Chatan.Board
 {
@@ -11,7 +11,7 @@ namespace Chatan.Board
         [SerializeField] private GameObject tilePrefab;
         [SerializeField] private GameObject vertexPrefab;
         [SerializeField] private GameObject edgePrefab;
-
+        [SerializeField] private TextMeshPro labelPrefab;
         public BoardGraph Board { get; private set; }
         private static readonly Color HighlightColor = new Color(1f, 0.85f, 0.1f);
         private int _layer;
@@ -29,8 +29,12 @@ namespace Chatan.Board
                 piece.name = $"Tile_{tile.Id}";
                 piece.transform.localPosition = HexLayout.HexToWorld(tile.Coord, hexSize);
                 piece.GetComponent<Renderer>().material.color = ColorOf(tile.Terrain);
-                MakeClickable(piece, BoardTargetKind.Tile, tile.Id, 1.1f, -0.1f);
-
+                MakeClickable(piece, BoardTargetKind.Tile, tile.Id, 0.4f, -0.1f);
+                if (tile.Number != Tile.NoNumber)   // the desert has no token
+                {
+                    bool hot = tile.Number == 6 || tile.Number == 8;        // 6 and 8 are the most likely rolls: shown in red
+                    AddLabel(tile.Number.ToString(), piece.transform.localPosition, hot ? Color.red : Color.black);
+                }
             }
 
             foreach (Vertex vertex in Board.Vertices)
@@ -49,8 +53,17 @@ namespace Chatan.Board
                 piece.name = $"Edge_{edge.Id}";
                 piece.transform.localPosition = HexLayout.SideToWorld(a,b);
                 piece.transform.localRotation = Quaternion.FromToRotation(Vector3.up, b - a);
-                MakeClickable(piece, BoardTargetKind.Edge, edge.Id, 1.4f, 0.01f);   
+                MakeClickable(piece, BoardTargetKind.Edge, edge.Id, 1.4f, 0.01f);
+                if (edge.Port != PortType.None)
+                {
+                    Vector3 road = piece.transform.localPosition;
+                    Vector3 land = HexLayout.HexToWorld(Board.Tiles[edge.TileIds[0]].Coord, hexSize);
+                    Vector3 outToSea = (road - land).normalized;   // from the land tile towards the road, length 1
+
+                    AddLabel(PortText(edge.Port), road + outToSea * 0.5f, Color.white);
+                }
             }
+
         }
 
         private static Color ColorOf(TerrainType terrain)
@@ -87,6 +100,19 @@ namespace Chatan.Board
 
             var target = piece.AddComponent<BoardClickTarget>();
             target.Setup(kind, id, glow);
+        }
+        private void AddLabel(string text, Vector3 position, Color color)
+        {
+            TextMeshPro label = Instantiate(labelPrefab, transform);
+            label.text = text;
+            label.color = color;
+            label.transform.localPosition = position + new Vector3(0f, 0f, -0.2f);   // in front of everything
+        }
+
+        private static string PortText(PortType port)
+        {
+            string ratio = $"{PortInfo.Ratio(port)}:1";
+            return port == PortType.Generic ? ratio : $"{ratio}\n{port.ToString()}";
         }
     }
 }
