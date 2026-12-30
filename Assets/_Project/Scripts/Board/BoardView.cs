@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace Chatan.Board
 {
@@ -12,9 +13,11 @@ namespace Chatan.Board
         [SerializeField] private GameObject edgePrefab;
 
         public BoardGraph Board { get; private set; }
-
+        private static readonly Color HighlightColor = new Color(1f, 0.85f, 0.1f);
+        private int _layer;
         private void Awake()
         {
+            _layer = LayerMask.NameToLayer(BoardClickTarget.LayerName);
             Board = BoardGenerator.Generate(seed);
             Mesh hex = HexMesh.Create(hexSize * 0.95f);   // a bit smaller, so there is a gap between tiles
 
@@ -26,6 +29,8 @@ namespace Chatan.Board
                 piece.name = $"Tile_{tile.Id}";
                 piece.transform.localPosition = HexLayout.HexToWorld(tile.Coord, hexSize);
                 piece.GetComponent<Renderer>().material.color = ColorOf(tile.Terrain);
+                MakeClickable(piece, BoardTargetKind.Tile, tile.Id, 1.1f, -0.1f);
+
             }
 
             foreach (Vertex vertex in Board.Vertices)
@@ -33,8 +38,8 @@ namespace Chatan.Board
                 GameObject piece = Instantiate(vertexPrefab, transform);
                 piece.name = $"Vertex_{vertex.Id}";
                 piece.transform.localPosition = HexLayout.CornerToWorld(vertex.Coord, hexSize);
+                MakeClickable(piece, BoardTargetKind.Vertex, vertex.Id, 1.4f, 0.01f);
             }
-
             foreach (Edge edge in Board.Edges)
             {
                 Vector3 a = HexLayout.CornerToWorld(Board.Vertices[edge.VertexA].Coord, hexSize);
@@ -44,25 +49,44 @@ namespace Chatan.Board
                 piece.name = $"Edge_{edge.Id}";
                 piece.transform.localPosition = HexLayout.SideToWorld(a,b);
                 piece.transform.localRotation = Quaternion.FromToRotation(Vector3.up, b - a);
+                MakeClickable(piece, BoardTargetKind.Edge, edge.Id, 1.4f, 0.01f);   
             }
         }
 
         private static Color ColorOf(TerrainType terrain)
         {
             switch (terrain)
+            
             {
                 case TerrainType.Forest:
                     return new Color(0.13f, 0.45f, 0.2f);
                 case TerrainType.Hills:
-                    return new Color(0.75f, 0.35f, 0.20f);
+                    return new Color(0.831f, 0.463f, 0.322f);
                 case TerrainType.Pasture:
-                    return new Color(0.55f, 0.80f, 0.35f);
+                    return new Color(0.596f, 0.878f, 0.376f);
                 case TerrainType.Fields:
-                    return new Color(0.95f, 0.80f, 0.30f);
+                    return new Color(0.925f, 0.753f, 0.435f);
                 case TerrainType.Mountains:
                     return new Color(0.55f, 0.55f, 0.60f);
-                default: return new Color(0.9f, 0.82f, 0.55f);   // desert
+                default:
+                    return new Color(0.831f, 0.741f, 0.620f); // Desert
             }
+        }
+        private void MakeClickable(GameObject piece, BoardTargetKind kind, int id, float glowScale, float glowZ)
+        {
+            piece.layer = _layer;
+
+            // The highlight is a bigger yellow copy just behind the piece, hidden until the UI turns it on.
+            GameObject glow = Instantiate(piece, piece.transform);
+            glow.name = "Highlight";
+            Destroy(glow.GetComponent<Collider>());
+            glow.transform.localPosition = new Vector3(0f, 0f, glowZ);
+            glow.transform.localRotation = Quaternion.identity;
+            glow.transform.localScale = Vector3.one * glowScale;
+            glow.GetComponent<Renderer>().material.color = HighlightColor;
+
+            var target = piece.AddComponent<BoardClickTarget>();
+            target.Setup(kind, id, glow);
         }
     }
 }
