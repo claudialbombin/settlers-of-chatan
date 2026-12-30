@@ -1,10 +1,12 @@
+using System;
 using System.Collections.Generic;
 using Chatan.Core;
 
 namespace Chatan.Board
 {
     // One hexagon of the board. Immutable: what changes in a match lives in "BoardState".
-    public sealed class Tile
+    [Serializable]
+    public class Tile
     {
         // Number of the desert: no dice roll ever matches it.
         public const int NoNumber = 0;

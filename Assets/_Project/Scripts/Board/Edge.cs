@@ -1,9 +1,11 @@
+using System;
 using System.Collections.Generic;
 
 namespace Chatan.Board
 {
     // A side, where roads go. Always joins two corners. Immutable. 
-    public sealed class Edge
+    [Serializable]
+    public class Edge
     {
         public Edge(int id, EdgeCoord coord, int vertexA, int vertexB, IEnumerable<int> tileIds = null,
             PortType port = PortType.None)

@@ -1,9 +1,11 @@
+using System;
 using System.Collections.Generic;
 
 namespace Chatan.Board
 {
     // A corner, where settlements and cities go. Immutable.
-    public sealed class Vertex
+    [Serializable]
+    public class Vertex
     {
         public Vertex(int id, VertexCoord coord, IEnumerable<int> tileIds = null, IEnumerable<int> edgeIds = null,
             IEnumerable<int> neighbourVertexIds = null, PortType port = PortType.None)

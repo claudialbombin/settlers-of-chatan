@@ -7,7 +7,8 @@ namespace Chatan.Board
     /// Tiles, vertices and edges (id = index) and their links. Immutable, so every
     /// GameState clone can share it; what changes lives in "BoardState".
     /// Built with the Builder pattern.
-    public sealed class BoardGraph
+    [Serializable]
+    public class BoardGraph
     {
         /// Ids follow the order of "hexes". A null layout gives only the shape.
         public BoardGraph(IEnumerable<HexCoord> hexes, BoardLayout layout = null)
@@ -128,7 +129,7 @@ namespace Chatan.Board
         }
 
         // Changeable lists used only while linking; the constructor turns them into the final pieces.
-        private sealed class Builder
+        private class Builder
         {
             public readonly List<HexCoord> TileCoords = new List<HexCoord>();
             public readonly List<List<int>> TileVertices = new List<List<int>>();

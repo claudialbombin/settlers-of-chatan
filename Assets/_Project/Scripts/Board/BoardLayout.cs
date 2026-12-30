@@ -8,7 +8,8 @@ namespace Chatan.Board
     // Terrain and number of each tile (by tile id) and the port of each port side (by coordinate:
     // a coordinate means the same side on any board built from the same hexes, an id may not).
     // BoardGraph takes it in its constructor, so the board is never painted afterwards.
-    public sealed class BoardLayout
+    [Serializable]
+    public class BoardLayout
     {
         public BoardLayout(IEnumerable<TerrainType> terrains, IEnumerable<int> numbers,
             IDictionary<EdgeCoord, PortType> ports = null)
