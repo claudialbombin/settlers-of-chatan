@@ -105,6 +105,82 @@ namespace Chatan.Tests
             }
         }
 
+        [TestCase(PortType.Generic, 4)]
+        [TestCase(PortType.Wood, 1)]
+        [TestCase(PortType.Brick, 1)]
+        [TestCase(PortType.Wool, 1)]
+        [TestCase(PortType.Grain, 1)]
+        [TestCase(PortType.Ore, 1)]
+        public void Generate_PlacesTheStandardPorts(PortType port, int expected)
+        {
+            foreach (int seed in Seeds)
+            {
+                BoardGraph board = BoardGenerator.Generate(seed);
+
+                Assert.AreEqual(expected, board.Edges.Count(e => e.Port == port), $"seed {seed}");
+            }
+        }
+
+        [Test]
+        public void Generate_PortsAreOnTheCoastOnly()
+        {
+            foreach (int seed in Seeds)
+            {
+                BoardGraph board = BoardGenerator.Generate(seed);
+
+                foreach (Edge edge in board.Edges.Where(e => e.Port != PortType.None))
+                {
+                    Assert.AreEqual(1, edge.TileIds.Count, $"seed {seed}: port on inland {edge}");
+                }
+            }
+        }
+
+        [Test]
+        public void Generate_PortVertices_CopyTheirEdgeAndNoOthersHaveAPort()
+        {
+            foreach (int seed in Seeds)
+            {
+                BoardGraph board = BoardGenerator.Generate(seed);
+                var portEdges = board.Edges.Where(e => e.Port != PortType.None).ToList();
+
+                foreach (Edge edge in portEdges)
+                {
+                    Assert.AreEqual(edge.Port, board.Vertices[edge.VertexA].Port, $"seed {seed}: {edge}");
+                    Assert.AreEqual(edge.Port, board.Vertices[edge.VertexB].Port, $"seed {seed}: {edge}");
+                }
+
+                // 9 ports x 2 ends, and no corner shared: exactly 18 vertices with a port.
+                Assert.AreEqual(18, board.Vertices.Count(v => v.Port != PortType.None), $"seed {seed}");
+            }
+        }
+
+        [Test]
+        public void Generate_NoInlandSideJoinsTwoPortCorners()
+        {
+            // The V2-V3 case: a side between two different ports must not look like a port.
+            foreach (int seed in Seeds)
+            {
+                BoardGraph board = BoardGenerator.Generate(seed);
+
+                foreach (Edge edge in board.Edges.Where(e => e.Port == PortType.None))
+                {
+                    bool bothEndsHavePorts = board.Vertices[edge.VertexA].Port != PortType.None
+                                             && board.Vertices[edge.VertexB].Port != PortType.None;
+
+                    Assert.IsFalse(bothEndsHavePorts, $"seed {seed}: {edge} joins two port corners");
+                }
+            }
+        }
+
+        [Test]
+        public void Generate_SameSeed_PlacesTheSamePorts()
+        {
+            var first = BoardGenerator.Generate(42).Edges.Select(e => e.Port).ToList();
+            var second = BoardGenerator.Generate(42).Edges.Select(e => e.Port).ToList();
+
+            CollectionAssert.AreEqual(first, second);
+        }
+
         [Test]
         public void Generate_DifferentSeeds_PlaceTheNumbersDifferently()
         {

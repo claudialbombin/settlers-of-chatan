@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Chatan.Board
 {
@@ -14,9 +15,7 @@ namespace Chatan.Board
 
             AssignTerrains(board, rng);
             AssignNumbers(board, rng);
-
-            // AssignPorts(board, rng);     -> parte 3
-
+            AssignPorts(board, rng);
             return board;
         }
 
@@ -65,7 +64,60 @@ namespace Chatan.Board
                 next++;
             }
         }
+        // Coast sides left free between two ports, going around the island.
+        private static readonly int[] PortGaps = { 3, 2, 2, 3, 2, 2, 3, 2, 2 };
 
+        private static bool IsCoast(Edge edge) => edge.TileIds.Count == 1; 
+
+        private static List<int> CoastInOrder(BoardGraph board)
+        {
+            var coast = new List<int>();
+
+            Edge current = board.Edges.First(IsCoast);
+            int startVertex = current.VertexA;
+            int at = current.VertexB;
+            coast.Add(current.Id);
+
+            while (at != startVertex)
+            {
+                // The only other coast side at this corner: coast corners have exactly two.
+                int cameFrom = current.Id;
+                int nextId = board.Vertices[at].EdgeIds.First(id => id != cameFrom && IsCoast(board.Edges[id]));
+
+                current = board.Edges[nextId];
+                at = current.OtherVertex(at);   // walk to the far end of the new side
+                coast.Add(current.Id);
+            }
+
+            return coast;
+        }
+
+        private static void AssignPorts(BoardGraph board, Random rng)
+        {
+            var ports = new List<PortType>();
+            AddCopies(ports, PortType.Generic, 4);
+            ports.Add(PortType.Wood);
+            ports.Add(PortType.Brick);
+            ports.Add(PortType.Wool);
+            ports.Add(PortType.Grain);
+            ports.Add(PortType.Ore);
+            Shuffle(ports, rng);
+
+            List<int> coast = CoastInOrder(board);
+            int position = rng.Next(coast.Count);   // random start, so ports are not always in the same place
+
+            for (int k = 0; k < ports.Count; k++)
+            {
+                Edge edge = board.Edges[coast[position % coast.Count]];   // % wraps around the ring
+
+                // The edge is the source of truth; both ends get a copy for the trade rule.
+                edge.Port = ports[k];
+                board.Vertices[edge.VertexA].Port = ports[k];
+                board.Vertices[edge.VertexB].Port = ports[k];
+
+                position += 1 + PortGaps[k];   // the port side plus the free sides after it
+            }
+        }
         private static void AddCopies<T>(List<T> list, T item, int count)
         {
             for (int i=0; i < count; i++)
