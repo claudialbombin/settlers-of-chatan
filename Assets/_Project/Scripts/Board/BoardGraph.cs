@@ -9,7 +9,7 @@ namespace Chatan.Board
         public List<Tile> Tiles = new List<Tile>();
         public List<Vertex> Vertices = new List<Vertex>();
         public List<Edge> Edges = new List<Edge>();
-
+        public int RobberTileId;
         // From coordinate to id. Private: outside code only talks in ids.
         private readonly Dictionary<VertexCoord, int> _vertexIds = new Dictionary<VertexCoord, int>();
         private readonly Dictionary<EdgeCoord, int> _edgeIds = new Dictionary<EdgeCoord, int>();
