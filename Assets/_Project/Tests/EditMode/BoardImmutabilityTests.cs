@@ -64,11 +64,11 @@ namespace Chatan.Tests
             terrains[4] = TerrainType.Desert;
             numbers[4] = Tile.NoNumber;
 
-            int coastEdge = new BoardGraph(StandardHexes).Edges.First(e => e.IsCoast).Id;
-            var ports = new Dictionary<int, PortType> { [coastEdge] = PortType.Ore };
+            EdgeCoord coastSide = new BoardGraph(StandardHexes).Edges.First(e => e.IsCoast).Coord;
+            var ports = new Dictionary<EdgeCoord, PortType> { [coastSide] = PortType.Ore };
 
             var board = new BoardGraph(StandardHexes, new BoardLayout(terrains, numbers, ports));
-            Edge portEdge = board.Edges[coastEdge];
+            Edge portEdge = board.Edges.Single(e => e.Coord == coastSide);
 
             Assert.AreEqual(TerrainType.Desert, board.Tiles[4].Terrain);
             Assert.AreEqual(Tile.NoNumber, board.Tiles[4].Number);
@@ -108,7 +108,7 @@ namespace Chatan.Tests
         public void Layout_WithAPortOnAMissingEdge_IsRejected()
         {
             BoardLayout blank = BoardLayout.Blank(StandardHexes.Count);
-            var layout = new BoardLayout(blank.Terrains, blank.Numbers, new Dictionary<int, PortType> { [500] = PortType.Generic });
+            var layout = new BoardLayout(blank.Terrains, blank.Numbers, new Dictionary<EdgeCoord, PortType> { [new EdgeCoord(new HexCoord(10, 10), EdgeSide.East)] = PortType.Generic });
 
             Assert.Throws<ArgumentException>(() => new BoardGraph(StandardHexes, layout));
         }

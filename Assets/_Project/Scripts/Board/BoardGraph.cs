@@ -4,29 +4,12 @@ using System.Linq;
 
 namespace Chatan.Board
 {
-    /// <summary>
-    /// The board as a graph: tiles, vertices and edges, each with an <c>int</c> id equal to its
-    /// index, and the links between them.
-    /// </summary>
-    /// <remarks>
-    /// <para>
-    /// Immutable: it is built complete in the constructor and nothing can change it afterwards.
-    /// That is what lets every copy of the game (<c>GameState.Clone</c>) share one board
-    /// instead of copying it. What changes during a match (robber, buildings) lives elsewhere.
-    /// </para>
-    /// <para>
-    /// Built with the Builder pattern: a private <see cref="Builder"/> links the pieces using
-    /// temporary, changeable lists; only when everything is linked are the final read-only
-    /// <see cref="Tile"/>, <see cref="Vertex"/> and <see cref="Edge"/> objects created.
-    /// </para>
-    /// </remarks>
+    /// Tiles, vertices and edges (id = index) and their links. Immutable, so every
+    /// GameState clone can share it; what changes lives in "BoardState".
+    /// Built with the Builder pattern.
     public sealed class BoardGraph
     {
-        /// <summary>
-        /// Builds the board for <paramref name="hexes"/>. Ids follow the order of the hexes.
-        /// </summary>
-        /// <param name="hexes">Land hexagons of the board.</param>
-        /// <param name="layout">Terrains, numbers and ports. Null gives a blank board (only the shape).</param>
+        /// Ids follow the order of "hexes". A null layout gives only the shape.
         public BoardGraph(IEnumerable<HexCoord> hexes, BoardLayout layout = null)
         {
             var builder = new Builder();
@@ -44,28 +27,25 @@ namespace Chatan.Board
                     $"The layout is for {layout.TileCount} tiles but the board has {tileCount}.", nameof(layout));
             }
 
-            if (layout.Ports.Keys.Any(id => id < 0 || id >= builder.EdgeCoords.Count))
+            var edgePorts = new PortType[builder.EdgeCoords.Count];
+            var vertexPorts = new PortType[builder.VertexCoords.Count];
+            foreach (KeyValuePair<EdgeCoord, PortType> port in layout.Ports)
             {
-                throw new ArgumentException("The layout has a port on an edge id the board does not have.", nameof(layout));
+                PlacePort(builder, port.Key, port.Value, edgePorts, vertexPorts);
             }
 
-            // Edges first: vertices copy their port from them.
             var edges = new Edge[builder.EdgeCoords.Count];
             for (int e = 0; e < edges.Length; e++)
             {
                 edges[e] = new Edge(e, builder.EdgeCoords[e], builder.EdgeEndA[e], builder.EdgeEndB[e],
-                    builder.EdgeTiles[e], layout.PortOf(e));
+                    builder.EdgeTiles[e], edgePorts[e]);
             }
 
             var vertices = new Vertex[builder.VertexCoords.Count];
             for (int v = 0; v < vertices.Length; v++)
             {
-                PortType port = builder.VertexEdges[v]
-                    .Select(e => edges[e].Port)
-                    .FirstOrDefault(p => p != PortType.None);   // None (the default) if no side has a port
-
                 vertices[v] = new Vertex(v, builder.VertexCoords[v], builder.VertexTiles[v],
-                    builder.VertexEdges[v], builder.VertexNeighbours[v], port);
+                    builder.VertexEdges[v], builder.VertexNeighbours[v], vertexPorts[v]);
             }
 
             var tiles = new Tile[tileCount];
@@ -78,21 +58,76 @@ namespace Chatan.Board
             Tiles = Array.AsReadOnly(tiles);
             Vertices = Array.AsReadOnly(vertices);
             Edges = Array.AsReadOnly(edges);
+
+            DesertTileId = Array.FindIndex(tiles, t => t.Terrain == TerrainType.Desert);   // NoTile if there is none
+            CoastInOrder = WalkTheCoast();
         }
 
-        /// <summary>Every tile; the index is the tile id.</summary>
+        public const int NoTile = -1;
+
         public IReadOnlyList<Tile> Tiles { get; }
-
-        /// <summary>Every vertex; the index is the vertex id.</summary>
         public IReadOnlyList<Vertex> Vertices { get; }
-
-        /// <summary>Every edge; the index is the edge id.</summary>
         public IReadOnlyList<Edge> Edges { get; }
 
-        /// <summary>
-        /// Links the pieces with changeable lists while the board is being built. Lives only
-        /// inside the constructor.
-        /// </summary>
+        // Where the robber starts.
+        public int DesertTileId { get; }
+
+        // The coast sides one after another, as if walking along the beach.
+        public IReadOnlyList<Edge> CoastInOrder { get; }
+
+        // A port goes on a coast side, and a corner can only be on one port.
+        private static void PlacePort(Builder builder, EdgeCoord side, PortType port,
+            PortType[] edgePorts, PortType[] vertexPorts)
+        {
+            if (!builder.TryGetEdgeId(side, out int edgeId))
+            {
+                throw new ArgumentException($"The layout has a port on {side}, which is not on this board.");
+            }
+
+            if (builder.EdgeTiles[edgeId].Count != 1)
+            {
+                throw new ArgumentException($"The layout has a port on {side}, which is not on the coast.");
+            }
+
+            foreach (int vertexId in new[] { builder.EdgeEndA[edgeId], builder.EdgeEndB[edgeId] })
+            {
+                if (vertexPorts[vertexId] != PortType.None)
+                {
+                    throw new ArgumentException($"Two ports share a corner of {side}: ports must have a gap between them.");
+                }
+
+                vertexPorts[vertexId] = port;
+            }
+
+            edgePorts[edgeId] = port;
+        }
+
+        private IReadOnlyList<Edge> WalkTheCoast()
+        {
+            var coast = new List<Edge>();
+            Edge current = Edges.FirstOrDefault(e => e.IsCoast);
+            if (current == null)
+            {
+                return coast.AsReadOnly();
+            }
+
+            int start = current.VertexA;
+            int at = current.VertexB;
+            coast.Add(current);
+
+            while (at != start)
+            {
+                // The only other coast side at this corner: coast corners have exactly two.
+                Edge cameFrom = current;
+                current = Vertices[at].EdgeIds.Select(id => Edges[id]).First(e => e != cameFrom && e.IsCoast);
+                at = current.OtherVertex(at);
+                coast.Add(current);
+            }
+
+            return coast.AsReadOnly();
+        }
+
+        // Changeable lists used only while linking; the constructor turns them into the final pieces.
         private sealed class Builder
         {
             public readonly List<HexCoord> TileCoords = new List<HexCoord>();
@@ -112,6 +147,8 @@ namespace Chatan.Board
             // From coordinate to id: this is where shared corners and sides get a single id.
             private readonly Dictionary<VertexCoord, int> _vertexIds = new Dictionary<VertexCoord, int>();
             private readonly Dictionary<EdgeCoord, int> _edgeIds = new Dictionary<EdgeCoord, int>();
+
+            public bool TryGetEdgeId(EdgeCoord coord, out int id) => _edgeIds.TryGetValue(coord, out id);
 
             public void AddTile(HexCoord hex)
             {

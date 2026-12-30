@@ -1,20 +1,11 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace Chatan.Board
 {
-    /// <summary>
-    /// Builds a random standard board (19 tiles, 18 number tokens, 9 ports) from a seed.
-    /// </summary>
-    /// <remarks>
-    /// Reproducible, like <c>PersonalityAssigner</c>: the same seed always gives the same board,
-    /// so a match that shows a bug can be replayed. One <see cref="Random"/> is shared by every
-    /// step.
-    /// </remarks>
+    // Builds a random standard board from a seed: the same seed always gives the same board.
     public static class BoardGenerator
     {
-        /// <summary>Radius of the standard board around its centre hexagon.</summary>
         public const int StandardRadius = 2;
 
         private static readonly int[] StandardNumbers =
@@ -25,21 +16,17 @@ namespace Chatan.Board
         // Coast sides left free between two ports, going around the island.
         private static readonly int[] PortGaps = { 3, 2, 2, 3, 2, 2, 3, 2, 2 };
 
-        /// <summary>Generates the board for <paramref name="seed"/>.</summary>
         public static BoardGraph Generate(int seed)
         {
             var rng = new Random(seed);
             List<HexCoord> hexes = HexCoord.Range(new HexCoord(0, 0), StandardRadius);
 
-            // First the bare shape: it says how many tiles there are and where the coast is.
             var shape = new BoardGraph(hexes);
 
             List<TerrainType> terrains = ShuffledTerrains(rng);
             List<int> numbers = NumbersFor(terrains, rng);
-            Dictionary<int, PortType> ports = PortsAlongTheCoast(shape, rng);
+            Dictionary<EdgeCoord, PortType> ports = PortsAlongTheCoast(shape, rng);
 
-            // Then the real board, born complete: nothing can change it afterwards.
-            // Same hexes in the same order, so its ids are the same as the shape's.
             return new BoardGraph(hexes, new BoardLayout(terrains, numbers, ports));
         }
 
@@ -58,10 +45,9 @@ namespace Chatan.Board
             return terrains;
         }
 
-        // One number per tile, in tile order: the desert gets none.
         private static List<int> NumbersFor(List<TerrainType> terrains, Random rng)
         {
-            var tokens = new List<int>(StandardNumbers);   // copy so the shuffle does not change the static array
+            var tokens = new List<int>(StandardNumbers);   // copy: the shuffle must not change the static array
             Shuffle(tokens, rng);
 
             var numbers = new List<int>();
@@ -81,8 +67,7 @@ namespace Chatan.Board
             return numbers;
         }
 
-        // Edge id -> port, for 9 coast sides spread around the island.
-        private static Dictionary<int, PortType> PortsAlongTheCoast(BoardGraph shape, Random rng)
+        private static Dictionary<EdgeCoord, PortType> PortsAlongTheCoast(BoardGraph shape, Random rng)
         {
             var ports = new List<PortType>();
             AddCopies(ports, PortType.Generic, 4);
@@ -93,41 +78,17 @@ namespace Chatan.Board
             ports.Add(PortType.Ore);
             Shuffle(ports, rng);
 
-            List<int> coast = CoastInOrder(shape);
+            IReadOnlyList<Edge> coast = shape.CoastInOrder;
             int position = rng.Next(coast.Count);   // random start, so ports are not always in the same place
 
-            var result = new Dictionary<int, PortType>();
+            var result = new Dictionary<EdgeCoord, PortType>();
             for (int k = 0; k < ports.Count; k++)
             {
-                result[coast[position % coast.Count]] = ports[k];   // % wraps around the ring
-                position += 1 + PortGaps[k];                        // the port side plus the free sides after it
+                result[coast[position % coast.Count].Coord] = ports[k];
+                position += 1 + PortGaps[k];   // the port side plus the free sides after it
             }
 
             return result;
-        }
-
-        // The 30 coast sides, one after another, as if walking along the beach.
-        private static List<int> CoastInOrder(BoardGraph board)
-        {
-            var coast = new List<int>();
-
-            Edge current = board.Edges.First(e => e.IsCoast);
-            int startVertex = current.VertexA;
-            int at = current.VertexB;
-            coast.Add(current.Id);
-
-            while (at != startVertex)
-            {
-                // The only other coast side at this corner: coast corners have exactly two.
-                int cameFrom = current.Id;
-                int nextId = board.Vertices[at].EdgeIds.First(id => id != cameFrom && board.Edges[id].IsCoast);
-
-                current = board.Edges[nextId];
-                at = current.OtherVertex(at);   // walk to the far end of the new side
-                coast.Add(current.Id);
-            }
-
-            return coast;
         }
 
         private static void AddCopies<T>(List<T> list, T item, int count)
@@ -138,7 +99,6 @@ namespace Chatan.Board
             }
         }
 
-        // Fisher-Yates, as in PersonalityAssigner.
         private static void Shuffle<T>(List<T> list, Random rng)
         {
             for (int i = list.Count - 1; i > 0; i--)
