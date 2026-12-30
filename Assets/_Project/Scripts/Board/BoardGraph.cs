@@ -62,7 +62,7 @@ namespace Chatan.Board
         }
         private int GetOrCreateEdge(EdgeCoord coord, int a, int b)
         {
-            if (_edgeIds.TryGetValue(coord, out int id))                                                     // (3)
+            if (_edgeIds.TryGetValue(coord, out int id))  
             {
                 return id;
             }

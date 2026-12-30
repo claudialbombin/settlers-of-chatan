@@ -9,7 +9,7 @@ namespace Chatan.Board
     {
         public int Id;
         public EdgeCoord Coord;
-
+        public PortType Port;  // starts on None
         public List<int> TileIds = new List<int>();
         public int VertexA;
         public int VertexB;
