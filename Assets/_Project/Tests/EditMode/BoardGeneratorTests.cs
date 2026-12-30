@@ -37,19 +37,6 @@ namespace Chatan.Tests
         }
 
         [Test]
-        public void Generate_PutsTheRobberOnTheDesert()
-        {
-            foreach (int seed in Seeds)
-            {
-                BoardGraph board = BoardGenerator.Generate(seed);
-                Tile robberTile = board.Tiles[board.RobberTileId];
-
-                Assert.AreEqual(TerrainType.Desert, robberTile.Terrain,
-                    $"seed {seed}: robber on {robberTile} ({robberTile.Terrain})");
-            }
-        }
-
-        [Test]
         public void Generate_SameSeed_GivesTheSameBoard()
         {
             BoardGraph first = BoardGenerator.Generate(42);
@@ -61,7 +48,6 @@ namespace Chatan.Tests
             CollectionAssert.AreEqual(
                 first.Tiles.Select(t => t.Number).ToList(),
                 second.Tiles.Select(t => t.Number).ToList());
-            Assert.AreEqual(first.RobberTileId, second.RobberTileId);
         }
 
         [Test]

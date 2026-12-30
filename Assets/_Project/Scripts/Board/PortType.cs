@@ -1,4 +1,3 @@
-using UnityEngine;
 using Chatan.Core;
 
 namespace Chatan.Board

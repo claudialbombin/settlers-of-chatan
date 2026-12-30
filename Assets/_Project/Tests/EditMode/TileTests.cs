@@ -16,7 +16,7 @@ namespace Chatan.Tests
         [TestCase(TerrainType.Mountains, ResourceType.Ore)]
         public void ProducingTerrains_GiveTheirResource(TerrainType terrain, ResourceType expected)
         {
-            var tile = new Tile(0, new HexCoord(0, 0)) { Terrain = terrain };
+            var tile = new Tile(0, new HexCoord(0, 0), terrain);
 
             Assert.AreEqual(expected, tile.Resource);
         }
@@ -24,7 +24,7 @@ namespace Chatan.Tests
         [Test]
         public void Desert_ProducesNothing()
         {
-            var tile = new Tile(0, new HexCoord(0, 0)) { Terrain = TerrainType.Desert };
+            var tile = new Tile(0, new HexCoord(0, 0), TerrainType.Desert);
 
             Assert.IsNull(tile.Resource);
         }
@@ -34,7 +34,7 @@ namespace Chatan.Tests
         {
             var produced = Enum.GetValues(typeof(TerrainType))
                 .Cast<TerrainType>()
-                .Select(t => new Tile(0, new HexCoord(0, 0)) { Terrain = t }.Resource)
+                .Select(t => new Tile(0, new HexCoord(0, 0), t).Resource)
                 .Where(r => r.HasValue)
                 .Select(r => r.Value)
                 .ToList();
@@ -43,19 +43,9 @@ namespace Chatan.Tests
         }
 
         [Test]
-        public void Resource_FollowsTheTerrainWhenItChanges()
+        public void TileWithoutANumber_HasNoNumber()
         {
-            var tile = new Tile(0, new HexCoord(0, 0)) { Terrain = TerrainType.Forest };
-
-            tile.Terrain = TerrainType.Mountains;
-
-            Assert.AreEqual(ResourceType.Ore, tile.Resource);
-        }
-
-        [Test]
-        public void NewTile_HasNoNumber()
-        {
-            var tile = new Tile(3, new HexCoord(1, -1));
+            var tile = new Tile(3, new HexCoord(1, -1), TerrainType.Forest);
 
             Assert.AreEqual(Tile.NoNumber, tile.Number);
         }

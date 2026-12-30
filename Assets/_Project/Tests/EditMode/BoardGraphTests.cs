@@ -16,7 +16,7 @@ namespace Chatan.Tests
             _board = new BoardGraph(HexCoord.Range(new HexCoord(0, 0), 2));
         }
 
-        private Tile TileAt(int q, int r) => _board.Tiles.Find(t => t.Coord == new HexCoord(q, r));
+        private Tile TileAt(int q, int r) => _board.Tiles.First(t => t.Coord == new HexCoord(q, r));
 
         [Test]
         public void StandardBoard_Has19TilesAnd54Vertices()
@@ -56,8 +56,7 @@ namespace Chatan.Tests
             {
                 foreach (int vertexId in tile.VertexIds)
                 {
-                    CollectionAssert.Contains(_board.Vertices[vertexId].TileIds, tile.Id,
-                        $"{_board.Vertices[vertexId]} should list {tile}");
+                    Assert.That(_board.Vertices[vertexId].TileIds, Does.Contain(tile.Id), $"{_board.Vertices[vertexId]} should list {tile}");
                 }
             }
 
@@ -65,8 +64,7 @@ namespace Chatan.Tests
             {
                 foreach (int tileId in vertex.TileIds)
                 {
-                    CollectionAssert.Contains(_board.Tiles[tileId].VertexIds, vertex.Id,
-                        $"{_board.Tiles[tileId]} should list {vertex}");
+                    Assert.That(_board.Tiles[tileId].VertexIds, Does.Contain(vertex.Id), $"{_board.Tiles[tileId]} should list {vertex}");
                 }
             }
         }
@@ -125,7 +123,7 @@ namespace Chatan.Tests
 
                 foreach (int edgeId in tile.EdgeIds)
                 {
-                    CollectionAssert.Contains(_board.Edges[edgeId].TileIds, tile.Id);
+                    Assert.That(_board.Edges[edgeId].TileIds, Does.Contain(tile.Id));
                 }
             }
         }
@@ -147,8 +145,8 @@ namespace Chatan.Tests
 
                 foreach (int tileId in edge.TileIds)
                 {
-                    CollectionAssert.Contains(_board.Tiles[tileId].VertexIds, edge.VertexA);
-                    CollectionAssert.Contains(_board.Tiles[tileId].VertexIds, edge.VertexB);
+                    Assert.That(_board.Tiles[tileId].VertexIds, Does.Contain(edge.VertexA));
+                    Assert.That(_board.Tiles[tileId].VertexIds, Does.Contain(edge.VertexB));
                 }
             }
         }
@@ -158,8 +156,8 @@ namespace Chatan.Tests
         {
             foreach (Edge edge in _board.Edges)
             {
-                CollectionAssert.Contains(_board.Vertices[edge.VertexA].EdgeIds, edge.Id);
-                CollectionAssert.Contains(_board.Vertices[edge.VertexB].EdgeIds, edge.Id);
+                Assert.That(_board.Vertices[edge.VertexA].EdgeIds, Does.Contain(edge.Id));
+                Assert.That(_board.Vertices[edge.VertexB].EdgeIds, Does.Contain(edge.Id));
             }
         }
 
@@ -192,7 +190,7 @@ namespace Chatan.Tests
 
                 foreach (int neighbourId in vertex.NeighbourVertexIds)
                 {
-                    CollectionAssert.Contains(_board.Vertices[neighbourId].NeighbourVertexIds, vertex.Id);
+                    Assert.That(_board.Vertices[neighbourId].NeighbourVertexIds, Does.Contain(vertex.Id));
                 }
             }
         }
