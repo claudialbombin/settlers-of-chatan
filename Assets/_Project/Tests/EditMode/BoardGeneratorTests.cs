@@ -58,7 +58,62 @@ namespace Chatan.Tests
             CollectionAssert.AreEqual(
                 first.Tiles.Select(t => t.Terrain).ToList(),
                 second.Tiles.Select(t => t.Terrain).ToList());
+            CollectionAssert.AreEqual(
+                first.Tiles.Select(t => t.Number).ToList(),
+                second.Tiles.Select(t => t.Number).ToList());
             Assert.AreEqual(first.RobberTileId, second.RobberTileId);
+        }
+
+        [Test]
+        public void Generate_DesertHasNoNumber()
+        {
+            foreach (int seed in Seeds)
+            {
+                BoardGraph board = BoardGenerator.Generate(seed);
+                Tile desert = board.Tiles.Single(t => t.Terrain == TerrainType.Desert);
+
+                Assert.AreEqual(Tile.NoNumber, desert.Number, $"seed {seed}");
+            }
+        }
+
+        [Test]
+        public void Generate_EveryOtherTileHasADiceNumberButSeven()
+        {
+            foreach (int seed in Seeds)
+            {
+                BoardGraph board = BoardGenerator.Generate(seed);
+
+                foreach (Tile tile in board.Tiles.Where(t => t.Terrain != TerrainType.Desert))
+                {
+                    Assert.That(tile.Number, Is.InRange(2, 12), $"seed {seed}: {tile} has number {tile.Number}");
+                    Assert.AreNotEqual(7, tile.Number, $"seed {seed}: {tile}");
+                }
+            }
+        }
+
+        [Test]
+        public void Generate_UsesExactlyTheStandardTokens()
+        {
+            int[] expected = { 2, 3, 3, 4, 4, 5, 5, 6, 6, 8, 8, 9, 9, 10, 10, 11, 11, 12 };
+
+            foreach (int seed in Seeds)
+            {
+                BoardGraph board = BoardGenerator.Generate(seed);
+                var used = board.Tiles.Where(t => t.Terrain != TerrainType.Desert).Select(t => t.Number).ToList();
+
+                CollectionAssert.AreEquivalent(expected, used, $"seed {seed}");
+            }
+        }
+
+        [Test]
+        public void Generate_DifferentSeeds_PlaceTheNumbersDifferently()
+        {
+            var layouts = Seeds
+                .Select(seed => string.Join(",", BoardGenerator.Generate(seed).Tiles.Select(t => t.Number)))
+                .Distinct()
+                .Count();
+
+            Assert.Greater(layouts, 1, "every seed produced the same numbers: they are not shuffled");
         }
 
         [Test]

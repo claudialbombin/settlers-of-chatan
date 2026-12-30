@@ -13,7 +13,8 @@ namespace Chatan.Board
             var board = new BoardGraph(HexCoord.Range(new HexCoord(0, 0), StandardRadius));
 
             AssignTerrains(board, rng);
-            // AssignNumbers(board, rng);   -> parte 2
+            AssignNumbers(board, rng);
+
             // AssignPorts(board, rng);     -> parte 3
 
             return board;
@@ -40,6 +41,28 @@ namespace Chatan.Board
                 {
                     board.RobberTileId = i;
                 }
+            }
+        }
+        private static readonly int[] StandardNumbers =
+        {
+            2, 3, 3, 4, 4, 5, 5, 6, 6, 8, 8, 9, 9, 10, 10, 11, 11, 12
+        };
+
+        private static void AssignNumbers(BoardGraph board, Random rng)
+        {
+            var numbers = new List<int>(StandardNumbers);  // copy so shuffle does not affect all instances
+            Shuffle(numbers, rng);
+
+            int next = 0;
+            foreach (Tile tile in board.Tiles)
+            {
+                if (tile.Terrain==TerrainType.Desert)
+                {
+                    continue;
+                }
+
+                tile.Number = numbers[next];
+                next++;
             }
         }
 
