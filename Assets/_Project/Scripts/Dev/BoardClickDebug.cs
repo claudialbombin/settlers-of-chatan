@@ -12,7 +12,7 @@ namespace Chatan.Dev
     public class BoardClickDebug : MonoBehaviour
     {
         [SerializeField] private BoardInput input;
-        [SerializeField] private BoardView view;
+        [SerializeField] private int seed = 42;
 
         private GameState _state;
         private int _player;
@@ -20,12 +20,13 @@ namespace Chatan.Dev
         private void OnEnable() => input.TargetClicked += OnClicked;
         private void OnDisable() => input.TargetClicked -= OnClicked;
 
-        // Start, not Awake: BoardView builds its board in its own Awake, which runs first.
+        // Like the real match will: the state owns the board, and BoardView draws whatever it is given.
         private void Start()
         {
+            BoardGraph board = BoardGenerator.Generate(seed);
             _state = FakeGameStateFactory.Create();
-            _state.Board = view.Board;
-            _state.BoardState = new BoardState(view.Board);
+            _state.Board = board;
+            _state.BoardState = new BoardState(board);
             GameEvents.RaiseStateChanged(_state);
         }
 

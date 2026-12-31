@@ -1,6 +1,7 @@
 using Chatan.Board;
 using Chatan.Core;
 using NUnit.Framework;
+using UnityEngine;
 
 namespace Chatan.Tests
 {
@@ -93,6 +94,16 @@ namespace Chatan.Tests
 
             Assert.IsNull(clone.Board);
             Assert.IsNull(clone.BoardState);
+        }
+
+        [Test]
+        public void ColorOf_ReturnsThatPlayersColour()
+        {
+            var state = new GameState();
+            state.Players.Add(new PlayerState { Id = 0, Color = Color.red });
+            state.Players.Add(new PlayerState { Id = 1, Color = Color.blue });
+
+            Assert.AreEqual(Color.blue, state.ColorOf(1));
         }
 
         [Test]

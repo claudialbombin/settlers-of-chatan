@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Chatan.Board;
+using UnityEngine;
 
 namespace Chatan.Core
 {
@@ -42,6 +43,9 @@ namespace Chatan.Core
 
         /// <summary>The player whose turn it is.</summary>
         public PlayerState CurrentPlayer => Players[CurrentPlayerIndex];
+
+        /// <summary>Colour of the player with this id, so callers do not reach through <see cref="Players"/>.</summary>
+        public Color ColorOf(int playerId) => Players[playerId].Color;
 
         /// <summary>
         /// Returns a deep copy: every <see cref="PlayerState"/> is cloned too, so bots

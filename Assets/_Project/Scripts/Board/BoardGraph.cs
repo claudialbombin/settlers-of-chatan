@@ -76,6 +76,12 @@ namespace Chatan.Board
         // The coast sides one after another, as if walking along the beach.
         public IReadOnlyList<Edge> CoastInOrder { get; }
 
+        // Queries for the rules, so they ask the board instead of digging through it.
+        public IReadOnlyList<int> NeighboursOf(int vertexId) => Vertices[vertexId].NeighbourVertexIds;
+        public IReadOnlyList<int> EdgesAt(int vertexId) => Vertices[vertexId].EdgeIds;
+        public IReadOnlyList<int> CornersOf(int tileId) => Tiles[tileId].VertexIds;
+        public int[] EndsOf(int edgeId) => new[] { Edges[edgeId].VertexA, Edges[edgeId].VertexB };
+
         // A port goes on a coast side, and a corner can only be on one port.
         private static void PlacePort(Builder builder, EdgeCoord side, PortType port,
             PortType[] edgePorts, PortType[] vertexPorts)
