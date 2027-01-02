@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using Chatan.Board;
+using UnityEngine;
 
 namespace Chatan.Core
 {
@@ -33,8 +35,17 @@ namespace Chatan.Core
         /// <summary>Turn counter, starting at the first turn after setup.</summary>
         public int TurnNumber;
 
+        /// <summary>Shape, terrains, numbers and ports. Immutable, so every clone shares it.</summary>
+        public BoardGraph Board;
+
+        /// <summary>Robber and buildings. Changes every turn, so every clone gets its own copy.</summary>
+        public BoardState BoardState;
+
         /// <summary>The player whose turn it is.</summary>
         public PlayerState CurrentPlayer => Players[CurrentPlayerIndex];
+
+        /// <summary>Colour of the player with this id, so callers do not reach through <see cref="Players"/>.</summary>
+        public Color ColorOf(int playerId) => Players[playerId].Color;
 
         /// <summary>
         /// Returns a deep copy: every <see cref="PlayerState"/> is cloned too, so bots
@@ -50,7 +61,9 @@ namespace Chatan.Core
             {
                 copy.Players.Add(player.Clone());
             }
-
+            // Board is shared on purpose: it never changes. BoardState changes every turn,
+            // so each clone gets its own copy (bots try moves on clones, not on the real match).
+            copy.BoardState = BoardState?.Clone();
             return copy;
         }
     }
